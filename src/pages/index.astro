@@ -1,5 +1,6 @@
 ---
 import "../styles/zimo.css";
+import SitePulseDemo from "../components/SitePulseDemo.astro";
 const services = [
   {
     title: "Design og CAD",
@@ -87,21 +88,20 @@ const mail = "mailto:mads.falk@zimo.no?subject=Prosjekt%20med%20ZiMO";
             <span></span> Produktutvikling · Stavanger
           </p>
           <h1 id="hero-title">
-            Design,
-            <br class="hero-desktop-break" />
-            produksjon og
-            <br class="hero-desktop-break" />
-            programvare.
+            Vi bygger det <br class="hero-desktop-break" />
+            produktet ditt <br class="hero-desktop-break" />
+            trenger.
           </h1>
           <p class="lead">
-            Et lite, hands-on team. Vi gjør én del eller hele jobben og holder kostnadene nede.
+            Design, produksjon og programvare til fysiske produkter. Vi tar én del eller hele
+            leveransen og holder kostnadene nede.
           </p>
           <div class="actions">
-            <a class="button primary" href="#kompetanse">
-              Se hva vi gjør
+            <a class="button primary" href="#kontakt">
+              Fortell oss om prosjektet
             </a>
-            <a class="button secondary" href="#kontakt">
-              Snakk med oss
+            <a class="button secondary" href="#demo">
+              Prøv softwaredemoen
             </a>
           </div>
         </div>
@@ -147,21 +147,19 @@ const mail = "mailto:mads.falk@zimo.no?subject=Prosjekt%20med%20ZiMO";
           ))}
         </ul>
       </section>
-      <section class="case-zone" id="sitepulse">
+      <section class="case-zone" id="sitepulse" aria-labelledby="case-title">
         <div class="wrap section case">
-          <div>
-            <p class="eyebrow">
-              <span></span> Utvalgt utviklingsprosjekt
-            </p>
-            <h2>SitePulse.</h2>
+          <div class="case-story">
+            <p class="eyebrow">Eget utviklingsprosjekt</p>
+            <h2 id="case-title">SitePulse.</h2>
             <p class="case-lead">
-              Sensorer, gateway og egen skyløsning for målinger på byggeplassen.
+              Fra måling på byggeplassen til oversikt i nettleseren. ZiMO utviklet sensorer, gateway
+              og egen skyløsning med tanke på serieproduksjon.
             </p>
             <p class="case-status">
-              Utviklet med tanke på serieproduksjon. Avsluttet utviklingsprosjekt.
+              Utviklingsprosjektet er avsluttet. Demoen viser hvordan måledata kan presenteres, med
+              simulerte verdier.
             </p>
-          </div>
-          <div class="case-visual">
             <figure class="product-image">
               <img
                 src="/images/sitepulse-gateway.webp"
@@ -173,6 +171,7 @@ const mail = "mailto:mads.falk@zimo.no?subject=Prosjekt%20med%20ZiMO";
               <figcaption>SitePulse-gateway · Produktvisualisering</figcaption>
             </figure>
           </div>
+          <SitePulseDemo />
         </div>
       </section>
       <section class="contact-zone" id="kontakt">
@@ -182,7 +181,10 @@ const mail = "mailto:mads.falk@zimo.no?subject=Prosjekt%20med%20ZiMO";
               <span></span> Ta kontakt
             </p>
             <h2>Hva trenger du hjelp med?</h2>
-            <p>Send oss en skisse, en fil eller en kort beskrivelse.</p>
+            <p>
+              Send en skisse, en fil eller bare to linjer om det du trenger. Du snakker direkte med
+              den som skal gjøre jobben.
+            </p>
           </div>
           <div class="contact-card">
             <strong>Mads Falk</strong>

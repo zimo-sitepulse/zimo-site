@@ -461,3 +461,230 @@ section[id] {
     }
   }
 }
+
+/* The case pairs the hardware with working, separately marked demo software. */
+.hero h1 {
+  font-size: clamp(3rem, 7.3vw, 7rem);
+}
+.hero .lead {
+  max-width: 46ch;
+}
+.case {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr);
+  gap: clamp(2rem, 4vw, 5rem);
+}
+.case-story .case-lead {
+  max-width: 42ch;
+}
+.case-status {
+  max-width: 50ch;
+}
+.case-story .product-image {
+  max-width: 365px;
+  margin-top: 1.5rem;
+  border-radius: 0.75rem;
+}
+.case-story .product-image img {
+  aspect-ratio: 2.15;
+  object-fit: cover;
+  object-position: center;
+}
+.workbench {
+  color-scheme: dark;
+  background: #101010;
+  color: #fafafa;
+  border: 1px solid #333;
+  border-radius: 1rem;
+  padding: clamp(1rem, 2.4vw, 1.8rem);
+  margin-block: 0.4rem;
+  scroll-margin-top: 1rem;
+}
+.bench-header,
+.bench-controls,
+.bench-reading,
+.bench-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.bench-header {
+  align-items: start;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #373737;
+}
+.bench-header h3 {
+  font-weight: 500;
+  font-size: clamp(1.75rem, 3vw, 2.45rem);
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+  margin-top: 0.5rem;
+}
+.bench-brand,
+.bench-badge,
+.bench-label,
+.bench-axis,
+.bench-x {
+  font: 0.78rem/1.35 var(--mono);
+  color: #c3c3c3;
+}
+.bench-brand {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+  text-transform: uppercase;
+}
+.bench-brand span {
+  width: 0.44rem;
+  height: 0.44rem;
+  border-radius: 50%;
+  background: #ffd600;
+}
+.bench-badge {
+  border: 1px solid #505050;
+  padding: 0.36rem 0.55rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.bench-controls {
+  flex-wrap: wrap;
+  margin-block: 0.9rem 1.25rem;
+}
+.bench-metrics,
+.bench-range {
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+.workbench button {
+  background: transparent;
+  color: #ddd;
+  border: 1px solid #4b4b4b;
+  padding: 0.4rem 0.59rem;
+  min-height: 42px;
+  border-radius: 0.35rem;
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.workbench button:hover {
+  border-color: #eee;
+}
+.workbench button[aria-pressed="true"] {
+  background: #eee;
+  color: #151515;
+  border-color: #eee;
+}
+.bench-reading {
+  align-items: end;
+  margin-bottom: 1rem;
+}
+.bench-reading strong {
+  display: block;
+  font-size: clamp(2.1rem, 4vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.07em;
+  font-variant-numeric: tabular-nums;
+}
+.bench-reading small {
+  font-size: 0.48em;
+  letter-spacing: 0;
+  color: #c3c3c3;
+}
+.bench-summary {
+  text-align: right;
+}
+.bench-summary b {
+  display: block;
+  font-weight: 500;
+  font-size: 1rem;
+}
+.bench-chart {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  column-gap: 0.55rem;
+}
+.bench-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+}
+.bench-chart svg {
+  display: block;
+  width: 100%;
+  height: clamp(112px, 16vw, 167px);
+  overflow: visible;
+}
+.bench-x {
+  grid-column: 2;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.3rem;
+  padding-top: 0.45rem;
+}
+.bench-footer {
+  flex-wrap: wrap;
+  border-top: 1px solid #373737;
+  margin-top: 0.75rem;
+}
+.bench-threshold {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 0.87rem;
+}
+.bench-threshold input {
+  margin: 0;
+  accent-color: #ffd600;
+  width: 1rem;
+  height: 1rem;
+}
+.bench-footer [data-limit] {
+  color: #ffd600;
+  font: 0.78rem/1.35 var(--mono);
+}
+.workbench [hidden] {
+  display: none;
+}
+.bench-fallback {
+  font-size: 0.85rem;
+  color: #c3c3c3;
+}
+@media (max-width: 780px) {
+  .hero h1 {
+    font-size: clamp(2.95rem, 11vw, 5.2rem);
+    max-width: 11ch;
+  }
+  .case {
+    grid-template-columns: 1fr;
+  }
+  .case-story .product-image {
+    margin-top: 1.2rem;
+  }
+}
+@media (max-width: 360px) {
+  .hero h1 {
+    font-size: 2.65rem;
+  }
+  .workbench {
+    padding-inline: 0.75rem;
+  }
+}
+@media (max-width: 360px) {
+  .workbench button {
+    padding-inline: 0.5rem;
+  }
+  .bench-chart {
+    grid-template-columns: 2rem minmax(0, 1fr);
+  }
+  .bench-chart svg {
+    overflow: hidden;
+  }
+  .bench-badge {
+    font-size: 0.73rem;
+  }
+}
