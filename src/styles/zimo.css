@@ -608,3 +608,28 @@ section[id] {
     font-size: 0.9rem;
   }
 }
+
+@media (max-width: 660px) {
+  .hero h1 {
+    font-size: clamp(2.25rem, 8.5vw, 3.5rem);
+  }
+  .service-list h3 {
+    font-size: 1.07rem;
+  }
+  .service-list p {
+    overflow-wrap: break-word;
+  }
+}
+@media (max-width: 355px) {
+  .hero .button {
+    min-height: 44px;
+    font-size: 0.9rem;
+    padding: 0.7rem 0.72rem;
+  }
+  .hero .actions {
+    gap: 0.55rem;
+  }
+  .service-list {
+    grid-template-columns: 1fr;
+  }
+}
