@@ -1,0 +1,234 @@
+---
+const pins = [158, 172, 186, 200];
+const screws = [
+  [35, 29],
+  [313, 29],
+  [35, 164],
+  [313, 164],
+];
+---
+
+<figure class="product-layers" data-product-layers data-view="exploded">
+  <svg
+    id="produktlag"
+    viewBox="0 0 655 464"
+    role="img"
+    aria-labelledby="product-layers-title product-layers-desc"
+  >
+    <title id="product-layers-title">Ett produkt, tre fag</title>
+    <desc id="product-layers-desc">
+      Et grensesnitt, et kretskort og en kapsling vist lagvis i en teknisk illustrasjon.
+    </desc>
+    <defs>
+      <pattern id="product-layer-dots" width="17" height="17" patternUnits="userSpaceOnUse">
+        <circle cx="1" cy="1" r=".85" fill="#6e6e6e" />
+      </pattern>
+      <radialGradient id="product-layer-fade">
+        <stop offset="0" stop-color="#fff" stop-opacity=".85" />
+        <stop offset=".69" stop-color="#fff" stop-opacity=".5" />
+        <stop offset="1" stop-color="#fff" stop-opacity="0" />
+      </radialGradient>
+      <mask id="product-layer-mask">
+        <ellipse cx="288" cy="224" rx="300" ry="250" fill="url(#product-layer-fade)" />
+      </mask>
+      <linearGradient
+        id="product-layer-surface"
+        x1="0"
+        y1="0"
+        x2="1"
+        y2="1"
+        gradientUnits="objectBoundingBox"
+      >
+        <stop stop-color="#252525" />
+        <stop offset="1" stop-color="#101010" />
+      </linearGradient>
+    </defs>
+    <path d="M5 0h615v450H5z" fill="url(#product-layer-dots)" mask="url(#product-layer-mask)" />
+    <g class="layer-guides" fill="none" stroke="#828282" stroke-dasharray="3 7" opacity=".8">
+      <path d="M104 117v192M476 141v192M342 223v195" />
+    </g>
+    <g class="product-deck product-deck--shell">
+      <g transform="matrix(.96 .3 -.86 .38 226 250)" stroke-linejoin="round" fill="none">
+        <rect
+          x="11"
+          y="13"
+          width="350"
+          height="194"
+          rx="29"
+          stroke="#535353"
+          fill="#0b0b0b"
+          stroke-width="2.4"
+        />
+        <rect
+          width="350"
+          height="194"
+          rx="29"
+          fill="url(#product-layer-surface)"
+          stroke="#d0d0d0"
+          stroke-width="2.1"
+        />
+        <rect x="17" y="13" width="316" height="168" rx="21" stroke="#707070" stroke-width="1.5" />
+        <path
+          d="M76 37h201q14 0 14 14v92q0 12-14 12H76q-14 0-14-12V51q0-14 14-14Z"
+          fill="#0d0d0d"
+          stroke="#8a8a8a"
+          stroke-width="1.9"
+        />
+        <path
+          d="M84 67v58m12-58v58m12-58v58m12-58v58m12-58v58"
+          stroke="#646464"
+          stroke-width="2.6"
+          stroke-linecap="round"
+        />
+        {screws.map(([cx, cy]) => (
+          <circle cx={cx} cy={cy} r="5.6" fill="#0a0a0a" stroke="#d0d0d0" stroke-width="1.4" />
+        ))}
+      </g>
+    </g>
+    <g class="product-deck product-deck--pcb">
+      <g transform="matrix(.96 .3 -.86 .38 226 154)" stroke-linejoin="round" fill="none">
+        <rect
+          x="5"
+          y="10"
+          width="350"
+          height="194"
+          rx="23"
+          stroke="#555"
+          fill="#0b0b0b"
+          stroke-width="2.4"
+        />
+        <rect
+          width="350"
+          height="194"
+          rx="23"
+          fill="url(#product-layer-surface)"
+          stroke="#e5e5e5"
+          stroke-width="2.1"
+        />
+        <path
+          d="M48 53h38l26 22h28M51 74h30l24 23h39M49 105h38l25 23h29M207 74h36l24-21h41m-101 45h51l19-17h30m-96 47h21l26 26h51m-102-11h16l24 26h28"
+          stroke="#9e9e9e"
+          stroke-width="1.8"
+        />
+        <rect
+          x="146"
+          y="63"
+          width="61"
+          height="67"
+          rx="6"
+          stroke="#eee"
+          fill="#101010"
+          stroke-width="2"
+        />
+        <path d="M159 82h35m-35 12h26" stroke="#bdbdbd" stroke-width="2" stroke-linecap="round" />
+        {pins.map((x) => (
+          <path
+            d={`M${x} 57v-9m0 88v9`}
+            stroke="#bdbdbd"
+            stroke-width="2.6"
+            stroke-linecap="round"
+          />
+        ))}
+        {screws.map(([cx, cy]) => (
+          <circle cx={cx} cy={cy} r="5.6" fill="#0a0a0a" stroke="#aaa" stroke-width="1.4" />
+        ))}
+        <path d="M240 99h18l19-18h30" stroke="#ffd600" stroke-width="2.6" />
+        <circle cx="308" cy="81" r="4.3" fill="#ffd600" />
+      </g>
+    </g>
+    <g class="product-deck product-deck--ui">
+      <g transform="matrix(.96 .3 -.86 .38 226 58)" stroke-linejoin="round" fill="none">
+        <rect
+          x="4"
+          y="9"
+          width="350"
+          height="194"
+          rx="24"
+          stroke="#5b5b5b"
+          fill="#0b0b0b"
+          stroke-width="2.4"
+        />
+        <rect
+          width="350"
+          height="194"
+          rx="24"
+          fill="url(#product-layer-surface)"
+          stroke="#f3f3f3"
+          stroke-width="2.2"
+        />
+        <path d="M1 43h348" stroke="#828282" stroke-width="1.8" />
+        <path d="M29 22h7m11 0h7m11 0h7" stroke="#ddd" stroke-width="4" stroke-linecap="round" />
+        <path
+          d="M25 92h75M25 119h52m-52 28h63"
+          stroke="#949494"
+          stroke-width="3"
+          stroke-linecap="round"
+        />
+        <rect
+          x="122"
+          y="65"
+          width="204"
+          height="99"
+          rx="8"
+          stroke="#858585"
+          stroke-width="1.6"
+          fill="#121212"
+        />
+        <path d="M139 92h171m-171 24h171m-171 24h171" stroke="#4e4e4e" stroke-width="1.2" />
+        <path
+          d="M141 136l20-10 14 3 17-17 20 9 23-25 16 6 18-13 12 7 28-17"
+          stroke="#f2f2f2"
+          stroke-width="2.3"
+          stroke-linecap="round"
+        />
+        <circle cx="308" cy="79" r="3.6" fill="#ffd600" />
+      </g>
+    </g>
+    <g
+      class="layer-labels"
+      font-family="ui-monospace, monospace"
+      font-size="12"
+      letter-spacing="1.1"
+      fill="#d0d0d0"
+    >
+      <path d="M485 160h65m-61 95h61m-61 96h61" stroke="#747474" fill="none" />
+      <text x="559" y="164">
+        SOFTWARE
+      </text>
+      <text x="559" y="259">
+        KRETSKORT
+      </text>
+      <text x="559" y="355">
+        KAPSLING
+      </text>
+    </g>
+  </svg>
+  <figcaption class="layer-caption">
+    <span>Én leveranse. Tre fag.</span>
+    <button type="button" class="layer-toggle" aria-controls="produktlag" data-layer-toggle hidden>
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path
+          d="m8 2 6 3.2L8 8.4 2 5.2 8 2Zm6 6.1L8 11.3 2 8.1m12 3L8 14.3 2 11.1"
+          stroke="currentColor"
+          stroke-width="1.15"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <span data-layer-action>Samle lagene</span>
+    </button>
+  </figcaption>
+</figure>
+<script>
+  for (const product of document.querySelectorAll<HTMLElement>("[data-product-layers]")) {
+    const button = product.querySelector<HTMLButtonElement>("[data-layer-toggle]");
+    const label = product.querySelector("[data-layer-action]");
+    if (!button || !label) continue;
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      const assembled = product.dataset.view === "assembled";
+      product.dataset.view = assembled ? "exploded" : "assembled";
+      label.textContent = assembled ? "Samle lagene" : "Skill lagene";
+    });
+  }
+</script>

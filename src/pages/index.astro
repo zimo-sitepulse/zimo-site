@@ -1,6 +1,7 @@
 ---
 import "../styles/zimo.css";
 import SitePulseDemo from "../components/SitePulseDemo.astro";
+import ProductLayers from "../components/ProductLayers.astro";
 const services = [
   {
     title: "Design og CAD",
@@ -105,15 +106,7 @@ const mail = "mailto:mads.falk@zimo.no?subject=Prosjekt%20med%20ZiMO";
             </a>
           </div>
         </div>
-        <div class="form-art" aria-hidden="true">
-          <img
-            src="/images/zimo-contour.svg"
-            alt=""
-            width="760"
-            height="680"
-            fetchpriority="high"
-          />
-        </div>
+        <ProductLayers />
       </section>
       <section class="wrap section service-section" id="kompetanse" aria-labelledby="service-title">
         <div class="service-heading">

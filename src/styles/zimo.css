@@ -688,3 +688,91 @@ section[id] {
     font-size: 0.73rem;
   }
 }
+
+/* Product illustration: wireframe layers, not a product-specific render. */
+.product-layers {
+  width: min(57%, 830px);
+  position: absolute;
+  right: max(1.2rem, calc(var(--gutter) * 0.52));
+  top: 50%;
+  transform: translateY(-45%);
+  z-index: 1;
+}
+.product-layers > svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.product-deck,
+.layer-guides,
+.layer-labels {
+  transition:
+    transform 0.64s cubic-bezier(0.22, 0.75, 0.22, 1),
+    opacity 0.42s ease;
+}
+.product-layers[data-view="assembled"] .product-deck--ui {
+  transform: translateY(81px);
+}
+.product-layers[data-view="assembled"] .product-deck--pcb {
+  transform: translateY(8px);
+}
+.product-layers[data-view="assembled"] .product-deck--shell {
+  transform: translateY(-64px);
+}
+.product-layers[data-view="assembled"] .layer-guides,
+.product-layers[data-view="assembled"] .layer-labels {
+  opacity: 0;
+}
+.layer-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.9rem;
+  margin: -0.25rem 7% 0 13%;
+  padding-top: 0.5rem;
+  border-top: 1px solid #383838;
+  color: #bdbdbd;
+  font: 0.81rem/1.35 var(--mono);
+  letter-spacing: 0.015em;
+}
+.layer-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.3rem 0.55rem;
+  color: #f0f0f0;
+  background: transparent;
+  border: 0;
+  border-radius: 0.2rem;
+  font: inherit;
+  cursor: pointer;
+}
+.layer-toggle[hidden] {
+  display: none;
+}
+.layer-toggle:hover {
+  background: #222;
+}
+@media (max-width: 780px) {
+  .product-layers {
+    position: relative;
+    top: auto;
+    right: auto;
+    transform: none;
+    width: min(100%, 560px);
+    margin: 1.25rem auto 1.4rem;
+  }
+  .layer-caption {
+    margin-inline: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-deck,
+  .layer-guides,
+  .layer-labels {
+    transition: none;
+  }
+}
