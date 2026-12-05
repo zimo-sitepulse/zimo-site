@@ -2,22 +2,44 @@
 import "../styles/zimo.css";
 const services = [
   {
-    key: "01",
-    label: "Hardware",
-    title: "Elektronikk og mekanikk",
-    copy: "Kretskort, sensorer, kapslinger og produksjonstegninger. Vi kan designe på nytt eller bygge videre på utstyret du har.",
+    title: "Design og konstruksjon",
+    copy: "3D-modeller, kapslinger og produksjonstegninger.",
+    icon: "M4 17.5 16 5.5 19 8.5 7 20.5 3 21z M13 8.5l3 3 M6 15.5l3 3",
   },
   {
-    key: "02",
-    label: "Interface",
-    title: "Betjening og programvare",
-    copy: "Fastvare, operatørskjermer og lokale apper. Vi utvikler grensesnittet rundt det folk faktisk skal gjøre med produktet.",
+    title: "CNC-maskinering",
+    copy: "Vi klargjør filene og bestiller delene hos JLC.",
+    icon: "M3 6h18 M6 6v5h12V6 M10 11v4l2 2 2-2v-4 M4 21h16 M7 21v-3h10v3",
   },
   {
-    key: "03",
-    label: "Connectivity",
-    title: "Tilkobling og data",
-    copy: "Koble utstyr til et dashboard for status, målehistorikk og varsler. Vi utvikler både kommunikasjonen fra enheten og løsningen folk bruker.",
+    title: "Sprøytestøping",
+    copy: "Støpeformer, teststøp og plastdeler.",
+    icon: "M4 6h7v12H4z M13 6h7v12h-7z M8 9h8 M8 15h8 M2 12h2 M20 12h2",
+  },
+  {
+    title: "Kretskort (PCB)",
+    copy: "Skjema, layout og produksjon av kretskort.",
+    icon: "M4 4h16v16H4z M9 9h6v6H9z M12 4v5 M12 15v5 M4 12h5 M15 12h5",
+  },
+  {
+    title: "3D-printing",
+    copy: "Prototyper, festedeler og jigger.",
+    icon: "M12 3 21 8l-9 5-9-5z M3 8v9l9 5 9-5V8 M12 13v9",
+  },
+  {
+    title: "Programvare og HMI",
+    copy: "Firmware, operatørskjermer og webapper.",
+    icon: "M3 5h18v12H3z M8 21h8 M12 17v4 M8 9l-2 2 2 2 M16 9l2 2-2 2",
+  },
+  {
+    title: "Sensorer og sky",
+    copy: "Datainnsamling, tilkobling og dashboard.",
+    icon: "M3 16h3l2-7 3 11 3-14 2 10h5 M3 4h18",
+  },
+  {
+    title: "Montering og test",
+    copy: "Sammenstilling og funksjonstest av det vi utvikler.",
+    icon: "M5 5h14v16H5z M9 5V3h6v2 M8 13l2.5 2.5L16 10",
   },
 ];
 const mail = "mailto:mads.falk@zimo.no?subject=Prosjekt%20med%20ZiMO";
@@ -28,15 +50,15 @@ const mail = "mailto:mads.falk@zimo.no?subject=Prosjekt%20med%20ZiMO";
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>ZiMO | Elektronikk og programvare for fysiske produkter</title>
+    <title>ZiMO | Design, produksjon og programvare</title>
     <meta
       name="description"
-      content="ZiMO utvikler og oppgraderer fysiske produkter. Fra kretskort, fastvare og mekanikk til operatørskjermer og skyløsninger."
+      content="Design, CNC-maskinering via JLC, sprøytestøping, kretskort, 3D-printing og programvare. Praktisk produktutvikling fra ZiMO i Stavanger."
     />
-    <meta property="og:title" content="ZiMO | Elektronikk og programvare for fysiske produkter" />
+    <meta property="og:title" content="ZiMO | Design, produksjon og programvare" />
     <meta
       property="og:description"
-      content="Utvikling og oppgradering, fra kretskort og kapsling til skjerm og sky."
+      content="Praktisk produktutvikling, fra tegning og fysisk del til skjerm og sky."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.zimo.no/" />
@@ -53,7 +75,7 @@ const mail = "mailto:mads.falk@zimo.no?subject=Prosjekt%20med%20ZiMO";
         <img src="/brand/ZiMO_full_white.svg" alt="ZiMO" width="89" height="31" />
       </a>
       <nav aria-label="Hovedmeny">
-        <a href="#kompetanse">Kompetanse</a>
+        <a href="#kompetanse">Tjenester</a>
         <a href="#sitepulse">Prosjekt</a>
         <a href="#kontakt">Kontakt</a>
       </nav>
@@ -65,20 +87,20 @@ const mail = "mailto:mads.falk@zimo.no?subject=Prosjekt%20med%20ZiMO";
             <span></span> Produktutvikling · Stavanger
           </p>
           <h1 id="hero-title">
-            Neste versjon
+            Design, produksjon
             <br />
-            av produktet <em>ditt.</em>
+            og <em>programvare.</em>
           </h1>
           <p class="lead">
-            ZiMO utvikler og oppgraderer fysiske produkter. Vi får elektronikk, mekanikk, skjerm og
-            sky til å fungere sammen.
+            Vi er et lite, hands-on team. Vi hjelper deg med én del eller hele produktet, og holder
+            kostnadene nede ved å velge enkle løsninger der de holder.
           </p>
           <div class="actions">
-            <a class="button primary" href="#kontakt">
-              Snakk med oss
+            <a class="button primary" href="#kompetanse">
+              Se hva vi gjør
             </a>
-            <a class="button secondary" href="#sitepulse">
-              Se hva vi har utviklet
+            <a class="button secondary" href="#kontakt">
+              Snakk med oss
             </a>
           </div>
         </div>
@@ -139,29 +161,29 @@ const mail = "mailto:mads.falk@zimo.no?subject=Prosjekt%20med%20ZiMO";
           </div>
         </div>
       </section>
-      <section class="wrap section" id="kompetanse">
-        <div class="section-title">
-          <p class="eyebrow">
-            <span></span> Kompetanse
-          </p>
-          <h2>Én del eller hele produktet.</h2>
-          <p>
-            Har du et kort som må redesignes, en skjerm som må bli enklere å bruke, eller et produkt
-            som skal kobles på nett? Vi starter med det du trenger.
-          </p>
-        </div>
-        <div class="services">
-          {services.map((s) => (
-            <article>
-              <div class="service-index">
-                <span>{s.key}</span>
-                <span>{s.label}</span>
-              </div>
-              <h3>{s.title}</h3>
-              <p>{s.copy}</p>
-            </article>
+      <section class="wrap section service-section" id="kompetanse" aria-labelledby="service-title">
+        <h2 id="service-title">Dette hjelper vi med</h2>
+        <ul class="service-list">
+          {services.map(({ title, copy, icon }) => (
+            <li>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                width="25"
+                height="25"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d={icon} />
+              </svg>
+              <h3>{title}</h3>
+              <p>{copy}</p>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
       <section class="case-zone" id="sitepulse">
         <div class="wrap section case">
@@ -173,17 +195,10 @@ const mail = "mailto:mads.falk@zimo.no?subject=Prosjekt%20med%20ZiMO";
               SitePulse<span>.</span>
             </h2>
             <p class="case-lead">
-              En sammenhengende løsning for målinger på byggeplassen, fra sensorer og gateway til
-              oversikt i nettleseren.
-            </p>
-            <p>
-              SitePulse viser hvordan ZiMO jobber når maskinvare, kommunikasjon og programvare må
-              utvikles som ett produkt. Løsningen ble utviklet med tanke på utrulling til flere
-              byggeplasser.
+              Sensorer, gateway og egen skyløsning for målinger på byggeplassen.
             </p>
             <p class="case-status">
-              <strong>Status:</strong> Avsluttet utviklingsprosjekt. Ikke et produkt som selges i
-              dag.
+              Utviklet med tanke på serieproduksjon. Avsluttet utviklingsprosjekt.
             </p>
           </div>
           <div class="case-visual">
@@ -197,76 +212,7 @@ const mail = "mailto:mads.falk@zimo.no?subject=Prosjekt%20med%20ZiMO";
               />
               <figcaption>SitePulse-gateway · Produktvisualisering</figcaption>
             </figure>
-            <figure
-              class="system"
-              aria-label="SitePulse: Fra sensor via gateway og sky til dashboard"
-            >
-              <figcaption>
-                ARKITEKTUR <span>ILLUSTRERT</span>
-              </figcaption>
-              <ol>
-                <li>
-                  <b>01</b>
-                  <div>
-                    <strong>Sensorer</strong>
-                    <span>Måler forhold på byggeplassen</span>
-                  </div>
-                </li>
-                <li>
-                  <b>02</b>
-                  <div>
-                    <strong>Gateway</strong>
-                    <span>Samler inn og sender målingene</span>
-                  </div>
-                </li>
-                <li>
-                  <b>03</b>
-                  <div>
-                    <strong>Skyplattform</strong>
-                    <span>Lagrer og behandler data</span>
-                  </div>
-                </li>
-                <li>
-                  <b>04</b>
-                  <div>
-                    <strong>Dashboard</strong>
-                    <span>Gjør målingene tilgjengelige</span>
-                  </div>
-                </li>
-              </ol>
-            </figure>
           </div>
-        </div>
-      </section>
-      <section class="wrap section approach">
-        <div class="section-title">
-          <p class="eyebrow">
-            <span></span> Slik jobber vi
-          </p>
-          <h2>Lite team. Kort vei til den som bygger.</h2>
-        </div>
-        <div class="principles">
-          <article>
-            <h3>Direkte kontakt</h3>
-            <p>
-              Du snakker med den som skal utvikle løsningen. Det gjør det enklere å avklare detaljer
-              og ta beslutninger underveis.
-            </p>
-          </article>
-          <article>
-            <h3>Bruk pengene der det betyr noe</h3>
-            <p>
-              Vi tar utgangspunkt i det du allerede har, avgrenser første leveranse og velger
-              standarddeler der de gjør jobben.
-            </p>
-          </article>
-          <article>
-            <h3>Bygget for neste steg</h3>
-            <p>
-              Vi avtaler hva som skal testes og hva du trenger av dokumentasjon for å kunne
-              produsere, drifte eller videreutvikle løsningen.
-            </p>
-          </article>
         </div>
       </section>
       <section class="contact-zone" id="kontakt">
@@ -275,15 +221,8 @@ const mail = "mailto:mads.falk@zimo.no?subject=Prosjekt%20med%20ZiMO";
             <p class="eyebrow">
               <span></span> Ta kontakt
             </p>
-            <h2>
-              Hva vil du bygge
-              <br />
-              eller forbedre?
-            </h2>
-            <p>
-              Fortell kort hva du har i dag og hva neste versjon skal gjøre. Så ser vi hva som gir
-              mening å utvikle først.
-            </p>
+            <h2>Hva trenger du hjelp med?</h2>
+            <p>Send oss en skisse, en fil eller en kort beskrivelse.</p>
           </div>
           <div class="contact-card">
             <strong>Mads Falk</strong>
