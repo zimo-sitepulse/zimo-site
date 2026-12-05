@@ -1,23 +1,323 @@
 ---
-import { site } from "../data/site";
-const destination = site.home;
+import "../styles/zimo.css";
+const services = [
+  {
+    key: "01",
+    label: "Hardware",
+    title: "Elektronikk og mekanikk",
+    copy: "Kretskort, sensorer, kapslinger og produksjonstegninger. Vi kan designe på nytt eller bygge videre på utstyret du har.",
+  },
+  {
+    key: "02",
+    label: "Interface",
+    title: "Betjening og programvare",
+    copy: "Fastvare, operatørskjermer og lokale apper. Vi utvikler grensesnittet rundt det folk faktisk skal gjøre med produktet.",
+  },
+  {
+    key: "03",
+    label: "Connectivity",
+    title: "Tilkobling og data",
+    copy: "Koble utstyr til et dashboard for status, målehistorikk og varsler. Vi utvikler både kommunikasjonen fra enheten og løsningen folk bruker.",
+  },
+];
+const mail = "mailto:mads.falk@zimo.no?subject=Prosjekt%20med%20ZiMO";
 ---
 
 <!doctype html>
-<html lang="no">
+<html lang="nb">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="refresh" content={`0; url=${destination}`} />
-    <link rel="canonical" href={new URL(destination, site.url)} />
-    <title>SitePulse - ZiMO</title>
-    <script is:inline define:vars={{ destination }}>
-      window.location.replace(destination);
-    </script>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ZiMO | Elektronikk og programvare for fysiske produkter</title>
+    <meta
+      name="description"
+      content="ZiMO utvikler og oppgraderer fysiske produkter. Fra kretskort, fastvare og mekanikk til operatørskjermer og skyløsninger."
+    />
+    <meta property="og:title" content="ZiMO | Elektronikk og programvare for fysiske produkter" />
+    <meta
+      property="og:description"
+      content="Utvikling og oppgradering, fra kretskort og kapsling til skjerm og sky."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.zimo.no/" />
+    <link rel="canonical" href="https://www.zimo.no/" />
+    <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#101210" />
   </head>
   <body>
-    <p>
-      Du blir sendt videre til <a href={destination}>SitePulse</a>.
-    </p>
+    <a class="skip" href="#innhold">
+      Hopp til innhold
+    </a>
+    <header class="wrap header">
+      <a class="brand" href="/" aria-label="ZiMO forside">
+        <img src="/brand/ZiMO_full_white.svg" alt="ZiMO" width="89" height="31" />
+      </a>
+      <nav aria-label="Hovedmeny">
+        <a href="#kompetanse">Kompetanse</a>
+        <a href="#sitepulse">Prosjekt</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+    </header>
+    <main id="innhold">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span></span> Produktutvikling · Stavanger
+          </p>
+          <h1 id="hero-title">
+            Neste versjon
+            <br />
+            av produktet <em>ditt.</em>
+          </h1>
+          <p class="lead">
+            ZiMO utvikler og oppgraderer fysiske produkter. Vi får elektronikk, mekanikk, skjerm og
+            sky til å fungere sammen.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="#kontakt">
+              Snakk med oss
+            </a>
+            <a class="button secondary" href="#sitepulse">
+              Se hva vi har utviklet
+            </a>
+          </div>
+        </div>
+        <div class="render" id="render">
+          <div class="render-label">
+            <span>ZiMO / PRODUKTUTVIKLING</span>
+            <span>TEKNISK ILLUSTRASJON</span>
+          </div>
+          <div class="fallback" aria-hidden="true">
+            <svg viewBox="0 0 440 380" width="440" height="380" fill="none">
+              <defs>
+                <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse">
+                  <path d="M18 0H0v18" stroke="#667063" stroke-opacity=".35" />
+                </pattern>
+              </defs>
+              <path d="M36 276 210 190l194 94-173 87z" fill="url(#grid)" opacity=".65" />
+              <path d="m68 252 150-76 156 74-150 80z" fill="#242d28" stroke="#6c796b" />
+              <path d="m68 252 156 78 150-80v14l-150 82-156-80z" fill="#1a211e" stroke="#6c796b" />
+              <path d="m68 183 150-76 156 74-150 80z" fill="#3c5650" stroke="#94aa9c" />
+              <path d="m68 183 156 78 150-80v10l-150 80-156-78z" fill="#293b38" stroke="#94aa9c" />
+              <path
+                d="m169 172 53-27 52 25-53 28z"
+                fill="#1a221e"
+                stroke="#edcf3a"
+                stroke-width="2"
+              />
+              <path
+                d="m120 186 29-14m94 40 55-28m-144 8 48 23m58-57 23-12"
+                stroke="#ead35d"
+                stroke-width="2"
+              />
+              <path
+                d="m68 111 150-76 156 74-150 80z"
+                fill="#dccb63"
+                fill-opacity=".25"
+                stroke="#f5dd60"
+              />
+              <path
+                d="m88 109 130-65 134 65-128 68z"
+                fill="#f9e46b"
+                fill-opacity=".12"
+                stroke="#ad9e51"
+              />
+              <path
+                d="M68 112v140m306-142v140M224 190v140"
+                stroke="#f1d953"
+                stroke-opacity=".4"
+                stroke-dasharray="4 7"
+              />
+              <circle cx="68" cy="111" r="4" fill="#ffde38" />
+              <circle cx="374" cy="109" r="4" fill="#ffde38" />
+            </svg>
+          </div>
+          <div class="canvas" data-model aria-hidden="true"></div>
+          <div class="render-label bottom">
+            <span>KAPSLING / PCB / GRENSESNITT</span>
+            <span>ZiMO</span>
+          </div>
+        </div>
+      </section>
+      <section class="wrap section" id="kompetanse">
+        <div class="section-title">
+          <p class="eyebrow">
+            <span></span> Kompetanse
+          </p>
+          <h2>Én del eller hele produktet.</h2>
+          <p>
+            Har du et kort som må redesignes, en skjerm som må bli enklere å bruke, eller et produkt
+            som skal kobles på nett? Vi starter med det du trenger.
+          </p>
+        </div>
+        <div class="services">
+          {services.map((s) => (
+            <article>
+              <div class="service-index">
+                <span>{s.key}</span>
+                <span>{s.label}</span>
+              </div>
+              <h3>{s.title}</h3>
+              <p>{s.copy}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section class="case-zone" id="sitepulse">
+        <div class="wrap section case">
+          <div>
+            <p class="eyebrow">
+              <span></span> Utvalgt utviklingsprosjekt
+            </p>
+            <h2>
+              SitePulse<span>.</span>
+            </h2>
+            <p class="case-lead">
+              En sammenhengende løsning for målinger på byggeplassen, fra sensorer og gateway til
+              oversikt i nettleseren.
+            </p>
+            <p>
+              SitePulse viser hvordan ZiMO jobber når maskinvare, kommunikasjon og programvare må
+              utvikles som ett produkt. Løsningen ble utviklet med tanke på utrulling til flere
+              byggeplasser.
+            </p>
+            <p class="case-status">
+              <strong>Status:</strong> Avsluttet utviklingsprosjekt. Ikke et produkt som selges i
+              dag.
+            </p>
+          </div>
+          <div class="case-visual">
+            <figure class="product-image">
+              <img
+                src="/images/sitepulse-gateway.webp"
+                alt="Digital visualisering av SitePulse-gatewayen"
+                width="760"
+                height="506"
+                loading="lazy"
+              />
+              <figcaption>SitePulse-gateway · Produktvisualisering</figcaption>
+            </figure>
+            <figure
+              class="system"
+              aria-label="SitePulse: Fra sensor via gateway og sky til dashboard"
+            >
+              <figcaption>
+                ARKITEKTUR <span>ILLUSTRERT</span>
+              </figcaption>
+              <ol>
+                <li>
+                  <b>01</b>
+                  <div>
+                    <strong>Sensorer</strong>
+                    <span>Måler forhold på byggeplassen</span>
+                  </div>
+                </li>
+                <li>
+                  <b>02</b>
+                  <div>
+                    <strong>Gateway</strong>
+                    <span>Samler inn og sender målingene</span>
+                  </div>
+                </li>
+                <li>
+                  <b>03</b>
+                  <div>
+                    <strong>Skyplattform</strong>
+                    <span>Lagrer og behandler data</span>
+                  </div>
+                </li>
+                <li>
+                  <b>04</b>
+                  <div>
+                    <strong>Dashboard</strong>
+                    <span>Gjør målingene tilgjengelige</span>
+                  </div>
+                </li>
+              </ol>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section class="wrap section approach">
+        <div class="section-title">
+          <p class="eyebrow">
+            <span></span> Slik jobber vi
+          </p>
+          <h2>Lite team. Kort vei til den som bygger.</h2>
+        </div>
+        <div class="principles">
+          <article>
+            <h3>Direkte kontakt</h3>
+            <p>
+              Du snakker med den som skal utvikle løsningen. Det gjør det enklere å avklare detaljer
+              og ta beslutninger underveis.
+            </p>
+          </article>
+          <article>
+            <h3>Bruk pengene der det betyr noe</h3>
+            <p>
+              Vi tar utgangspunkt i det du allerede har, avgrenser første leveranse og velger
+              standarddeler der de gjør jobben.
+            </p>
+          </article>
+          <article>
+            <h3>Bygget for neste steg</h3>
+            <p>
+              Vi avtaler hva som skal testes og hva du trenger av dokumentasjon for å kunne
+              produsere, drifte eller videreutvikle løsningen.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section class="contact-zone" id="kontakt">
+        <div class="wrap section contact">
+          <div>
+            <p class="eyebrow">
+              <span></span> Ta kontakt
+            </p>
+            <h2>
+              Hva vil du bygge
+              <br />
+              eller forbedre?
+            </h2>
+            <p>
+              Fortell kort hva du har i dag og hva neste versjon skal gjøre. Så ser vi hva som gir
+              mening å utvikle først.
+            </p>
+          </div>
+          <div class="contact-card">
+            <strong>Mads Falk</strong>
+            <span>ZiMO AS · Stavanger</span>
+            <a class="button primary" href={mail}>
+              Send en e-post
+            </a>
+            <a class="email" href="mailto:mads.falk@zimo.no">
+              mads.falk@zimo.no
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap footer">
+      <a class="brand" href="/" aria-label="ZiMO forside">
+        <img src="/brand/ZiMO_full_white.svg" alt="ZiMO" width="74" height="26" />
+      </a>
+      <span>ZiMO AS · Org.nr. 933 857 379</span>
+      <a href="https://www.linkedin.com/company/94825200/">LinkedIn</a>
+    </footer>
+    <script>
+      const mount = document.querySelector<HTMLElement>("[data-model]");
+      if (mount && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const target = mount;
+        const observer = new IntersectionObserver(([entry]) => {
+          if (!entry?.isIntersecting) return;
+          observer.disconnect();
+          import("../scripts/zimo-model")
+            .then(({ mountModel }) => mountModel(target))
+            .catch(() => {});
+        });
+        observer.observe(target);
+      }
+    </script>
   </body>
 </html>
