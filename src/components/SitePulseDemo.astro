@@ -1,0 +1,118 @@
+---
+const readings = [
+  ["temperature", "Temperatur"],
+  ["humidity", "Luftfuktighet"],
+  ["co2", "CO₂"],
+];
+---
+
+<div class="workbench" data-workbench id="demo">
+  <header class="bench-header">
+    <div>
+      <p class="bench-brand">
+        <span></span> SitePulse / Demo
+      </p>
+      <h3>Sensordata</h3>
+    </div>
+    <p class="bench-badge">Simulerte data</p>
+  </header>
+  <div class="bench-controls">
+    <div class="bench-metrics" role="group" aria-label="Måling">
+      {readings.map(([id, label], index) => (
+        <button type="button" data-metric={id} aria-pressed={index === 0 ? "true" : "false"}>
+          {label}
+        </button>
+      ))}
+    </div>
+    <div class="bench-range" role="group" aria-label="Tidsrom">
+      <button type="button" data-range="24" aria-pressed="true" aria-label="Siste 24 timer">
+        24 t
+      </button>
+      <button type="button" data-range="168" aria-pressed="false" aria-label="Siste 7 dager">
+        7 d
+      </button>
+    </div>
+  </div>
+  <div class="bench-reading" aria-live="polite">
+    <div>
+      <span class="bench-label">Siste måling</span>
+      <strong>
+        <span data-reading>21,7</span> <small data-unit>°C</small>
+      </strong>
+    </div>
+    <div class="bench-summary">
+      <span class="bench-label">Høyeste i perioden</span>
+      <b data-peak>23,6 °C</b>
+    </div>
+  </div>
+  <div class="bench-chart" role="img" aria-label="Temperatur over siste 24 timer.">
+    <div class="bench-axis" aria-hidden="true">
+      <span data-axis="hi">27</span>
+      <span data-axis="mid">22</span>
+      <span data-axis="lo">17</span>
+    </div>
+    <svg viewBox="0 0 640 174" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient
+          id="demo-chart-fill"
+          x1="0"
+          x2="0"
+          y1="0"
+          y2="1"
+          gradientUnits="objectBoundingBox"
+        >
+          <stop offset="0%" stop-color="#f4f4f4" stop-opacity=".16" />
+          <stop offset="100%" stop-color="#f4f4f4" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M0 1H640M0 87H640M0 173H640"
+        fill="none"
+        stroke="#414141"
+        vector-effect="non-scaling-stroke"
+      />
+      <path
+        data-area
+        d="M0 120L80 111L160 123L240 86L320 69L400 75L480 59L560 81L640 91L640 173H0Z"
+        fill="url(#demo-chart-fill)"
+      />
+      <path
+        data-trend
+        d="M0 120L80 111L160 123L240 86L320 69L400 75L480 59L560 81L640 91"
+        fill="none"
+        stroke="#fafafa"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        vector-effect="non-scaling-stroke"
+      />
+      <path
+        data-guide
+        visibility="hidden"
+        d=""
+        stroke="#ffd600"
+        stroke-dasharray="4 5"
+        vector-effect="non-scaling-stroke"
+      />
+      <path data-point fill="#fafafa" d="" />
+    </svg>
+    <div class="bench-x" aria-hidden="true">
+      <span data-start>24 t siden</span>
+      <span data-middle>12 t siden</span>
+      <span>Nå</span>
+    </div>
+  </div>
+  <footer class="bench-footer">
+    <label class="bench-threshold">
+      <input type="checkbox" data-threshold /> Vis eksempelgrense
+    </label>
+    <span data-limit hidden></span>
+  </footer>
+  <noscript>
+    <p class="bench-fallback">Aktiver JavaScript for å bytte måling og tidsrom.</p>
+  </noscript>
+</div>
+
+<script>
+  import "../scripts/sitepulse-demo";
+</script>
