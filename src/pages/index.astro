@@ -2,6 +2,7 @@
 import "../styles/zimo.css";
 import ParticleStory from "../components/ParticleStory.astro";
 import { serviceGroups, serviceHref } from "../data/services";
+import { companyDescription, homeStructuredData } from "../data/search";
 ---
 
 <!doctype html>
@@ -9,16 +10,11 @@ import { serviceGroups, serviceHref } from "../data/services";
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>ZiMO | Vi utvikler det neste</title>
-    <meta
-      name="description"
-      content="Design, CNC-maskinering, sprøytestøping, kretskort, 3D-printing og programvare. Praktisk produktutvikling fra ZiMO i Stavanger."
-    />
-    <meta property="og:title" content="ZiMO | Design, produksjon og programvare" />
-    <meta
-      property="og:description"
-      content="Praktisk produktutvikling, fra tegning og fysisk del til skjerm og sky."
-    />
+    <title>Produktutvikling i Stavanger | ZiMO</title>
+    <meta name="description" content={companyDescription} />
+    <meta property="og:title" content="Produktutvikling i Stavanger | ZiMO" />
+    <meta property="og:description" content={companyDescription} />
+    <script type="application/ld+json" set:html={JSON.stringify(homeStructuredData)} is:inline />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.zimo.no/" />
     <link rel="canonical" href="https://www.zimo.no/" />
@@ -102,7 +98,7 @@ import { serviceGroups, serviceHref } from "../data/services";
         <img src="/brand/ZiMO_full_white.svg" alt="ZiMO" width="74" height="26" />
       </a>
       <span>ZiMO AS · Org.nr. 933 857 379</span>
-      <a href="https://www.linkedin.com/company/94825200/">LinkedIn</a>
+      <a href="https://www.linkedin.com/company/zimoas/">LinkedIn</a>
     </footer>
   </body>
 </html>

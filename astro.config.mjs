@@ -8,6 +8,6 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
-  site: "https://zimo.no",
+  site: "https://www.zimo.no",
   base: "/",
 });

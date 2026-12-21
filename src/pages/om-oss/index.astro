@@ -2,6 +2,7 @@
 import "../../styles/zimo.css";
 import SiteHeader from "../../components/SiteHeader.astro";
 import ParticleMotif from "../../components/ParticleMotif.astro";
+import { companyDescription, companySummary } from "../../data/search";
 
 const disciplines = [
   {
@@ -20,8 +21,7 @@ const disciplines = [
     href: "/tjenester/programvare-og-hmi/",
   },
 ];
-const description =
-  "ZiMO er et lite produktutviklingsselskap i Stavanger. Vi kombinerer mekanikk, elektronikk og software for å utvikle fysiske produkter.";
+const description = companyDescription;
 ---
 
 <!doctype html>
@@ -55,8 +55,8 @@ const description =
             <br class="hero-break" /> som skal virke<span>.</span>
           </h1>
           <p class="about-intro">
-            ZiMO er et lite produktutviklingsselskap i Stavanger. Vi kombinerer mekanikk,
-            elektronikk og software for å få fysiske produkter til å fungere i praksis.
+            {companySummary} Du snakker direkte med den som gjør jobben, fra første avklaring til
+            det som skal produseres eller testes.
           </p>
         </div>
         <div class="about-mark" aria-hidden="true">
@@ -68,9 +68,8 @@ const description =
         <div>
           <h2 id="approach-title">Bygg det som trengs. Test det som betyr noe.</h2>
           <p>
-            Bak ZiMO står Mads Falk. Du snakker direkte med den som gjør jobben. Sammen finner vi ut
-            hva som må løses først, hva vi kan bruke om igjen, og hvor det er verdt å bruke tid og
-            penger.
+            Bak ZiMO står Mads Falk. Sammen finner vi ut hva som må løses først, hva vi kan bruke om
+            igjen, og hvor det er verdt å bruke tid og penger.
           </p>
           <p>
             Noen trenger bare en maskinert del eller et kretskort. Andre trenger at delene,
@@ -110,7 +109,7 @@ const description =
         <img src="/brand/ZiMO_full_white.svg" alt="ZiMO" width="74" height="26" />
       </a>
       <span>ZiMO AS · Org.nr. 933 857 379</span>
-      <a href="https://www.linkedin.com/company/94825200/">LinkedIn</a>
+      <a href="https://www.linkedin.com/company/zimoas/">LinkedIn</a>
     </footer>
   </body>
 </html>

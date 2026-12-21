@@ -2,6 +2,8 @@
 import "../../styles/zimo.css";
 import SiteHeader from "../../components/SiteHeader.astro";
 import { serviceGroups, serviceHref } from "../../data/services";
+import { serviceDetails } from "../../data/service-details";
+import { siteUrl } from "../../data/search";
 
 export function getStaticPaths() {
   return serviceGroups.flatMap(({ title, services }) =>
@@ -16,7 +18,18 @@ const { service, groupTitle } = Astro.props;
 const group = serviceGroups.find(({ title }) => title === groupTitle);
 const related = group ? [...group.services].filter(({ slug }) => slug !== service.slug) : [];
 const mail = "mailto:mads.falk@zimo.no?subject=" + encodeURIComponent(service.title + " med ZiMO");
-const canonical = new URL(serviceHref(service.slug), "https://www.zimo.no/");
+const canonical = new URL(serviceHref(service.slug), siteUrl);
+const detail = serviceDetails[service.slug];
+const seoTitle = detail?.title ?? service.title;
+const description = detail?.description ?? service.intro;
+const breadcrumbs = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Forside", item: siteUrl + "/" },
+    { "@type": "ListItem", position: 2, name: service.title, item: canonical.toString() },
+  ],
+};
 ---
 
 <!doctype html>
@@ -24,14 +37,15 @@ const canonical = new URL(serviceHref(service.slug), "https://www.zimo.no/");
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>{service.title} | ZiMO</title>
-    <meta name="description" content={service.intro} />
-    <meta property="og:title" content={service.title + " | ZiMO"} />
-    <meta property="og:description" content={service.intro} />
+    <title>{seoTitle} | ZiMO</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={seoTitle + " | ZiMO"} />
+    <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical.toString()} />
     <meta property="og:type" content="website" />
     <link rel="canonical" href={canonical.toString()} />
     <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} is:inline />
     <meta name="theme-color" content="#090a0c" />
   </head>
   <body>
@@ -81,6 +95,20 @@ const canonical = new URL(serviceHref(service.slug), "https://www.zimo.no/");
           </a>
         </section>
       </div>
+      {detail && (
+        <section class="service-guide" aria-labelledby="service-guide-title">
+          <h2 id="service-guide-title">{detail.guideTitle}</h2>
+          <p>{detail.guide}</p>
+          <dl>
+            {detail.questions.map(({ question, answer }) => (
+              <div>
+                <dt>{question}</dt>
+                <dd>{answer}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
       {related.length > 0 && (
         <nav class="related" aria-label="Relaterte tjenester">
           <p class="eyebrow">Mer innen {groupTitle}</p>
@@ -101,7 +129,7 @@ const canonical = new URL(serviceHref(service.slug), "https://www.zimo.no/");
         <img src="/brand/ZiMO_full_white.svg" alt="ZiMO" width="74" height="26" />
       </a>
       <span>ZiMO AS · Org.nr. 933 857 379</span>
-      <a href="https://www.linkedin.com/company/94825200/">LinkedIn</a>
+      <a href="https://www.linkedin.com/company/zimoas/">LinkedIn</a>
     </footer>
   </body>
 </html>
@@ -186,6 +214,40 @@ const canonical = new URL(serviceHref(service.slug), "https://www.zimo.no/");
   .detail-info a {
     margin-top: 1.15rem;
     gap: 0.45rem;
+  }
+  .service-guide {
+    border-bottom: 1px solid var(--rule);
+    padding-block: clamp(1.55rem, 4vw, 3.3rem);
+  }
+  .service-guide h2 {
+    font-weight: 550;
+    letter-spacing: -0.04em;
+    line-height: 1.13;
+    font-size: clamp(1.4rem, 3vw, 2.15rem);
+  }
+  .service-guide > p {
+    color: var(--muted);
+    max-width: 67ch;
+    margin-top: 0.65rem;
+  }
+  .service-guide dl {
+    display: grid;
+    gap: 1.2rem clamp(1.2rem, 4vw, 2.7rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 1.35rem 0 0;
+  }
+  .service-guide dt {
+    font-weight: 600;
+  }
+  .service-guide dd {
+    margin: 0.32rem 0 0;
+    color: var(--muted);
+    max-width: 45ch;
+  }
+  @media (max-width: 650px) {
+    .service-guide dl {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
   .related {
     margin-top: clamp(1.6rem, 5vw, 3rem);

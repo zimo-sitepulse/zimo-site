@@ -8,8 +8,9 @@ interface Props {
   description: string;
   page: "contact" | "products";
   motif: "knot" | "horizon";
+  noindex?: boolean;
 }
-const { title, description, page, motif } = Astro.props;
+const { title, description, page, motif, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, "https://www.zimo.no/").toString();
 ---
 
@@ -20,6 +21,7 @@ const canonical = new URL(Astro.url.pathname, "https://www.zimo.no/").toString()
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>{title} | ZiMO</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <meta property="og:title" content={title + " | ZiMO"} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -46,7 +48,7 @@ const canonical = new URL(Astro.url.pathname, "https://www.zimo.no/").toString()
         <img src="/brand/ZiMO_full_white.svg" alt="ZiMO" width="74" height="26" />
       </a>
       <span>ZiMO AS · Org.nr. 933 857 379</span>
-      <a href="https://www.linkedin.com/company/94825200/">LinkedIn</a>
+      <a href="https://www.linkedin.com/company/zimoas/">LinkedIn</a>
     </footer>
   </body>
 </html>
