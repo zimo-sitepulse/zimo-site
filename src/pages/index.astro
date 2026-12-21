@@ -1,48 +1,7 @@
 ---
 import "../styles/zimo.css";
 import ParticleStory from "../components/ParticleStory.astro";
-const services = [
-  {
-    title: "Design og CAD",
-    copy: "3D-modeller, kapslinger og tegninger.",
-    icon: "M4 17.5 16 5.5 19 8.5 7 20.5 3 21z M13 8.5l3 3 M6 15.5l3 3",
-  },
-  {
-    title: "CNC-maskinering",
-    copy: "Vi klargjør produksjonsfilene og skaffer de maskinerte delene.",
-    icon: "M3 6h18 M6 6v5h12V6 M10 11v4l2 2 2-2v-4 M4 21h16 M7 21v-3h10v3",
-  },
-  {
-    title: "Sprøytestøping",
-    copy: "Støpeformer, teststøp og plastdeler.",
-    icon: "M4 6h7v12H4z M13 6h7v12h-7z M8 9h8 M8 15h8 M2 12h2 M20 12h2",
-  },
-  {
-    title: "Kretskort (PCB)",
-    copy: "Skjema, layout og produksjon av kretskort.",
-    icon: "M4 4h16v16H4z M9 9h6v6H9z M12 4v5 M12 15v5 M4 12h5 M15 12h5",
-  },
-  {
-    title: "3D-printing",
-    copy: "Prototyper, festedeler og jigger.",
-    icon: "M12 3 21 8l-9 5-9-5z M3 8v9l9 5 9-5V8 M12 13v9",
-  },
-  {
-    title: "Programvare og HMI",
-    copy: "Firmware, operatørskjermer og webapper.",
-    icon: "M3 5h18v12H3z M8 21h8 M12 17v4 M8 9l-2 2 2 2 M16 9l2 2-2 2",
-  },
-  {
-    title: "Sensorer og sky",
-    copy: "Datainnsamling, tilkobling og dashboard.",
-    icon: "M3 16h3l2-7 3 11 3-14 2 10h5 M3 4h18",
-  },
-  {
-    title: "Montering og test",
-    copy: "Sammenstilling og funksjonstest av det vi utvikler.",
-    icon: "M5 5h14v16H5z M9 5V3h6v2 M8 13l2.5 2.5L16 10",
-  },
-];
+import { serviceGroups, serviceHref } from "../data/services";
 const mail = "mailto:mads.falk@zimo.no?subject=Prosjekt%20med%20ZiMO";
 ---
 
@@ -81,29 +40,41 @@ const mail = "mailto:mads.falk@zimo.no?subject=Prosjekt%20med%20ZiMO";
             <br class="service-break" /> vi med.
           </h2>
         </div>
-        <ul class="service-list">
-          {services.map(({ title, copy, icon }) => (
-            <li>
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                width="25"
-                height="25"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d={icon} />
-              </svg>
-              <div>
-                <h3>{title}</h3>
-                <p>{copy}</p>
-              </div>
-            </li>
+        <div class="service-groups">
+          {serviceGroups.map((group) => (
+            <section class="service-category" aria-label={group.title}>
+              <h3 class="eyebrow">{group.title}</h3>
+              <ul class="service-list">
+                {group.services.map(({ title, copy, icon, slug }) => (
+                  <li>
+                    <a class="service-card" href={serviceHref(slug)}>
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        width="25"
+                        height="25"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d={icon} />
+                      </svg>
+                      <div>
+                        <h4>{title}</h4>
+                        <p>{copy}</p>
+                      </div>
+                      <span class="service-arrow" aria-hidden="true">
+                        ↗
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
-        </ul>
+        </div>
       </section>
       <section class="product-shelf" id="produkter" aria-labelledby="product-title">
         <div class="wrap section product-shelf-inner">
@@ -157,6 +128,41 @@ const mail = "mailto:mads.falk@zimo.no?subject=Prosjekt%20med%20ZiMO";
 </html>
 
 <style>
+  .service-category + .service-category {
+    margin-top: 1.65rem;
+  }
+  .service-category > h3 {
+    margin-bottom: 0.6rem;
+    font-weight: 500;
+  }
+  .service-category .service-list {
+    margin: 0;
+  }
+  .service-category .service-list li {
+    padding: 0;
+    display: block;
+  }
+  .service-card {
+    display: grid;
+    grid-template-columns: 25px minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0.65rem;
+    padding: 0.86rem 0.35rem 0.86rem 0;
+    height: 100%;
+    text-decoration: none;
+  }
+  .service-card h4 {
+    margin: 0 0 0.22rem;
+    font-weight: 620;
+  }
+  .service-arrow {
+    color: var(--accent);
+  }
+  .service-card:hover h4 {
+    text-decoration: underline;
+    text-underline-offset: 0.28em;
+  }
+
   .product-shelf {
     border-block: 1px solid var(--rule);
     background: #101010;

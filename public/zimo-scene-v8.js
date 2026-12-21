@@ -6,24 +6,26 @@ const OPENING = "PTFqfhItNIx+FCE2nn4V0Tg1exJvOOh8FWU55nwWETmffhTqP6B9E/NZkl4TOV0
   const ctx = canvas?.getContext("2d");
   const stage = document.querySelector("#stage");
   const buttons = [...document.querySelectorAll("[data-go]")];
-  const titleFirst = document.querySelector("[data-title-first]"), titleLast = document.querySelector("[data-title-last]");
   const leadFirst = document.querySelector("[data-lead-first]"), leadLast = document.querySelector("[data-lead-last]");
   const count = document.querySelector("#count");
-  if (!stage || !titleFirst || !titleLast || !leadFirst || !leadLast || !count) return;
+  if (!stage || !leadFirst || !leadLast || !count) return;
   const copy = [
-    ["Vi utvikler","det neste","Mekanikk, elektronikk og programvare","for fysiske produkter."],
-    ["Fra modell","til del","CAD, maskinering og 3D-printing.","Sprøytestøping og prototyper."],
-    ["Fra skjema","til kretskort","Kretskort, sensorer og elektronikk.","Design, produksjon og test."],
-    ["Fra signal","til styring","Firmware og operatørskjermer.","Webapper for fysisk utstyr."]
+    null,
+    ["CAD, maskinering og 3D-printing.","Sprøytestøping og prototyper."],
+    ["Kretskort, sensorer og elektronikk.","Design, produksjon og test."],
+    ["Firmware og operatørskjermer.","Webapper for fysisk utstyr."]
   ];
-  let active=0;
+  const motif = [null,0,1,3];
+  let active=1, started=0, introDone=false;
   let raf=0,w=0,h=0,pixelRatio=0,dirty=true,visible=true,last=0,phase=0;
   let jump=null,painted=null;
   function select(n) {
-    if(n===active) return;
+    if(n===active||!copy[n]) return;
+    introDone=true;
+    stage.dataset.sceneReady="";
     const mediaNow=matchMedia("(prefers-reduced-motion: reduce)");
     if(ctx&&painted&&!mediaNow.matches) {
-      jump={to:n,from:painted.slice(),width:w,height:h,started:performance.now()};
+      jump={to:motif[n],from:painted.slice(),width:w,height:h,started:performance.now()};
       stage.dataset.morph="direct";
     }else{
       jump=null;
@@ -32,17 +34,17 @@ const OPENING = "PTFqfhItNIx+FCE2nn4V0Tg1exJvOOh8FWU55nwWETmffhTqP6B9E/NZkl4TOV0
     active=n;
     stage.dataset.chapter=String(n);
     buttons.forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.go===n)));
-    [titleFirst.textContent,titleLast.textContent,leadFirst.textContent,leadLast.textContent]=copy[n];
+    [leadFirst.textContent,leadLast.textContent]=copy[n];
     count.textContent="0"+n+" / 03";
     if(!mediaNow.matches){
       const panel=document.querySelector("#chapter-copy");
-      panel.getAnimations().forEach(a=>a.cancel());
-      panel.animate([{opacity:.48},{opacity:1}],{duration:230,easing:"ease-out"});
+      panel?.getAnimations?.().forEach(a=>a.cancel());
+      panel?.animate?.([{opacity:.48},{opacity:1}],{duration:230,easing:"ease-out"});
     }
     if(ctx)invalidate();
   }
   buttons.forEach(b=>b.addEventListener("click",()=>select(+b.dataset.go)));
-  if(!ctx)return;
+  if(!ctx){stage.dataset.sceneReady="";return;}
 
   const media = matchMedia("(prefers-reduced-motion: reduce)");
   const { sin, cos, PI, hypot, floor, min, max } = Math;
@@ -54,7 +56,7 @@ const OPENING = "PTFqfhItNIx+FCE2nn4V0Tg1exJvOOh8FWU55nwWETmffhTqP6B9E/NZkl4TOV0
   const unit = (x,y,z) => { const d = hypot(x,y,z) || 1; return [x/d,y/d,z/d]; };
   const angle = (k,t) => [
     .51 + sin(t * .50 + k * .15) * (k === 1 ? .30 : .14),
-    -.31 + sin(t * .44 + k * .12) * (k === 1 ? .48 : k === 2 ? .33 : .17),
+    -.31 + sin(t * .44 + k * .12) * (k === 1 ? .48 : .17),
     -.17 + sin(t * .33) * (k === 1 ? .30 : .10)
   ];
   function camera(k,t) {
@@ -98,37 +100,6 @@ const OPENING = "PTFqfhItNIx+FCE2nn4V0Tg1exJvOOh8FWU55nwWETmffhTqP6B9E/NZkl4TOV0
     }
     return model(points,1);
   }
-  function fieldModel() {
-    const cloud=[];
-    for(let j=0;j<26;j++){
-      const angle=TAU*j/26;
-      for(let k=0;k<3;k++){
-        for(let i=0;i<89;i++){
-          const u=i/88, a=angle+1.22*(u-.5)+.23*sin(u*TAU), tall=.39+.21*k;
-          const rad=.235+tall*sin(u*PI)**1.16;
-          const x=-1.32+2.64*u;
-          const y=rad*cos(a)+.12*sin(u*TAU), z=rad*sin(a);
-          const e=.24+.20*k+.24*(.5+.5*cos(a));
-          cloud.push(point(x,y,z,[.12,cos(a)*.99,sin(a)*.99],e,j%7===0&&k===2?.10:0,u));
-        }
-      }
-    }
-    for(const side of [-1,1]){
-      for(let j=0;j<9;j++){
-        const q=.21-.025*j;
-        for(let k=0;k<95;k++){
-          const a=k*TAU/95,x=side*(1.34+j*.031);
-          const r=.255+q;
-          cloud.push(point(x,r*cos(a),r*sin(a),[0,cos(a),sin(a)],.72+.18*random(),j===0?.38:.09,-1));
-        }
-      }
-      for(let i=0;i<550;i++){
-        const a=random()*TAU,r=.30*Math.sqrt(random());
-        cloud.push(point(side*(1.34+.20*(1-r/.30)**2),r*cos(a),r*sin(a),[side,0,0],.39+.29*random(),.15,-1));
-      }
-    }
-    return model(cloud,2);
-  }
   function horizon() {
     const points=[];
     for(let i=0;i<6000;i++){
@@ -141,7 +112,7 @@ const OPENING = "PTFqfhItNIx+FCE2nn4V0Tg1exJvOOh8FWU55nwWETmffhTqP6B9E/NZkl4TOV0
     }
     return model(points,3);
   }
-  const states=[null,knot(),fieldModel(),horizon()];
+  const states=[null,knot(),null,horizon()];
   const intro=atob(OPENING);
   const waves=new Float32Array(N*3);
   for(let i=0;i<N;i++){
@@ -183,7 +154,7 @@ const OPENING = "PTFqfhItNIx+FCE2nn4V0Tg1exJvOOh8FWU55nwWETmffhTqP6B9E/NZkl4TOV0
     const scale=mobile?min(w*(k===3?.23:.27),h*.255):min(w*(k===3?.145:.182),h*(k===3?.225:.218));
     const cx=w*.5,cy=h*(mobile?.60:.61);
     const tumble=k===1?t*.64:0, offset=k===1?sin(t*.58)*h*.012:0;
-    const spin=k===3?t*.39:k===1?t*.23:k===2?sin(t*.51)*.30:0;
+    const spin=k===3?t*.39:k===1?t*.23:0;
     const cs=cos(spin), ss=sin(spin);
     for(let i=0;i<N;i+=step){
       const a=i*9,o=i*5,x=model[a],y=model[a+1],z=model[a+2];
@@ -200,11 +171,10 @@ const OPENING = "PTFqfhItNIx+FCE2nn4V0Tg1exJvOOh8FWU55nwWETmffhTqP6B9E/NZkl4TOV0
       const sheen=k===1?Math.pow(.5+.5*cos(model[a+8]-tumble),8):.08+.12*sin(t*.7+z2*.8);
       out[o]=cx+(x1*cc-y1*sc)*scale*d;
       out[o+1]=cy-(x1*sc+y1*cc)*scale*d+offset;
-      const flux=k===2&&model[a+8]>=0?Math.pow(.5+.5*cos(model[a+8]*TAU-t*2.9+.38*y),13):0;
       const voidFade=k===3&&((out[o]-cx)**2+(out[o+1]-cy)**2)<(scale*.79)**2&&z2<.80?.043:1;
-      out[o+2]=model[a+6]*(.36+.58*lit+.21*sheen+.76*flux)*(.90+.12*z2)*voidFade;
+      out[o+2]=model[a+6]*(.36+.58*lit+.21*sheen)*(.90+.12*z2)*voidFade;
       out[o+3]=(1.02+.47*lit+.32*sheen)*d;
-      out[o+4]=model[a+7]*.64+sheen*(k===1?.25:.07)+flux*.43;
+      out[o+4]=model[a+7]*.64+sheen*(k===1?.25:.07);
       depth[i]=z2;
     }
   }
@@ -214,6 +184,11 @@ const OPENING = "PTFqfhItNIx+FCE2nn4V0Tg1exJvOOh8FWU55nwWETmffhTqP6B9E/NZkl4TOV0
     if(dirty)measure();
     if(!w||!h||!visible){last=0;return;}
     const animate=!media.matches;
+    if(!started)started=now;
+    const bootProgress=introDone||!animate?1:clamp((now-started)/850);
+    if(bootProgress>=1)introDone=true;
+    if(bootProgress>=.26&&!stage.hasAttribute("data-scene-ready"))stage.dataset.sceneReady="";
+
     if(animate&&last&&now-last<27){schedule();return;}
     if(animate&&last)phase+=min(64,now-last)/1000;
     last=animate?now:0;
@@ -241,7 +216,7 @@ const OPENING = "PTFqfhItNIx+FCE2nn4V0Tg1exJvOOh8FWU55nwWETmffhTqP6B9E/NZkl4TOV0
         jump=null;stage.removeAttribute("data-morph");
       }
     }else{
-      at=active;
+      at=motif[active];
       project(at,right,rightDepth,t,mobile,animate,1);
       mode=right;
       depth=rightDepth;
@@ -266,7 +241,8 @@ const OPENING = "PTFqfhItNIx+FCE2nn4V0Tg1exJvOOh8FWU55nwWETmffhTqP6B9E/NZkl4TOV0
         const color=mode[o+4]>.29?1:0;
         if(color!==warm||x<0||x>=w||y<0||y>=h)continue;
         const occlusion=occlusionStrength&&field[floor(x/6)+floor(y/6)*cols]-depth[i]>.25?1-occlusionStrength*.72:1;
-        ctx.globalAlpha=clamp(mode[o+2]*occlusion*(mobile?1.30:1.20));
+        const reveal=bootProgress===1?1:clamp((bootProgress*1.3-Math.abs(x/w-.5)*1.64)*5);
+        ctx.globalAlpha=clamp(mode[o+2]*occlusion*(mobile?1.30:1.20))*reveal;
         const size=mode[o+3]*(mobile?1.10:1);
         ctx.fillRect(x,y,size,size);
       }

@@ -1,0 +1,212 @@
+---
+import { serviceGroups, serviceHref } from "../data/services";
+interface Props {
+  home?: boolean;
+  current?: string;
+}
+const { home = false, current } = Astro.props;
+const root = home ? "" : "/";
+---
+
+<header class:list={["site-head", { "site-head--home": home }]}>
+  <a class="site-brand" href="/" aria-label="ZiMO forside">
+    <img src="/brand/ZiMO_full_white.svg" alt="ZiMO" width="89" height="31" />
+  </a>
+  <nav class="site-links" aria-label="Hovedmeny">
+    <details class="service-nav">
+      <summary>
+        Tjenester
+        <svg aria-hidden="true" width="11" height="7" viewBox="0 0 11 7" fill="none">
+          <path d="m1 1 4.5 4.5L10 1" stroke="currentColor" stroke-width="1.4" />
+        </svg>
+      </summary>
+      <div class="service-dropdown">
+        <div class="service-columns">
+          {serviceGroups.map((group) => (
+            <div class="service-group">
+              <p>{group.title}</p>
+              <ul>
+                {group.services.map(({ title, slug }) => (
+                  <li>
+                    <a
+                      href={serviceHref(slug)}
+                      aria-current={current === slug ? "page" : undefined}
+                    >
+                      {title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <a class="service-overview" href={`${root}#kompetanse`}>
+          Alle tjenester <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </details>
+    <a href={`${root}#produkter`}>Produkter</a>
+    <a href={`${root}#kontakt`}>Kontakt</a>
+  </nav>
+</header>
+<script>
+  for (const menu of document.querySelectorAll<HTMLDetailsElement>(".service-nav")) {
+    const trigger = menu.querySelector("summary");
+    document.addEventListener("click", (event) => {
+      if (menu.open && event.target instanceof Node && !menu.contains(event.target))
+        menu.open = false;
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.open) {
+        menu.open = false;
+        trigger?.focus();
+      }
+    });
+    menu.querySelectorAll("a").forEach((link) =>
+      link.addEventListener("click", (event) => {
+        if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) menu.open = false;
+      }),
+    );
+  }
+</script>
+<style>
+  .site-head {
+    --g: clamp(16px, 5.2vw, 90px);
+    --nav-gold: #f3da74;
+    position: relative;
+    z-index: 3;
+    margin-inline: var(--g);
+    height: clamp(53px, 9svh, 80px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border-bottom: 1px solid #2d3036;
+  }
+  .site-head--home {
+    position: absolute;
+    inset: 0 var(--g) auto;
+    margin: 0;
+  }
+  .site-brand {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    min-height: 44px;
+  }
+  .site-brand img {
+    width: clamp(64px, 7vw, 89px);
+    height: auto;
+    display: block;
+  }
+  .site-links {
+    display: flex;
+    gap: clamp(0.55rem, 3vw, 2.75rem);
+    align-items: center;
+    font-size: clamp(0.75rem, 1.5vw, 0.94rem);
+  }
+  .site-links > a,
+  .service-nav summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+  }
+  .service-nav summary {
+    gap: 0.35rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  .service-nav summary::-webkit-details-marker {
+    display: none;
+  }
+  .service-nav[open] summary {
+    color: var(--nav-gold);
+  }
+  .service-nav[open] summary svg {
+    transform: rotate(180deg);
+  }
+  .site-links > a:hover,
+  .service-nav summary:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.28em;
+  }
+  .site-head :is(a, summary):focus-visible {
+    outline: 2px solid var(--nav-gold);
+    outline-offset: 3px;
+  }
+  .service-dropdown {
+    position: absolute;
+    inset: 100% 0 auto auto;
+    width: min(41rem, 100%);
+    max-height: calc(100svh - clamp(53px, 9svh, 80px) - 12px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    color: #f1f2f4;
+    padding: 1.25rem 1.4rem 0.7rem;
+    border: 1px solid #34363e;
+    border-radius: 0 0 8px 8px;
+    background: #111217;
+    box-shadow: 0 16px 48px #0009;
+  }
+  .service-columns {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr 1fr;
+    gap: clamp(0.75rem, 3vw, 2rem);
+  }
+  .service-group p {
+    margin: 0 0 0.4rem;
+    color: var(--nav-gold);
+    font:
+      0.67rem/1.25 ui-monospace,
+      Menlo,
+      monospace;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .service-group ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .service-dropdown a {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    text-decoration: none;
+  }
+  .service-dropdown a:hover,
+  .service-dropdown a[aria-current="page"] {
+    color: var(--nav-gold);
+  }
+  .service-dropdown a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.28em;
+  }
+  .service-overview {
+    gap: 0.6em;
+    margin-top: 0.5rem;
+    border-top: 1px solid #34363e;
+    color: #bfc2cb;
+  }
+  @media (max-width: 540px) {
+    .service-dropdown {
+      padding: 1rem 1.05rem 0.6rem;
+    }
+    .service-columns {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0.95rem 1.1rem;
+    }
+    .service-group:first-child {
+      grid-column: 1 / -1;
+    }
+    .service-group:first-child ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 1.1rem;
+    }
+    .service-dropdown a {
+      min-height: 44px;
+    }
+  }
+</style>

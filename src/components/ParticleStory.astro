@@ -1,31 +1,33 @@
-<section id="stage" class="stage" data-chapter="0" aria-label="ZiMO, interaktiv forside">
-  <header class="head" role="banner">
-    <a class="brand" href="/" aria-label="ZiMO forside">
-      <img src="/brand/ZiMO_full_white.svg" alt="ZiMO" width="89" height="31" />
-    </a>
-    <nav class="site-links" aria-label="Hovedmeny">
-      <a href="#kompetanse">Tjenester</a>
-      <a href="#produkter">Produkter</a>
-      <a href="#kontakt">Kontakt</a>
-    </nav>
-  </header>
+---
+import SiteHeader from "./SiteHeader.astro";
+---
+
+<section id="stage" class="stage" data-chapter="1" aria-label="ZiMO, interaktiv forside">
+  <SiteHeader home />
   <div class="ambient" aria-hidden="true">
     <canvas id="scene"></canvas>
+    <div class="scene-boot">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
   </div>
   <div class="copy">
     <p class="scene-label">PRODUKTUTVIKLING · STAVANGER</p>
-    <div id="chapter-copy" aria-live="polite" aria-atomic="true">
-      <h1 id="headline">
-        <span data-title-first>Vi utvikler</span>
-        <span data-title-last>det neste</span>
-      </h1>
-      <p class="scene-lead">
-        <span data-lead-first>Mekanikk, elektronikk og programvare</span>
-        <span data-lead-last>for fysiske produkter.</span>
-      </p>
-    </div>
+    <h1 id="headline">
+      <span>Vi utvikler</span>
+      <span>
+        det neste<span class="title-period">.</span>
+      </span>
+    </h1>
+    <p id="chapter-copy" class="scene-lead" aria-live="polite" aria-atomic="true">
+      <span data-lead-first>CAD, maskinering og 3D-printing.</span>
+      <span data-lead-last>Sprøytestøping og prototyper.</span>
+    </p>
     <nav class="menu" aria-label="Velg fagområde">
-      <button type="button" aria-pressed="false" data-go="1" aria-controls="chapter-copy">
+      <button type="button" aria-pressed="true" data-go="1" aria-controls="chapter-copy">
         Engineering
       </button>
       <button type="button" aria-pressed="false" data-go="2" aria-controls="chapter-copy">
@@ -40,11 +42,11 @@
     <span>Velg fag</span>
     <a href="#kompetanse">Se alle tjenester ↓</a>
     <span id="count" aria-hidden="true">
-      00 / 03
+      01 / 03
     </span>
   </footer>
 </section>
-<script is:inline src="/zimo-scene-v7.js" defer></script>
+<script is:inline src="/zimo-scene-v8.js" defer></script>
 <style>
   .stage {
     --gold: #f3da74;
@@ -70,42 +72,6 @@
     );
     pointer-events: none;
   }
-  .head {
-    position: absolute;
-    z-index: 2;
-    inset: 0 var(--g) auto;
-    height: clamp(53px, 9svh, 80px);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.85rem;
-    border-bottom: 1px solid var(--frame);
-  }
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    flex: none;
-    min-height: 44px;
-    text-decoration: none;
-  }
-  .brand img {
-    width: clamp(64px, 7vw, 89px);
-    height: auto;
-    display: block;
-  }
-  .site-links {
-    display: flex;
-    gap: clamp(0.6rem, 3vw, 2.75rem);
-    align-items: center;
-  }
-  .site-links a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    text-decoration: none;
-    font-size: clamp(0.75rem, 1.5vw, 0.94rem);
-  }
-  .site-links a:hover,
   .foot a:hover {
     text-decoration: underline;
     text-underline-offset: 0.28em;
@@ -123,8 +89,72 @@
     height: 100%;
     mask-image: linear-gradient(transparent 24%, black 41%, black 86%, transparent 98%);
   }
-  .stage[data-chapter="0"] #scene {
+  .stage[data-chapter="1"] #scene {
     mask-image: linear-gradient(transparent 29%, black 55%, black 86%, transparent 98%);
+  }
+  .scene-boot {
+    position: absolute;
+    top: 67%;
+    left: 50%;
+    display: flex;
+    gap: 0.43rem;
+    transform: translate(-50%, -50%);
+    animation: boot-timeout 2.5s both;
+    transition: opacity 260ms ease;
+  }
+  .scene-boot span {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #f1f2f4;
+    animation: boot-signal 740ms ease-in-out infinite alternate;
+  }
+  .scene-boot span:nth-child(2) {
+    animation-delay: 100ms;
+  }
+  .scene-boot span:nth-child(3) {
+    animation-delay: 200ms;
+    background: var(--gold);
+  }
+  .scene-boot span:nth-child(4) {
+    animation-delay: 300ms;
+  }
+  .scene-boot span:nth-child(5) {
+    animation-delay: 400ms;
+  }
+  .stage[data-scene-ready] .scene-boot {
+    animation: none;
+    opacity: 0;
+    visibility: hidden;
+  }
+  .stage[data-scene-ready] .scene-boot span {
+    animation: none;
+  }
+  @keyframes boot-signal {
+    from {
+      transform: translateY(4px) scale(0.75);
+      opacity: 0.35;
+    }
+    to {
+      transform: translateY(-4px) scale(1.2);
+      opacity: 1;
+    }
+  }
+  @keyframes boot-timeout {
+    0%,
+    88% {
+      opacity: 1;
+      visibility: visible;
+    }
+    100% {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scene-boot {
+      display: none;
+    }
   }
   .copy {
     position: absolute;
@@ -166,8 +196,7 @@
     font-weight: 460;
     min-height: 1lh;
   }
-  [data-title-last]::after {
-    content: ".";
+  .title-period {
     color: var(--gold);
   }
   h1 > span,
@@ -216,7 +245,6 @@
     color: var(--gold);
   }
   .menu button:focus-visible,
-  .head a:focus-visible,
   .foot a:focus-visible {
     outline: 2px solid var(--gold);
     outline-offset: 3px;
