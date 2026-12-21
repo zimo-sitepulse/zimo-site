@@ -1,7 +1,7 @@
 ---
 import "../styles/zimo.css";
 import SitePulseDemo from "../components/SitePulseDemo.astro";
-import ProductLayers from "../components/ProductLayers.astro";
+import ParticleStory from "../components/ParticleStory.astro";
 const services = [
   {
     title: "Design og CAD",
@@ -52,7 +52,7 @@ const mail = "mailto:mads.falk@zimo.no?subject=Prosjekt%20med%20ZiMO";
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>ZiMO | Design, produksjon og programvare</title>
+    <title>ZiMO | Vi utvikler det neste</title>
     <meta
       name="description"
       content="Design, CNC-maskinering, sprøytestøping, kretskort, 3D-printing og programvare. Praktisk produktutvikling fra ZiMO i Stavanger."
@@ -80,34 +80,13 @@ const mail = "mailto:mads.falk@zimo.no?subject=Prosjekt%20med%20ZiMO";
         <a href="#kompetanse">Tjenester</a>
         <a href="#sitepulse">Prosjekt</a>
         <a href="#kontakt">Kontakt</a>
+        <button type="button" class="motion" id="motion" hidden>
+          Pause
+        </button>
       </nav>
     </header>
     <main id="innhold">
-      <section class="hero wrap" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow">
-            <span></span> Produktutvikling · Stavanger
-          </p>
-          <h1 id="hero-title">
-            Vi bygger det <br class="hero-desktop-break" />
-            produktet ditt <br class="hero-desktop-break" />
-            trenger.
-          </h1>
-          <p class="lead">
-            Design, produksjon og programvare til fysiske produkter. Vi tar én del eller hele
-            leveransen og holder kostnadene nede.
-          </p>
-          <div class="actions">
-            <a class="button primary" href="#kontakt">
-              Fortell oss om prosjektet
-            </a>
-            <a class="button secondary" href="#demo">
-              Prøv softwaredemoen
-            </a>
-          </div>
-        </div>
-        <ProductLayers />
-      </section>
+      <ParticleStory />
       <section class="wrap section service-section" id="kompetanse" aria-labelledby="service-title">
         <div class="service-heading">
           <p class="eyebrow">Tjenester</p>
