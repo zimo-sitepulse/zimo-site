@@ -1,84 +1,68 @@
-<div id="track" class="track">
-  <section id="stage" class="stage" data-chapter="0" aria-label="ZiMO, interaktiv forside">
-    <header class="head" role="banner">
-      <a class="brand" href="/" id="scene-home" aria-label="ZiMO forside">
-        <img src="/brand/ZiMO_full_white.svg" alt="ZiMO" width="89" height="31" />
-      </a>
-      <nav class="site-links" aria-label="Hovedmeny">
-        <a href="#kompetanse">Tjenester</a>
-        <a href="#produkter">Produkter</a>
-        <a href="#kontakt">Kontakt</a>
-      </nav>
-    </header>
-    <div id="ambient" aria-hidden="true">
-      <canvas id="scene"></canvas>
-    </div>
-    <div class="copy">
-      <div id="chapter-copy" aria-live="polite" aria-atomic="true">
-        <p class="eyebrow" id="eyebrow">
-          Produktutvikling · Stavanger
-        </p>
-        <h1 id="headline">
-          Vi utvikler det neste<b>.</b>
-        </h1>
-        <p class="lead" id="lead">
-          Mekanikk, elektronikk og programvare for fysiske produkter.
-        </p>
-      </div>
-      <nav class="menu" aria-label="Velg fagområde">
-        <button type="button" aria-pressed="false" data-go="1" aria-controls="chapter-copy">
-          Engineering
-        </button>
-        <button type="button" aria-pressed="false" data-go="2" aria-controls="chapter-copy">
-          Electrical
-        </button>
-        <button type="button" aria-pressed="false" data-go="3" aria-controls="chapter-copy">
-          Software
-        </button>
-      </nav>
-    </div>
-    <footer class="foot">
-      <span class="index" id="hint">
-        Scroll eller velg fag
-      </span>
-      <a class="index" href="#kompetanse">
-        Se alle tjenester ↓
-      </a>
-      <span class="index" id="count">
-        00 / 03
-      </span>
-    </footer>
-    <noscript>
-      <p class="sr">
-        Engineering: CAD og mekanisk produksjon. Electrical: Kretskort og sensorer. Software:
-        Firmware, operatørskjermer og webapper.
+<section id="stage" class="stage" data-chapter="0" aria-label="ZiMO, interaktiv forside">
+  <header class="head" role="banner">
+    <a class="brand" href="/" aria-label="ZiMO forside">
+      <img src="/brand/ZiMO_full_white.svg" alt="ZiMO" width="89" height="31" />
+    </a>
+    <nav class="site-links" aria-label="Hovedmeny">
+      <a href="#kompetanse">Tjenester</a>
+      <a href="#produkter">Produkter</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </header>
+  <div class="ambient" aria-hidden="true">
+    <canvas id="scene"></canvas>
+  </div>
+  <div class="copy">
+    <p class="scene-label">PRODUKTUTVIKLING · STAVANGER</p>
+    <div id="chapter-copy" aria-live="polite" aria-atomic="true">
+      <h1 id="headline">
+        <span data-title-first>Vi utvikler</span>
+        <span data-title-last>det neste</span>
+      </h1>
+      <p class="lead">
+        <span data-lead-first>Mekanikk, elektronikk og programvare</span>
+        <span data-lead-last>for fysiske produkter.</span>
       </p>
-    </noscript>
-  </section>
-</div>
-<script is:inline src="/zimo-scene-v6.js" defer></script>
+    </div>
+    <nav class="menu" aria-label="Velg fagområde">
+      <button type="button" aria-pressed="false" data-go="1" aria-controls="chapter-copy">
+        Engineering
+      </button>
+      <button type="button" aria-pressed="false" data-go="2" aria-controls="chapter-copy">
+        Electrical
+      </button>
+      <button type="button" aria-pressed="false" data-go="3" aria-controls="chapter-copy">
+        Software
+      </button>
+    </nav>
+  </div>
+  <footer class="foot">
+    <span>Velg fag</span>
+    <a href="#kompetanse">Se alle tjenester ↓</a>
+    <span id="count" aria-hidden="true">
+      00 / 03
+    </span>
+  </footer>
+</section>
+<script is:inline src="/zimo-scene-v7.js" defer></script>
 <style>
-  .track {
+  .stage {
     --gold: #f3da74;
     --g: clamp(16px, 5.2vw, 90px);
-    --frame: #282a30;
-    --scene-height: max(380px, 100svh);
-    height: calc(var(--scene-height) + clamp(180px, 33svh, 320px) * 3);
-  }
-  .stage {
-    position: sticky;
-    top: 0;
-    height: var(--scene-height);
+    --frame: #2d3036;
+    position: relative;
     isolation: isolate;
-    overflow: hidden;
+    min-height: max(440px, 100svh);
+    overflow: clip;
     background: #090a0c;
+    color: #f1f2f4;
   }
   .stage::before {
     position: absolute;
     content: "";
     inset: 0 var(--g);
     z-index: -3;
-    border-inline: 1px solid #bfc8ed13;
+    border-inline: 1px solid #bfc8ed18;
     background: repeating-linear-gradient(
       90deg,
       transparent 0 calc(25% - 1px),
@@ -94,313 +78,17 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 0.85rem;
     border-bottom: 1px solid var(--frame);
   }
   .brand {
-    font-size: 1.12rem;
-    font-weight: 750;
-    text-decoration: none;
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
-    gap: 6px;
-  }
-  .brand span {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--gold);
-  }
-  .preview,
-  .eyebrow,
-  .index,
-  .menu button span {
-    font:
-      0.67rem/1.2 ui-monospace,
-      Menlo,
-      monospace;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-  .preview,
-  .index {
-    color: #a8abb5;
-  }
-  #ambient {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    pointer-events: none;
-  }
-  #scene {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    mask-image: linear-gradient(transparent 25%, black 40%, black 86%, transparent 98%);
-  }
-  .stage[data-chapter="0"] #scene {
-    mask-image: linear-gradient(transparent 30%, black 55%, black 86%, transparent 98%);
-  }
-  .copy {
-    position: absolute;
-    inset: 12.7% var(--g) auto;
-    text-align: center;
-    z-index: 1;
-  }
-  .copy::before {
-    content: "";
-    position: absolute;
-    inset: -1rem -1rem -1.4rem;
-    z-index: -1;
-    background: radial-gradient(ellipse, #090a0cf2 12%, #090a0cb0 45%, transparent 74%);
-    pointer-events: none;
-  }
-  .eyebrow {
-    color: var(--gold);
-    margin: 0 0 0.7rem;
-  }
-  h1 {
-    margin: 0;
-    font-size: clamp(2.7rem, 7.3vw, 7.2rem);
-    line-height: 0.94;
-    letter-spacing: -0.072em;
-    font-weight: 450;
-    text-wrap: balance;
-  }
-  .stage:not([data-chapter="0"]) h1 {
-    font-size: clamp(2.4rem, 6.4vw, 5.7rem);
-  }
-  h1 b {
-    color: var(--gold);
-    font-weight: inherit;
-  }
-  .lead {
-    max-width: 45ch;
-    margin: 0.74rem auto 0;
-    color: #c5c7cf;
-    font-size: clamp(0.92rem, 1.6vw, 1.14rem);
-    line-height: 1.44;
-    text-wrap: balance;
-  }
-  .menu {
-    position: absolute;
-    bottom: clamp(29px, 8svh, 85px);
-    left: 50%;
-    translate: -50% 0;
-    z-index: 2;
-    display: flex;
-    gap: 0.43rem;
-    padding: 0.42rem;
-    background: #111218f2;
-    border: 1px solid #33343d;
-    border-radius: 9px;
-  }
-  .menu button {
-    border: 1px solid transparent;
-    background: transparent;
-    min-height: 48px;
-    padding: 0.43rem clamp(0.5rem, 2vw, 1.5rem);
-    border-radius: 5px;
-    cursor: pointer;
-    text-align: left;
-    white-space: nowrap;
-  }
-  .menu button span {
-    display: block;
-    color: #a1a5b0;
-    margin-bottom: 0.24rem;
-    font-size: 0.57rem;
-  }
-  .menu button:hover {
-    border-color: #585966;
-  }
-  .menu button[aria-pressed="true"] {
-    border-color: #a89548;
-    background: #26231b;
-  }
-  .menu button[aria-pressed="true"] span {
-    color: var(--gold);
-  }
-  .foot {
-    position: absolute;
-    bottom: 13px;
-    inset-inline: var(--g);
-    display: flex;
-    justify-content: space-between;
-    border-top: 1px solid var(--frame);
-    padding-top: 9px;
-    z-index: 1;
-  }
-  .foot span {
-    color: #aeb0b9;
-  }
-  .foot .index {
-    font-size: 0.6rem;
-  }
-  .sr {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-  @media (max-width: 540px) {
-    .copy {
-      top: 13%;
-    }
-    .preview {
-      font-size: 0.58rem;
-    }
-    .menu {
-      gap: 2px;
-      padding: 0.3rem;
-      width: min(94%, 396px);
-    }
-    .menu button {
-      flex: 1;
-      padding: 0.4rem 0.38rem;
-      font-size: 0.87rem;
-      text-align: center;
-    }
-    .menu button span {
-      font-size: 0.5rem;
-    }
-    .foot .index {
-      font-size: 0.55rem;
-    }
-    .lead {
-      max-width: 34ch;
-    }
-  }
-  @media (max-height: 540px) and (orientation: landscape) {
-    .copy {
-      top: 16%;
-    }
-    h1 {
-      font-size: 2.9rem;
-    }
-    .stage:not([data-chapter="0"]) h1 {
-      font-size: 2.65rem;
-    }
-    .menu {
-      bottom: 24px;
-    }
-    .foot {
-      bottom: 5px;
-      padding-top: 4px;
-    }
-    .lead {
-      margin-top: 0.4rem;
-    }
-  }
-
-  .menu {
-    position: absolute;
-    top: 0;
-    bottom: auto;
-    left: auto;
-    right: var(--g);
-    translate: none;
-    display: flex;
-    align-items: center;
-    height: clamp(53px, 9svh, 80px);
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    padding: 0;
-    gap: clamp(11px, 3vw, 37px);
-    width: auto;
-  }
-  .menu button {
-    flex: initial;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    min-height: 44px;
-    position: relative;
-    font-size: clamp(0.74rem, 1.32vw, 1rem);
-    color: #c1c3cb;
-  }
-  .menu button span {
-    display: none;
-  }
-  .menu button:hover {
-    color: #fff;
-  }
-  .menu button[aria-pressed="true"] {
-    background: transparent;
-    color: var(--gold);
-  }
-  .menu button[aria-pressed="true"]::after {
-    content: "";
-    position: absolute;
-    height: 1px;
-    inset: auto 0 6px;
-    background: var(--gold);
-  }
-  .preview {
-    display: none;
-  }
-  @media (max-width: 345px) {
-    .menu {
-      gap: 10px;
-    }
-    .menu button {
-      font-size: 0.71rem;
-    }
-  }
-
-  .menu {
-    position: static;
-    inset: auto;
-    translate: none;
-    margin: clamp(0.62rem, 2svh, 1.4rem) auto 0;
-    height: auto;
-    width: auto;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: clamp(1rem, 4vw, 3.1rem);
-    padding: 0;
-    border: 0;
-    background: none;
-  }
-  .menu button {
-    font-size: clamp(0.81rem, 1.53vw, 1.04rem);
-    text-align: center;
-    padding: 0;
-    min-height: 44px;
-    flex: 0 0 auto;
-    white-space: nowrap;
-  }
-  .menu button[aria-pressed="true"]::after {
-    bottom: 6px;
-  }
-  @media (max-width: 350px) {
-    .menu {
-      gap: 16px;
-    }
-    .menu button {
-      font-size: 0.79rem;
-    }
-  }
-  @media (max-height: 540px) and (orientation: landscape) {
-    .menu {
-      margin-top: 0.35rem;
-    }
-    .menu button {
-      min-height: 44px;
-    }
-    .copy {
-      top: 15.4%;
-    }
-  }
-
-  .head .brand {
     flex: none;
+    min-height: 44px;
+    text-decoration: none;
   }
-  .head .brand img {
+  .brand img {
     width: clamp(64px, 7vw, 89px);
     height: auto;
     display: block;
@@ -422,26 +110,179 @@
     text-decoration: underline;
     text-underline-offset: 0.28em;
   }
-  .foot a {
-    color: #dedfe7;
-    display: inline-flex;
-    align-items: center;
-    min-height: 28px;
-    margin-block: -6px;
+  .ambient {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
   }
-  .head a:focus-visible,
+  #scene {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    mask-image: linear-gradient(transparent 24%, black 41%, black 86%, transparent 98%);
+  }
+  .stage[data-chapter="0"] #scene {
+    mask-image: linear-gradient(transparent 29%, black 55%, black 86%, transparent 98%);
+  }
+  .copy {
+    position: absolute;
+    inset: max(77px, 12.7%) var(--g) auto;
+    text-align: center;
+    z-index: 1;
+  }
+  .copy::before {
+    content: "";
+    position: absolute;
+    inset: -1rem -1rem -1.4rem;
+    z-index: -1;
+    background: radial-gradient(ellipse, #090a0cf2 10%, #090a0ca0 45%, transparent 75%);
+    pointer-events: none;
+  }
+  .scene-label,
+  .foot {
+    font:
+      0.67rem/1.2 ui-monospace,
+      Menlo,
+      monospace;
+    letter-spacing: 0.115em;
+    text-transform: uppercase;
+  }
+  .scene-label {
+    color: var(--gold);
+    margin: 0 0 0.72rem;
+    text-align: center;
+  }
+  h1,
+  .lead {
+    margin: 0;
+    text-align: center;
+  }
+  h1 {
+    font-size: clamp(2.65rem, 6.8vw, 6.35rem);
+    line-height: 0.98;
+    letter-spacing: -0.068em;
+    font-weight: 460;
+    min-height: 1lh;
+  }
+  [data-title-last]::after {
+    content: ".";
+    color: var(--gold);
+  }
+  h1 > span,
+  .lead > span {
+    white-space: nowrap;
+  }
+  h1,
+  .lead {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    column-gap: 0.24em;
+  }
+  .lead {
+    margin-top: 0.7rem;
+    color: #c7c9d1;
+    font-size: clamp(0.9rem, 1.64vw, 1.16rem);
+    line-height: 1.43;
+    min-height: 1lh;
+  }
+  .menu {
+    margin: clamp(0.74rem, 2.3svh, 1.45rem) auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.34rem, 1.2vw, 0.7rem);
+    width: min(100%, 30rem);
+  }
+  .menu button {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 46px;
+    white-space: nowrap;
+    padding: 0.34rem 0.3rem;
+    border: 1px solid #626572;
+    border-radius: 6px;
+    background: #17191eea;
+    color: #f1f2f4;
+    line-height: 1.1;
+    font-family: inherit;
+    font-weight: 650;
+    font-size: clamp(0.78rem, 1.4vw, 0.98rem);
+    cursor: pointer;
+  }
+  .menu button:hover {
+    border-color: #b0b4c3;
+    background: #252830;
+  }
+  .menu button[aria-pressed="true"] {
+    background: #252015;
+    border-color: var(--gold);
+    color: #ffe69b;
+  }
   .menu button:focus-visible,
+  .head a:focus-visible,
   .foot a:focus-visible {
     outline: 2px solid var(--gold);
     outline-offset: 3px;
   }
-  @media (max-width: 345px) {
-    .foot a {
-      min-height: 32px;
-      font-size: 0.53rem;
+  .foot {
+    position: absolute;
+    bottom: 15px;
+    inset-inline: var(--g);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    border-top: 1px solid var(--frame);
+    padding-top: 9px;
+    z-index: 1;
+    color: #a8abb5;
+    font-size: 0.6rem;
+  }
+  .foot a {
+    color: #e2e4ec;
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    margin-block: -6px;
+  }
+  @media (max-width: 700px) {
+    .copy {
+      inset-block-start: max(73px, 12.5%);
     }
-    .foot #hint {
-      font-size: 0.53rem;
+    h1 {
+      font-size: clamp(2.37rem, 9.7vw, 3.65rem);
+      min-height: 2lh;
+    }
+    .lead {
+      min-height: 2lh;
+      font-size: clamp(0.84rem, 3.7vw, 1rem);
+    }
+    h1,
+    .lead {
+      flex-direction: column;
+      gap: 0;
+    }
+  }
+  @media (max-height: 540px) and (orientation: landscape) {
+    .copy {
+      inset-block-start: 69px;
+    }
+    h1 {
+      font-size: clamp(2.25rem, 6.5vw, 3.15rem);
+    }
+    .menu {
+      margin-top: 0.58rem;
+    }
+    .foot {
+      bottom: 8px;
+    }
+  }
+  @media (max-width: 350px) {
+    .foot {
+      font-size: 0.55rem;
     }
   }
 </style>

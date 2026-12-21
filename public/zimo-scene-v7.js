@@ -4,58 +4,45 @@ const OPENING = "PTFqfhItNIx+FCE2nn4V0Tg1exJvOOh8FWU55nwWETmffhTqP6B9E/NZkl4TOV0
 (() => {
   const canvas = document.querySelector("#scene");
   const ctx = canvas?.getContext("2d");
-  const track = document.querySelector("#track"), stage = document.querySelector("#stage");
+  const stage = document.querySelector("#stage");
   const buttons = [...document.querySelectorAll("[data-go]")];
-  const eyebrow = document.querySelector("#eyebrow"), heading = document.querySelector("#headline"),
-    lead = document.querySelector("#lead"), count = document.querySelector("#count"), hint = document.querySelector("#hint");
+  const titleFirst = document.querySelector("[data-title-first]"), titleLast = document.querySelector("[data-title-last]");
+  const leadFirst = document.querySelector("[data-lead-first]"), leadLast = document.querySelector("[data-lead-last]");
+  const count = document.querySelector("#count");
+  if (!stage || !titleFirst || !titleLast || !leadFirst || !leadLast || !count) return;
   const copy = [
-    ["Produktutvikling · Stavanger","Vi utvikler det neste","Mekanikk, elektronikk og programvare for fysiske produkter."],
-    ["01 / Engineering","Fra modell til del","CAD, maskinering, 3D-printing og sprøytestøping."],
-    ["02 / Electrical","Fra skjema til kretskort","Kretskortdesign og produksjon, sensorer, montering og test."],
-    ["03 / Software","Fra signal til styring","Firmware, operatørskjermer og webapper for fysisk utstyr."]
+    ["Vi utvikler","det neste","Mekanikk, elektronikk og programvare","for fysiske produkter."],
+    ["Fra modell","til del","CAD, maskinering og 3D-printing.","Sprøytestøping og prototyper."],
+    ["Fra skjema","til kretskort","Kretskort, sensorer og elektronikk.","Design, produksjon og test."],
+    ["Fra signal","til styring","Firmware og operatørskjermer.","Webapper for fysisk utstyr."]
   ];
-  let active = 0;
+  let active=0;
+  let raf=0,w=0,h=0,pixelRatio=0,dirty=true,visible=true,last=0,phase=0;
+  let jump=null,painted=null;
   function select(n) {
     if(n===active) return;
+    const mediaNow=matchMedia("(prefers-reduced-motion: reduce)");
+    if(ctx&&painted&&!mediaNow.matches) {
+      jump={to:n,from:painted.slice(),width:w,height:h,started:performance.now()};
+      stage.dataset.morph="direct";
+    }else{
+      jump=null;
+      stage.removeAttribute("data-morph");
+    }
     active=n;
     stage.dataset.chapter=String(n);
     buttons.forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.go===n)));
-    eyebrow.textContent=copy[n][0];
-    heading.textContent=copy[n][1];
-    const dot=document.createElement("b");dot.textContent=".";heading.append(dot);
-    lead.textContent=copy[n][2];count.textContent="0"+n+" / 03";
-    hint.textContent=n===3?"Scroll opp eller velg fag":"Scroll eller velg fag";
-    if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    [titleFirst.textContent,titleLast.textContent,leadFirst.textContent,leadLast.textContent]=copy[n];
+    count.textContent="0"+n+" / 03";
+    if(!mediaNow.matches){
       const panel=document.querySelector("#chapter-copy");
       panel.getAnimations().forEach(a=>a.cancel());
       panel.animate([{opacity:.48},{opacity:1}],{duration:230,easing:"ease-out"});
     }
+    if(ctx)invalidate();
   }
-  function go(n) {
-    const maxScroll=Math.max(1,track.offsetHeight-stage.offsetHeight);
-    const trackTop=track.getBoundingClientRect().top+scrollY;
-    // The physical scrollbar is synchronized instantly. It is never used to choose the click's animation route.
-    const destination = Math.round(trackTop+maxScroll*n/3);
-    if (ctx && painted && !matchMedia("(prefers-reduced-motion: reduce)").matches && n!==active) {
-      jump={to:n,from:painted.slice(),width:w,height:h,y:destination,started:performance.now()};
-      stage.dataset.morph="direct";
-    } else if (n!==active) {
-      jump=null;
-      stage.removeAttribute("data-morph");
-      shownAt=n;
-    }
-    window.scrollTo({top:destination,behavior:"instant"});
-    select(n);
-    if(ctx) invalidate();
-  }
-  buttons.forEach(b=>b.addEventListener("click",()=>go(+b.dataset.go)));
-  document.querySelector("#scene-home").addEventListener("click",e=>{e.preventDefault();go(0);});
-  let raf=0,w=0,h=0,pixelRatio=0,dirty=true,raw=0,opacity=1,last=0,phase=0,shownAt=0;
-  let jump=null, painted=null;
-  if (!ctx) {
-    addEventListener("scroll",()=>select(Math.round(Math.max(0,Math.min(3,-3*track.getBoundingClientRect().top/Math.max(1,track.offsetHeight-stage.offsetHeight))))),{passive:true});
-    return;
-  }
+  buttons.forEach(b=>b.addEventListener("click",()=>select(+b.dataset.go)));
+  if(!ctx)return;
 
   const media = matchMedia("(prefers-reduced-motion: reduce)");
   const { sin, cos, PI, hypot, floor, min, max } = Math;
@@ -111,36 +98,6 @@ const OPENING = "PTFqfhItNIx+FCE2nn4V0Tg1exJvOOh8FWU55nwWETmffhTqP6B9E/NZkl4TOV0
     }
     return model(points,1);
   }
-  function circle(points,x,y,z,r,n,tint) {
-    for(let i=0;i<n;i++){
-      const a=TAU*i/n;
-      points.push(point(x+r*cos(a),y+r*sin(a),z,[0,0,1],.69+random()*.22,tint));
-    }
-  }
-  function trace(points,seq,count,tint=0) {
-    for(let j=1;j<seq.length;j++){
-      const a=seq[j-1],b=seq[j],steps=max(6,floor(count*hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2])));
-      for(let i=0;i<steps;i++){
-        const t=i/steps;
-        points.push(point(mix(a[0],b[0],t),mix(a[1],b[1],t),mix(a[2],b[2],t),[0,0,1],.77+random()*.16,tint));
-      }
-    }
-  }
-  function block(points,x,y,w,h,z0,z1,tint=0) {
-    const a=x-w,b=x+w,c=y-h,d=y+h;
-    for(let i=0;i<530;i++){
-      const u=random(),v=random();
-      points.push(point(mix(a,b,u),mix(c,d,v),z1,[0,0,1],.39+random()*.31,tint));
-    }
-    const edges=[[a,c,b,c,0,-1],[b,c,b,d,1,0],[b,d,a,d,0,1],[a,d,a,c,-1,0]];
-    for(const [x0,y0,x1,y1,nx,ny] of edges){
-      trace(points,[[x0,y0,z1],[x1,y1,z1]],135,tint);
-      for(let i=0;i<120;i++){
-        const u=random(),v=random();
-        points.push(point(mix(x0,x1,u),mix(y0,y1,u),mix(z0,z1,v),[nx,ny,0],.35+random()*.31,tint));
-      }
-    }
-  }
   function fieldModel() {
     const cloud=[];
     for(let j=0;j<26;j++){
@@ -193,8 +150,8 @@ const OPENING = "PTFqfhItNIx+FCE2nn4V0Tg1exJvOOh8FWU55nwWETmffhTqP6B9E/NZkl4TOV0
     waves[j+1]=(intro.charCodeAt(a+2)+256*intro.charCodeAt(a+3))/65535;
     waves[j+2]=intro.charCodeAt(a+4)/255;
   }
-  const left = new Float32Array(N*5), right = new Float32Array(N*5);
-  const shown = new Float32Array(N*5), leftDepth = new Float32Array(N), rightDepth = new Float32Array(N);
+  const right = new Float32Array(N*5);
+  const shown = new Float32Array(N*5), rightDepth = new Float32Array(N);
   let field = new Float32Array(0), cols=0, rows=0;
   const schedule=()=>{ if(!raf&&!document.hidden) raf=requestAnimationFrame(render); };
   const invalidate=()=>{ dirty=true; schedule(); };
@@ -206,17 +163,7 @@ const OPENING = "PTFqfhItNIx+FCE2nn4V0Tg1exJvOOh8FWU55nwWETmffhTqP6B9E/NZkl4TOV0
       ctx.setTransform(dpr,0,0,dpr,0,0);
       cols=Math.ceil(w/6);rows=Math.ceil(h/6);field=new Float32Array(cols*rows);
     }
-    const bounds=track.getBoundingClientRect();
-    const span=max(1,track.offsetHeight-stage.offsetHeight);
-    raw=clamp(-bounds.top/span)*3;
-    opacity=bounds.bottom>0&&bounds.top<innerHeight?1:0;
-    // Movement after the immediate jump is deliberate scrolling; resume scroll control.
-    if(jump&&Math.abs(scrollY-jump.y)>3) {
-      shownAt=jump.to;
-      jump=null;
-      stage.removeAttribute("data-morph");
-    }
-    if(!jump) select(Math.round(raw));
+
   }
   function project(k,out,depth,t,mobile,animate,step){
     if(k===0){
@@ -265,14 +212,14 @@ const OPENING = "PTFqfhItNIx+FCE2nn4V0Tg1exJvOOh8FWU55nwWETmffhTqP6B9E/NZkl4TOV0
     raf=0;
     if(document.hidden)return;
     if(dirty)measure();
-    if(!w||!h||!opacity){last=0;return;}
+    if(!w||!h||!visible){last=0;return;}
     const animate=!media.matches;
     if(animate&&last&&now-last<27){schedule();return;}
     if(animate&&last)phase+=min(64,now-last)/1000;
     last=animate?now:0;
     const t=animate?phase:0,mobile=w<620;
     if(jump&&!animate) {
-      shownAt=jump.to;jump=null;
+      jump=null;
       stage.removeAttribute("data-morph");
     }
     let mode,depth,occlusionStrength=0,at;
@@ -291,23 +238,14 @@ const OPENING = "PTFqfhItNIx+FCE2nn4V0Tg1exJvOOh8FWU55nwWETmffhTqP6B9E/NZkl4TOV0
       }
       occlusionStrength=at===0?0:clamp((q-.77)/.23);
       if(progress>=1){
-        shownAt=at;jump=null;stage.removeAttribute("data-morph");
+        jump=null;stage.removeAttribute("data-morph");
       }
     }else{
-      shownAt=animate?mix(shownAt,raw,.16):Math.round(raw);
-      if(animate&&Math.abs(shownAt-raw)<.006)shownAt=raw;
-      at=shownAt;
-      const from=min(states.length-2,floor(at));
-      const progress=clamp((at-from-.07)/.88),q=progress*progress*(3-2*progress);
-      if(q<1)project(from,left,leftDepth,t,mobile,animate,1);
-      if(q>0)project(from+1,right,rightDepth,t,mobile,animate,1);
-      mode=q===0?left:q===1?right:shown;
-      depth=q<.5?leftDepth:rightDepth;
-      occlusionStrength=q<.5?(from===0?0:clamp(1-q*8)):clamp((q-.875)*8);
-      if(mode===shown)for(let j=0;j<shown.length;j+=5){
-        for(let a=0;a<5;a++) shown[j+a]=mix(left[j+a],right[j+a],q);
-        shown[j+1]+=sin(j*.13)*sin(q*PI)*h*.018;
-      }
+      at=active;
+      project(at,right,rightDepth,t,mobile,animate,1);
+      mode=right;
+      depth=rightDepth;
+      occlusionStrength=at===0?0:1;
     }
     painted=mode;
     const step=mobile&&at<.6?2:1;
@@ -336,8 +274,15 @@ const OPENING = "PTFqfhItNIx+FCE2nn4V0Tg1exJvOOh8FWU55nwWETmffhTqP6B9E/NZkl4TOV0
     ctx.globalAlpha=1;
     if(animate)schedule();
   }
-  addEventListener("scroll",invalidate,{passive:true});
   addEventListener("resize",invalidate,{passive:true});
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(([entry])=>{
+      visible=entry.isIntersecting;
+      last=0;
+      if(visible)invalidate();
+      else {if(raf)cancelAnimationFrame(raf);raf=0;}
+    }).observe(stage);
+  }
   document.addEventListener("visibilitychange",()=>{
     last=0;
     if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;}
