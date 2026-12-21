@@ -19,7 +19,7 @@
         <span data-title-first>Vi utvikler</span>
         <span data-title-last>det neste</span>
       </h1>
-      <p class="lead">
+      <p class="scene-lead">
         <span data-lead-first>Mekanikk, elektronikk og programvare</span>
         <span data-lead-last>for fysiske produkter.</span>
       </p>
@@ -155,7 +155,7 @@
     text-align: center;
   }
   h1,
-  .lead {
+  .scene-lead {
     margin: 0;
     text-align: center;
   }
@@ -171,17 +171,17 @@
     color: var(--gold);
   }
   h1 > span,
-  .lead > span {
+  .scene-lead > span {
     white-space: nowrap;
   }
   h1,
-  .lead {
+  .scene-lead {
     display: flex;
     justify-content: center;
     align-items: center;
     column-gap: 0.24em;
   }
-  .lead {
+  .scene-lead {
     margin-top: 0.7rem;
     color: #c7c9d1;
     font-size: clamp(0.9rem, 1.64vw, 1.16rem);
@@ -190,36 +190,30 @@
   }
   .menu {
     margin: clamp(0.74rem, 2.3svh, 1.45rem) auto 0;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(0.34rem, 1.2vw, 0.7rem);
-    width: min(100%, 30rem);
+    display: flex;
+    justify-content: center;
+    gap: clamp(0.65rem, 4vw, 3.1rem);
   }
   .menu button {
-    display: grid;
-    place-items: center;
-    width: 100%;
-    min-height: 46px;
+    appearance: none;
+    min-height: 44px;
     white-space: nowrap;
-    padding: 0.34rem 0.3rem;
-    border: 1px solid #626572;
-    border-radius: 6px;
-    background: #17191eea;
+    padding: 0 0.2rem;
+    border: 0;
+    background: transparent;
     color: #f1f2f4;
     line-height: 1.1;
     font-family: inherit;
-    font-weight: 650;
-    font-size: clamp(0.78rem, 1.4vw, 0.98rem);
+    font-weight: 700;
+    font-size: clamp(0.79rem, 1.53vw, 1.04rem);
     cursor: pointer;
   }
   .menu button:hover {
-    border-color: #b0b4c3;
-    background: #252830;
+    text-decoration: underline;
+    text-underline-offset: 0.32em;
   }
   .menu button[aria-pressed="true"] {
-    background: #252015;
-    border-color: var(--gold);
-    color: #ffe69b;
+    color: var(--gold);
   }
   .menu button:focus-visible,
   .head a:focus-visible,
@@ -256,12 +250,12 @@
       font-size: clamp(2.37rem, 9.7vw, 3.65rem);
       min-height: 2lh;
     }
-    .lead {
+    .scene-lead {
       min-height: 2lh;
       font-size: clamp(0.84rem, 3.7vw, 1rem);
     }
     h1,
-    .lead {
+    .scene-lead {
       flex-direction: column;
       gap: 0;
     }
