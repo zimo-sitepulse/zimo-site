@@ -1,6 +1,6 @@
 ---
 interface Props {
-  motif: "wave" | "knot" | "horizon";
+  motif: "wave" | "knot" | "horizon" | "assembly";
 }
 const { motif } = Astro.props;
 ---
@@ -17,7 +17,7 @@ const { motif } = Astro.props;
     </div>
   )}
 </div>
-<script is:inline src="/zimo-scene-v9.js" defer></script>
+<script is:inline src="/zimo-scene-v10.js" defer></script>
 <style>
   .motif {
     position: absolute;

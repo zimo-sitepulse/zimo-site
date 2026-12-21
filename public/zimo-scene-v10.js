@@ -6,7 +6,7 @@ const OPENING = "PTFqfhItNIx+FCE2nn4V0Tg1exJvOOh8FWU55nwWETmffhTqP6B9E/NZkl4TOV0
   const canvas = scene?.querySelector("canvas");
   const ctx = canvas?.getContext("2d");
   if (!scene || !ctx) return;
-  const kind = {wave:0,knot:1,horizon:3}[scene.dataset.motif];
+  const kind = {wave:0,knot:1,horizon:3,assembly:4}[scene.dataset.motif];
   if (kind === undefined) return;
   let started=0, introDone=kind!==0;
   let raf=0,w=0,h=0,pixelRatio=0,dirty=true,visible=true,last=0,phase=0;
@@ -75,7 +75,50 @@ const OPENING = "PTFqfhItNIx+FCE2nn4V0Tg1exJvOOh8FWU55nwWETmffhTqP6B9E/NZkl4TOV0
     }
     return model(points,3);
   }
-  const geometry=kind===1?knot():kind===3?horizon():null;
+  // Three functional layers of the same part, seen as an exploded assembly.
+  function assembly() {
+    const pts=[];
+    const up=[0,1,0], sep=.69;
+    const p=(x,y,z,e,metal=0)=>pts.push(point(x,y,z,up,e,metal));
+    const trace=(x1,z1,x2,z2,y,density,e,metal=0)=>{
+      for(let i=0;i<=density;i++){const u=i/density;p(x1+(x2-x1)*u,y,z1+(z2-z1)*u,e*(.83+.17*random()),metal);}
+    };
+    for(let level=-1;level<=1;level++){
+      const y=level*sep;
+      for(let edge=0;edge<4;edge++){
+        for(let i=0;i<180;i++){
+          const j=(i/179-.5)*2.30,a=(edge+1)*PI/2;
+          const x=j*cos(a)-1.15*sin(a),z=j*sin(a)+1.15*cos(a);
+          p(x,y,z,.79);
+          if(level===-1)p(x,y-.075,z,.58);
+        }
+      }
+      for(const x of [-.90,.90]) for(const z of [-.90,.90]){
+        for(let i=0;i<44;i++){const a=TAU*i/44;p(x+.105*cos(a),y,z+.105*sin(a),.88);}
+      }
+      for(let iz=-15;iz<=15;iz++) for(let ix=-15;ix<=15;ix++){
+        const x=ix*.071,z=iz*.071,r=hypot(x,z);
+        if(level===-1 && r>.54) p(x,y,z,.37+.15*random());
+        if(level===0 && Math.abs(x)<.35 && Math.abs(z)<.33) p(x,y,z,.60+.14*random(),.16);
+        if(level===1 && (ix%4===0 || iz%4===0) && r<1.04) p(x,y+.075*sin(r*5),z,.42+.24*random());
+      }
+      if(level===0){
+        for(let n=0;n<7;n++){
+          const z=(n-3)*.087;
+          trace(.35,z,.57,z,y,30,.83,.62);
+          trace(.57,z,.87,z+(n-3)*.16,y,33,.76,.33);
+          trace(-.35,z,-.70,z,y,28,.82,.46);
+          trace(-.70,z,-.93,z-(n-3)*.14,y,37,.69,.28);
+        }
+      }
+      if(level===-1)for(let i=0;i<290;i++){const a=TAU*i/290;p(.54*cos(a),y,.54*sin(a),.78);}
+    }
+    for(const x of [-.90,.90]) for(const z of [-.90,.90]){
+      for(let i=0;i<38;i++) if(i%4<2)p(x,((i/37)*2-1)*sep,z,.58);
+    }
+    return model(pts,4);
+  }
+  const geometry=kind===1?knot():kind===3?horizon():kind===4?assembly():null;
   let waves;
   if(kind===0){
     const intro=atob(OPENING);
@@ -116,16 +159,17 @@ const OPENING = "PTFqfhItNIx+FCE2nn4V0Tg1exJvOOh8FWU55nwWETmffhTqP6B9E/NZkl4TOV0
       return;
     }
     const coefficients=camera(k,t), [ca,sa,cb,sb,cc,sc]=coefficients, model=geometry;
-    const scale=min(w*(k===3?.206:.253),h*(k===3?.245:.282));
+    const scale=k===4?min(w*.235,h*.244):min(w*(k===3?.206:.253),h*(k===3?.245:.282));
     const cx=w*.5,cy=h*.50;
     const tumble=k===1?t*.64:0, offset=k===1?sin(t*.58)*h*.012:0;
-    const spin=k===3?t*.39:k===1?t*.23:0;
+    const spin=k===4?t*.32:k===3?t*.39:k===1?t*.23:0;
+    const planeSpin=k===3||k===4;
     const cs=cos(spin), ss=sin(spin);
     for(let i=0;i<N;i+=step){
       const a=i*9,o=i*5,x=model[a],y=model[a+1],z=model[a+2];
-      const rx=k===3?x*cs-z*ss:x*cs-y*ss;
-      const ry=k===3?y:x*ss+y*cs;
-      const rz=k===3?x*ss+z*cs:z;
+      const rx=planeSpin?x*cs-z*ss:x*cs-y*ss;
+      const ry=planeSpin?y:x*ss+y*cs;
+      const rz=planeSpin?x*ss+z*cs:z;
       const x1=rx*cb+rz*sb,z1=rz*cb-rx*sb, y1=ry*ca-z1*sa,z2=ry*sa+z1*ca;
       const nx=model[a+3],ny=model[a+4],nz=model[a+5];
       const ax=nx*cb+nz*sb,az=nz*cb-nx*sb,ay=ny*ca-az*sa,bz=ny*sa+az*ca;

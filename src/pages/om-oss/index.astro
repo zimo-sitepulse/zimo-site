@@ -1,6 +1,7 @@
 ---
 import "../../styles/zimo.css";
 import SiteHeader from "../../components/SiteHeader.astro";
+import ParticleMotif from "../../components/ParticleMotif.astro";
 
 const disciplines = [
   {
@@ -59,39 +60,7 @@ const description =
           </p>
         </div>
         <div class="about-mark" aria-hidden="true">
-          <svg viewBox="0 0 320 270" fill="none">
-            <defs>
-              <pattern id="about-dots" width="9" height="9" patternUnits="userSpaceOnUse">
-                <circle cx="2" cy="2" r=".7" fill="#f1f2f4" opacity=".45" />
-              </pattern>
-            </defs>
-            <path
-              d="M160 23 291 87v99l-131 63L29 186V87z"
-              fill="url(#about-dots)"
-              stroke="#90939d"
-              stroke-width=".7"
-            />
-            <path
-              d="m29 87 131 64 131-64M160 151v98M29 136l131 64 131-64"
-              stroke="#bfc2cb"
-              stroke-width=".7"
-            />
-            <path
-              d="m96 55 131 64v98M224 55 93 119v98"
-              stroke="#90939d"
-              stroke-width=".65"
-              stroke-dasharray="2 4"
-            />
-            <path
-              d="M160 23v81m-67 15 67-32 67 32"
-              stroke="#90939d"
-              stroke-width=".65"
-              stroke-dasharray="2 4"
-            />
-            <circle cx="160" cy="151" r="3" fill="#f3da74" />
-            <circle cx="29" cy="136" r="2" fill="#f3da74" />
-            <circle cx="291" cy="136" r="2" fill="#f3da74" />
-          </svg>
+          <ParticleMotif motif="assembly" />
         </div>
       </section>
       <section class="approach" aria-labelledby="approach-title">
@@ -176,15 +145,23 @@ const description =
     color: var(--muted);
   }
   .about-mark {
-    aspect-ratio: 320 / 270;
-    padding: 6%;
+    position: relative;
+    min-width: 0;
+    aspect-ratio: 1.08;
     border: 1px solid #282a2f;
-    background: radial-gradient(ellipse at center, #1b1d24 0%, #0b0b0d 70%);
-  }
-  .about-mark svg {
-    display: block;
-    width: 100%;
-    height: 100%;
+    background:
+      linear-gradient(
+        90deg,
+        transparent calc(50% - 0.5px),
+        #bfc8ed14 calc(50% - 0.5px) calc(50% + 0.5px),
+        transparent calc(50% + 0.5px)
+      ),
+      linear-gradient(
+        transparent calc(50% - 0.5px),
+        #bfc8ed14 calc(50% - 0.5px) calc(50% + 0.5px),
+        transparent calc(50% + 0.5px)
+      ),
+      radial-gradient(ellipse, #14161c, #090a0c 76%);
   }
   .approach {
     display: grid;
@@ -265,7 +242,8 @@ const description =
       grid-template-columns: minmax(0, 1fr);
     }
     .about-mark {
-      width: min(63%, 12.5rem);
+      width: min(100%, 24rem);
+      justify-self: center;
       margin-top: 0.5rem;
     }
     .about-disciplines li + li {
