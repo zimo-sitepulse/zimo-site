@@ -4,8 +4,9 @@ interface Props {
   home?: boolean;
   about?: boolean;
   current?: string;
+  activePage?: "contact" | "products";
 }
-const { home = false, about = false, current } = Astro.props;
+const { home = false, about = false, current, activePage } = Astro.props;
 const root = home ? "" : "/";
 ---
 
@@ -46,11 +47,15 @@ const root = home ? "" : "/";
         </a>
       </div>
     </details>
-    <a href={`${root}#produkter`}>Produkter</a>
+    <a href="/produkter/" aria-current={activePage === "products" ? "page" : undefined}>
+      Produkter
+    </a>
     <a href="/om-oss/" aria-current={about ? "page" : undefined}>
       Om oss
     </a>
-    <a href={`${root}#kontakt`}>Kontakt</a>
+    <a href="/kontakt/" aria-current={activePage === "contact" ? "page" : undefined}>
+      Kontakt
+    </a>
   </nav>
 </header>
 <script>

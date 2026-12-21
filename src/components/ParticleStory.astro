@@ -1,60 +1,32 @@
 ---
 import SiteHeader from "./SiteHeader.astro";
+import ParticleMotif from "./ParticleMotif.astro";
 ---
 
-<section id="stage" class="stage" data-chapter="1" aria-label="ZiMO, interaktiv forside">
+<section class="stage" aria-labelledby="headline">
   <SiteHeader home />
-  <div class="ambient" aria-hidden="true">
-    <canvas id="scene"></canvas>
-    <div class="scene-boot">
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
-  </div>
+  <ParticleMotif motif="wave" />
   <div class="copy">
     <p class="scene-label">PRODUKTUTVIKLING · STAVANGER</p>
     <h1 id="headline">
-      <span>Vi utvikler</span>
-      <span>
-        det neste<span class="title-period">.</span>
+      Vi utvikler{" "}
+      <span class="headline-end">
+        det neste<span>.</span>
       </span>
     </h1>
-    <p id="chapter-copy" class="scene-lead" aria-live="polite" aria-atomic="true">
-      <span data-lead-first>CAD, maskinering og 3D-printing.</span>
-      <span data-lead-last>Sprøytestøping og prototyper.</span>
-    </p>
-    <nav class="menu" aria-label="Velg fagområde">
-      <button type="button" aria-pressed="true" data-go="1" aria-controls="chapter-copy">
-        Mekanikk
-      </button>
-      <button type="button" aria-pressed="false" data-go="2" aria-controls="chapter-copy">
-        Elektronikk
-      </button>
-      <button type="button" aria-pressed="false" data-go="3" aria-controls="chapter-copy">
-        Software
-      </button>
-    </nav>
+    <p class="scene-lead">Kretskort, sensorer og elektronikk. Design, produksjon og test.</p>
   </div>
-  <footer class="foot">
-    <span>Velg fag</span>
-    <a href="#kompetanse">Se alle tjenester ↓</a>
-    <span id="count" aria-hidden="true">
-      01 / 03
-    </span>
-  </footer>
 </section>
-<script is:inline src="/zimo-scene-v8.js" defer></script>
 <style>
   .stage {
     --gold: #f3da74;
     --g: clamp(16px, 5.2vw, 90px);
-    --frame: #2d3036;
     position: relative;
+    display: grid;
     isolation: isolate;
-    min-height: max(440px, 100svh);
+    min-height: max(430px, 96svh);
+    padding: clamp(145px, 26svh, 265px) var(--g) clamp(65px, 11svh, 110px);
+    align-items: start;
     overflow: clip;
     background: #090a0c;
     color: #f1f2f4;
@@ -63,7 +35,7 @@ import SiteHeader from "./SiteHeader.astro";
     position: absolute;
     content: "";
     inset: 0 var(--g);
-    z-index: -3;
+    z-index: -1;
     border-inline: 1px solid #bfc8ed18;
     background: repeating-linear-gradient(
       90deg,
@@ -72,239 +44,62 @@ import SiteHeader from "./SiteHeader.astro";
     );
     pointer-events: none;
   }
-  .foot a:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.28em;
-  }
-  .ambient {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    pointer-events: none;
-  }
-  #scene {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    mask-image: linear-gradient(transparent 24%, black 41%, black 86%, transparent 98%);
-  }
-  .stage[data-chapter="1"] #scene {
-    mask-image: linear-gradient(transparent 29%, black 55%, black 86%, transparent 98%);
-  }
-  .scene-boot {
-    position: absolute;
-    top: 67%;
-    left: 50%;
-    display: flex;
-    gap: 0.43rem;
-    transform: translate(-50%, -50%);
-    animation: boot-timeout 2.5s both;
-    transition: opacity 260ms ease;
-  }
-  .scene-boot span {
-    width: 3px;
-    height: 3px;
-    border-radius: 50%;
-    background: #f1f2f4;
-    animation: boot-signal 740ms ease-in-out infinite alternate;
-  }
-  .scene-boot span:nth-child(2) {
-    animation-delay: 100ms;
-  }
-  .scene-boot span:nth-child(3) {
-    animation-delay: 200ms;
-    background: var(--gold);
-  }
-  .scene-boot span:nth-child(4) {
-    animation-delay: 300ms;
-  }
-  .scene-boot span:nth-child(5) {
-    animation-delay: 400ms;
-  }
-  .stage[data-scene-ready] .scene-boot {
-    animation: none;
-    opacity: 0;
-    visibility: hidden;
-  }
-  .stage[data-scene-ready] .scene-boot span {
-    animation: none;
-  }
-  @keyframes boot-signal {
-    from {
-      transform: translateY(4px) scale(0.75);
-      opacity: 0.35;
-    }
-    to {
-      transform: translateY(-4px) scale(1.2);
-      opacity: 1;
-    }
-  }
-  @keyframes boot-timeout {
-    0%,
-    88% {
-      opacity: 1;
-      visibility: visible;
-    }
-    100% {
-      opacity: 0;
-      visibility: hidden;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .scene-boot {
-      display: none;
-    }
-  }
   .copy {
-    position: absolute;
-    inset: max(77px, 12.7%) var(--g) auto;
+    position: relative;
+    justify-self: center;
     text-align: center;
-    z-index: 1;
   }
   .copy::before {
-    content: "";
     position: absolute;
-    inset: -1rem -1rem -1.4rem;
+    content: "";
+    inset: -1.7rem -1rem -1.8rem;
     z-index: -1;
-    background: radial-gradient(ellipse, #090a0cf2 10%, #090a0ca0 45%, transparent 75%);
+    background: radial-gradient(ellipse, #090a0cf8 16%, #090a0cba 45%, transparent 76%);
     pointer-events: none;
   }
-  .scene-label,
-  .foot {
+  .scene-label {
+    margin: 0 0 0.72rem;
+    color: var(--gold);
     font:
       0.67rem/1.2 ui-monospace,
       Menlo,
       monospace;
     letter-spacing: 0.115em;
-    text-transform: uppercase;
-  }
-  .scene-label {
-    color: var(--gold);
-    margin: 0 0 0.72rem;
-    text-align: center;
-  }
-  h1,
-  .scene-lead {
-    margin: 0;
-    text-align: center;
   }
   h1 {
-    font-size: clamp(2.65rem, 6.8vw, 6.35rem);
+    margin: 0;
+    font-size: clamp(2.6rem, 7vw, 6.6rem);
     line-height: 0.98;
     letter-spacing: -0.068em;
     font-weight: 460;
-    min-height: 1lh;
+    text-wrap: balance;
   }
-  .title-period {
-    color: var(--gold);
-  }
-  h1 > span,
-  .scene-lead > span {
+  .headline-end {
     white-space: nowrap;
   }
-  h1,
-  .scene-lead {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    column-gap: 0.24em;
+  .headline-end > span {
+    color: var(--gold);
   }
   .scene-lead {
-    margin-top: 0.7rem;
-    color: #c7c9d1;
-    font-size: clamp(0.9rem, 1.64vw, 1.16rem);
+    max-width: 58ch;
+    margin: 0.9rem auto 0;
+    color: #d0d2da;
+    font-size: clamp(0.94rem, 1.64vw, 1.17rem);
     line-height: 1.43;
-    min-height: 1lh;
+    text-wrap: balance;
   }
-  .menu {
-    margin: clamp(0.74rem, 2.3svh, 1.45rem) auto 0;
-    display: flex;
-    justify-content: center;
-    gap: clamp(0.65rem, 4vw, 3.1rem);
-  }
-  .menu button {
-    appearance: none;
-    min-height: 44px;
-    white-space: nowrap;
-    padding: 0 0.2rem;
-    border: 0;
-    background: transparent;
-    color: #f1f2f4;
-    line-height: 1.1;
-    font-family: inherit;
-    font-weight: 700;
-    font-size: clamp(0.79rem, 1.53vw, 1.04rem);
-    cursor: pointer;
-  }
-  .menu button:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.32em;
-  }
-  .menu button[aria-pressed="true"] {
-    color: var(--gold);
-  }
-  .menu button:focus-visible,
-  .foot a:focus-visible {
-    outline: 2px solid var(--gold);
-    outline-offset: 3px;
-  }
-  .foot {
-    position: absolute;
-    bottom: 15px;
-    inset-inline: var(--g);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.5rem;
-    border-top: 1px solid var(--frame);
-    padding-top: 9px;
-    z-index: 1;
-    color: #a8abb5;
-    font-size: 0.6rem;
-  }
-  .foot a {
-    color: #e2e4ec;
-    display: inline-flex;
-    align-items: center;
-    min-height: 32px;
-    margin-block: -6px;
-  }
-  @media (max-width: 700px) {
-    .copy {
-      inset-block-start: max(73px, 12.5%);
+  @media (max-width: 620px) {
+    .stage {
+      padding-top: clamp(135px, 26svh, 220px);
     }
     h1 {
-      font-size: clamp(2.37rem, 9.7vw, 3.65rem);
-      min-height: 2lh;
-    }
-    .scene-lead {
-      min-height: 2lh;
-      font-size: clamp(0.84rem, 3.7vw, 1rem);
-    }
-    h1,
-    .scene-lead {
-      flex-direction: column;
-      gap: 0;
+      max-width: 12ch;
+      margin-inline: auto;
     }
   }
-  @media (max-height: 540px) and (orientation: landscape) {
-    .copy {
-      inset-block-start: 69px;
-    }
-    h1 {
-      font-size: clamp(2.25rem, 6.5vw, 3.15rem);
-    }
-    .menu {
-      margin-top: 0.58rem;
-    }
-    .foot {
-      bottom: 8px;
-    }
-  }
-  @media (max-width: 350px) {
-    .foot {
-      font-size: 0.55rem;
+  @media (max-height: 500px) and (orientation: landscape) {
+    .stage {
+      padding-top: 118px;
     }
   }
 </style>

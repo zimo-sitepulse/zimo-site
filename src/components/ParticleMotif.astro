@@ -1,0 +1,96 @@
+---
+interface Props {
+  motif: "wave" | "knot" | "horizon";
+}
+const { motif } = Astro.props;
+---
+
+<div class:list={["motif", `motif--${motif}`]} data-motif={motif} aria-hidden="true">
+  <canvas></canvas>
+  {motif === "wave" && (
+    <div class="scene-boot">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  )}
+</div>
+<script is:inline src="/zimo-scene-v9.js" defer></script>
+<style>
+  .motif {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .motif canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .motif--wave canvas {
+    mask-image: linear-gradient(transparent 23%, black 49%, black 87%, transparent 100%);
+  }
+  .scene-boot {
+    position: absolute;
+    top: 68%;
+    left: 50%;
+    display: flex;
+    gap: 0.43rem;
+    transform: translate(-50%, -50%);
+    animation: boot-timeout 2.5s both;
+  }
+  .scene-boot span {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #f1f2f4;
+    animation: boot-signal 740ms ease-in-out infinite alternate;
+  }
+  .scene-boot span:nth-child(2) {
+    animation-delay: 100ms;
+  }
+  .scene-boot span:nth-child(3) {
+    animation-delay: 200ms;
+    background: #f3da74;
+  }
+  .scene-boot span:nth-child(4) {
+    animation-delay: 300ms;
+  }
+  .scene-boot span:nth-child(5) {
+    animation-delay: 400ms;
+  }
+  .motif[data-scene-ready] .scene-boot {
+    display: none;
+  }
+  @keyframes boot-signal {
+    from {
+      transform: translateY(4px) scale(0.75);
+      opacity: 0.35;
+    }
+    to {
+      transform: translateY(-4px) scale(1.2);
+      opacity: 1;
+    }
+  }
+  @keyframes boot-timeout {
+    0%,
+    88% {
+      opacity: 1;
+      visibility: visible;
+    }
+    100% {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scene-boot {
+      display: none;
+    }
+  }
+</style>

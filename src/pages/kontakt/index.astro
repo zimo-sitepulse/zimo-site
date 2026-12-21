@@ -1,18 +1,29 @@
 ---
-const destination = "/#kontakt";
+import FeaturePage from "../../components/FeaturePage.astro";
+const email = "mads.falk@zimo.no";
+const mail = `mailto:${email}?subject=Prosjekt%20med%20ZiMO`;
 ---
 
-<!doctype html>
-<html lang="nb">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <meta http-equiv="refresh" content={`0;url=${destination}`} />
-    <title>ZiMO</title>
-  </head>
-  <body>
-    <p>
-      <a href={destination}>Gå til den nye ZiMO-nettsiden</a>
-    </p>
-  </body>
-</html>
+<FeaturePage
+  title="Kontakt"
+  description="Ta kontakt med ZiMO i Stavanger om et prosjekt innen mekanikk, elektronikk eller software."
+  page="contact"
+  motif="knot"
+>
+  <p class="eyebrow">
+    <span></span> KONTAKT · ZIMO
+  </p>
+  <h1>Hva trenger du hjelp med?</h1>
+  <p class="feature-desc">
+    Send en skisse, en fil eller bare to linjer om det du vil få til. Du snakker direkte med den som
+    skal gjøre jobben.
+  </p>
+  <div class="feature-extra">
+    <strong>Mads Falk</strong>
+    <span>ZiMO AS · Stavanger</span>
+    <a href={`mailto:${email}`}>{email}</a>
+    <a class="button primary" href={mail}>
+      Send en e-post <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</FeaturePage>
