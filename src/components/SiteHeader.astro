@@ -2,9 +2,10 @@
 import { serviceGroups, serviceHref } from "../data/services";
 interface Props {
   home?: boolean;
+  about?: boolean;
   current?: string;
 }
-const { home = false, current } = Astro.props;
+const { home = false, about = false, current } = Astro.props;
 const root = home ? "" : "/";
 ---
 
@@ -46,6 +47,9 @@ const root = home ? "" : "/";
       </div>
     </details>
     <a href={`${root}#produkter`}>Produkter</a>
+    <a href="/om-oss/" aria-current={about ? "page" : undefined}>
+      Om oss
+    </a>
     <a href={`${root}#kontakt`}>Kontakt</a>
   </nav>
 </header>
@@ -188,6 +192,24 @@ const root = home ? "" : "/";
     margin-top: 0.5rem;
     border-top: 1px solid #34363e;
     color: #bfc2cb;
+  }
+  .site-links > a[aria-current="page"] {
+    color: var(--nav-gold);
+  }
+  .site-links > a {
+    white-space: nowrap;
+  }
+  @media (max-width: 375px) {
+    .site-head {
+      gap: 0.45rem;
+    }
+    .site-brand img {
+      width: 54px;
+    }
+    .site-links {
+      gap: 0.5rem;
+      font-size: 0.7rem;
+    }
   }
   @media (max-width: 540px) {
     .service-dropdown {

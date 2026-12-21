@@ -123,8 +123,8 @@ const software = [
 ] as const;
 
 export const serviceGroups = [
-  { title: "Engineering", services: engineering },
-  { title: "Electrical", services: electrical },
+  { title: "Mekanikk og produksjon", services: engineering },
+  { title: "Elektronikk", services: electrical },
   { title: "Software", services: software },
 ] as const;
 

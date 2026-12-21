@@ -1,0 +1,283 @@
+---
+import "../../styles/zimo.css";
+import SiteHeader from "../../components/SiteHeader.astro";
+
+const disciplines = [
+  {
+    title: "Mekanikk",
+    copy: "Vi tegner deler, velger hvordan de bør lages og hjelper deg å få dem produsert.",
+    href: "/tjenester/design-og-cad/",
+  },
+  {
+    title: "Elektronikk",
+    copy: "Vi utvikler kretskort, integrerer sensorer og tester at elektronikken fungerer i produktet.",
+    href: "/tjenester/kretskort/",
+  },
+  {
+    title: "Software",
+    copy: "Vi bygger firmware, operatørskjermer og webapper for fysisk utstyr.",
+    href: "/tjenester/programvare-og-hmi/",
+  },
+];
+const description =
+  "ZiMO er et lite produktutviklingsselskap i Stavanger. Vi kombinerer mekanikk, elektronikk og software for å utvikle fysiske produkter.";
+---
+
+<!doctype html>
+<html lang="nb">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Om oss | ZiMO</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content="Om oss | ZiMO" />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.zimo.no/om-oss/" />
+    <link rel="canonical" href="https://www.zimo.no/om-oss/" />
+    <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#090a0c" />
+  </head>
+  <body>
+    <a class="skip" href="#innhold">
+      Hopp til innhold
+    </a>
+    <SiteHeader about />
+    <main id="innhold" class="wrap about">
+      <section class="about-hero" aria-labelledby="about-title">
+        <div>
+          <p class="eyebrow">
+            <span></span> OM ZIMO · STAVANGER
+          </p>
+          <h1 id="about-title">
+            Vi bygger det
+            <br class="hero-break" /> som skal virke<span>.</span>
+          </h1>
+          <p class="about-intro">
+            ZiMO er et lite produktutviklingsselskap i Stavanger. Vi kombinerer mekanikk,
+            elektronikk og software for å få fysiske produkter til å fungere i praksis.
+          </p>
+        </div>
+        <div class="about-mark" aria-hidden="true">
+          <svg viewBox="0 0 320 270" fill="none">
+            <defs>
+              <pattern id="about-dots" width="9" height="9" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r=".7" fill="#f1f2f4" opacity=".45" />
+              </pattern>
+            </defs>
+            <path
+              d="M160 23 291 87v99l-131 63L29 186V87z"
+              fill="url(#about-dots)"
+              stroke="#90939d"
+              stroke-width=".7"
+            />
+            <path
+              d="m29 87 131 64 131-64M160 151v98M29 136l131 64 131-64"
+              stroke="#bfc2cb"
+              stroke-width=".7"
+            />
+            <path
+              d="m96 55 131 64v98M224 55 93 119v98"
+              stroke="#90939d"
+              stroke-width=".65"
+              stroke-dasharray="2 4"
+            />
+            <path
+              d="M160 23v81m-67 15 67-32 67 32"
+              stroke="#90939d"
+              stroke-width=".65"
+              stroke-dasharray="2 4"
+            />
+            <circle cx="160" cy="151" r="3" fill="#f3da74" />
+            <circle cx="29" cy="136" r="2" fill="#f3da74" />
+            <circle cx="291" cy="136" r="2" fill="#f3da74" />
+          </svg>
+        </div>
+      </section>
+      <section class="approach" aria-labelledby="approach-title">
+        <p class="eyebrow">SLIK JOBBER VI</p>
+        <div>
+          <h2 id="approach-title">Bygg det som trengs. Test det som betyr noe.</h2>
+          <p>
+            Bak ZiMO står Mads Falk. Du snakker direkte med den som gjør jobben. Sammen finner vi ut
+            hva som må løses først, hva vi kan bruke om igjen, og hvor det er verdt å bruke tid og
+            penger.
+          </p>
+          <p>
+            Noen trenger bare en maskinert del eller et kretskort. Andre trenger at delene,
+            elektronikken og programvaren fungerer som ett produkt. Vi hjelper med begge deler.
+          </p>
+        </div>
+      </section>
+      <ul class="about-disciplines" aria-label="Fagområder">
+        {disciplines.map(({ title, copy, href }, i) => (
+          <li>
+            <a href={href}>
+              <span class="discipline-index" aria-hidden="true">
+                0{i + 1}
+              </span>
+              <h3>
+                {title} <span aria-hidden="true">↗</span>
+              </h3>
+              <p>{copy}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <section class="about-contact" aria-labelledby="contact-title">
+        <div>
+          <p class="eyebrow">
+            <span></span> TA KONTAKT
+          </p>
+          <h2 id="contact-title">Hva vil du få laget?</h2>
+        </div>
+        <a class="button primary" href="/#kontakt">
+          Fortell om prosjektet <span aria-hidden="true">↗</span>
+        </a>
+      </section>
+    </main>
+    <footer class="wrap footer">
+      <a class="brand" href="/" aria-label="ZiMO forside">
+        <img src="/brand/ZiMO_full_white.svg" alt="ZiMO" width="74" height="26" />
+      </a>
+      <span>ZiMO AS · Org.nr. 933 857 379</span>
+      <a href="https://www.linkedin.com/company/94825200/">LinkedIn</a>
+    </footer>
+  </body>
+</html>
+<style>
+  .about {
+    --about-gold: #f3da74;
+    padding-block: clamp(2.8rem, 8vw, 7rem) clamp(2.8rem, 7vw, 6rem);
+  }
+  .about-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1rem, 4vw, 4rem);
+    padding-bottom: clamp(2.8rem, 7vw, 6.5rem);
+  }
+  .about :is(h1, h2) {
+    font-weight: 500;
+    letter-spacing: -0.055em;
+  }
+  .about h1 {
+    margin: 0.75rem 0 1.35rem;
+    font-size: clamp(2.6rem, 6.9vw, 6.5rem);
+    line-height: 0.99;
+  }
+  .about h1 span,
+  .about h3 span {
+    color: var(--about-gold);
+  }
+  .about-intro {
+    max-width: 49ch;
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    color: var(--muted);
+  }
+  .about-mark {
+    aspect-ratio: 320 / 270;
+    padding: 6%;
+    border: 1px solid #282a2f;
+    background: radial-gradient(ellipse at center, #1b1d24 0%, #0b0b0d 70%);
+  }
+  .about-mark svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .approach {
+    display: grid;
+    grid-template-columns: minmax(8rem, 1fr) minmax(0, 2fr);
+    gap: clamp(0.85rem, 3vw, 2.5rem);
+    border-block: 1px solid var(--rule);
+    padding-block: clamp(1.6rem, 5vw, 3.3rem);
+  }
+  .approach > p {
+    align-self: start;
+    padding-top: 0.35rem;
+  }
+  .about h2 {
+    font-size: clamp(1.65rem, 3.5vw, 2.85rem);
+    line-height: 1.1;
+  }
+  .approach div > p {
+    margin-top: 0.82rem;
+    max-width: 58ch;
+    color: var(--muted);
+  }
+  .about-disciplines {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--rule);
+  }
+  .about-disciplines li + li {
+    border-left: 1px solid var(--rule);
+  }
+  .about-disciplines a {
+    display: block;
+    height: 100%;
+    text-decoration: none;
+    padding: clamp(1.15rem, 3vw, 2.2rem);
+  }
+  .about-disciplines li:first-child a {
+    padding-left: 0;
+  }
+  .discipline-index {
+    font: 0.69rem/1 var(--mono);
+    letter-spacing: 0.12em;
+    color: var(--about-gold);
+  }
+  .about h3 {
+    margin: 0.42rem 0;
+    font-size: clamp(1.06rem, 2.05vw, 1.55rem);
+    font-weight: 550;
+  }
+  .about-disciplines p {
+    max-width: 31ch;
+    color: var(--muted);
+  }
+  .about-disciplines a:hover h3 {
+    text-decoration: underline;
+    text-underline-offset: 0.26em;
+  }
+  .about-contact {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin-top: clamp(2.2rem, 6vw, 5rem);
+  }
+  .about-contact h2 {
+    margin-top: 0.5rem;
+  }
+  .about-contact .button {
+    gap: 0.45rem;
+    white-space: nowrap;
+  }
+  @media (max-width: 690px) {
+    .about-hero,
+    .approach,
+    .about-disciplines {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .about-mark {
+      width: min(63%, 12.5rem);
+      margin-top: 0.5rem;
+    }
+    .about-disciplines li + li {
+      border-left: 0;
+      border-top: 1px solid var(--rule);
+    }
+    .about-disciplines a {
+      padding-inline: 0;
+    }
+    .about-contact {
+      flex-wrap: wrap;
+      align-items: start;
+    }
+  }
+</style>
