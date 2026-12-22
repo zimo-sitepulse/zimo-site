@@ -1,4 +1,5 @@
 ---
+import LinkArrow from "../components/LinkArrow.astro";
 import "../styles/zimo.css";
 import ParticleStory from "../components/ParticleStory.astro";
 import { serviceGroups, serviceHref } from "../data/services";
@@ -74,7 +75,7 @@ import { companyDescription, homeStructuredData } from "../data/search";
                         <p>{copy}</p>
                       </div>
                       <span class="service-arrow" aria-hidden="true">
-                        ↗
+                        <LinkArrow />
                       </span>
                     </a>
                   </li>
@@ -86,10 +87,16 @@ import { companyDescription, homeStructuredData } from "../data/search";
       </section>
       <div class="wrap next-links">
         <a id="produkter" href="/produkter/">
-          Produkter <span aria-hidden="true">↗</span>
+          Produkter{" "}
+          <span aria-hidden="true">
+            <LinkArrow />
+          </span>
         </a>
         <a id="kontakt" href="/kontakt/">
-          Kontakt <span aria-hidden="true">↗</span>
+          Kontakt{" "}
+          <span aria-hidden="true">
+            <LinkArrow />
+          </span>
         </a>
       </div>
     </main>

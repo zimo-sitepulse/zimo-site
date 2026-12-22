@@ -1,4 +1,5 @@
 ---
+import LinkArrow from "../../components/LinkArrow.astro";
 import FeaturePage from "../../components/FeaturePage.astro";
 const email = "mads.falk@zimo.no";
 const mail = `mailto:${email}?subject=Prosjekt%20med%20ZiMO`;
@@ -23,7 +24,10 @@ const mail = `mailto:${email}?subject=Prosjekt%20med%20ZiMO`;
     <span>ZiMO AS · Stavanger</span>
     <a href={`mailto:${email}`}>{email}</a>
     <a class="button primary" href={mail}>
-      Send en e-post <span aria-hidden="true">↗</span>
+      Send en e-post{" "}
+      <span aria-hidden="true">
+        <LinkArrow />
+      </span>
     </a>
   </div>
 </FeaturePage>

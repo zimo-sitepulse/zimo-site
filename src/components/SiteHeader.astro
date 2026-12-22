@@ -1,4 +1,5 @@
 ---
+import LinkArrow from "./LinkArrow.astro";
 import { serviceGroups, serviceHref } from "../data/services";
 interface Props {
   home?: boolean;
@@ -43,7 +44,10 @@ const root = home ? "" : "/";
           ))}
         </div>
         <a class="service-overview" href={`${root}#kompetanse`}>
-          Alle tjenester <span aria-hidden="true">↗</span>
+          Alle tjenester{" "}
+          <span aria-hidden="true">
+            <LinkArrow />
+          </span>
         </a>
       </div>
     </details>

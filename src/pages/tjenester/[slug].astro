@@ -1,4 +1,5 @@
 ---
+import LinkArrow from "../../components/LinkArrow.astro";
 import "../../styles/zimo.css";
 import SiteHeader from "../../components/SiteHeader.astro";
 import { serviceGroups, serviceHref } from "../../data/services";
@@ -91,7 +92,10 @@ const breadcrumbs = {
           <h2 id="i-gang">Slik kommer vi i gang</h2>
           <p>{service.start}</p>
           <a class="button primary" href={mail}>
-            Ta kontakt <span aria-hidden="true">↗</span>
+            Ta kontakt{" "}
+            <span aria-hidden="true">
+              <LinkArrow />
+            </span>
           </a>
         </section>
       </div>
@@ -116,7 +120,10 @@ const breadcrumbs = {
             {related.map(({ title, slug }) => (
               <li>
                 <a href={serviceHref(slug)}>
-                  {title} <span aria-hidden="true">↗</span>
+                  {title}{" "}
+                  <span aria-hidden="true">
+                    <LinkArrow />
+                  </span>
                 </a>
               </li>
             ))}

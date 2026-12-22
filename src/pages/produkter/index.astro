@@ -1,4 +1,5 @@
 ---
+import LinkArrow from "../../components/LinkArrow.astro";
 import FeaturePage from "../../components/FeaturePage.astro";
 ---
 
@@ -16,7 +17,11 @@ import FeaturePage from "../../components/FeaturePage.astro";
   <p class="feature-desc">Coming soon. Ingen produkter er annonsert ennå.</p>
   <div class="feature-extra">
     <a href="/#kompetanse">
-      Se hva vi kan utvikle for deg <span aria-hidden="true">&nbsp;↗</span>
+      Se hva vi kan utvikle for deg{" "}
+      <span aria-hidden="true">
+        &nbsp;
+        <LinkArrow />
+      </span>
     </a>
   </div>
 </FeaturePage>

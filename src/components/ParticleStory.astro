@@ -1,4 +1,5 @@
 ---
+import LinkArrow from "./LinkArrow.astro";
 import SiteHeader from "./SiteHeader.astro";
 import ParticleMotif from "./ParticleMotif.astro";
 import { companySummary } from "../data/search";
@@ -17,7 +18,10 @@ import { companySummary } from "../data/search";
     </h1>
     <p class="scene-lead">{companySummary}</p>
     <a class="project-cta" href="/kontakt/">
-      Snakk med oss om prosjektet <span aria-hidden="true">↗</span>
+      Snakk med oss om prosjektet{" "}
+      <span aria-hidden="true">
+        <LinkArrow />
+      </span>
     </a>
   </div>
 </section>

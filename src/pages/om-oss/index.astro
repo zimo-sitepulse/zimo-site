@@ -1,4 +1,5 @@
 ---
+import LinkArrow from "../../components/LinkArrow.astro";
 import "../../styles/zimo.css";
 import SiteHeader from "../../components/SiteHeader.astro";
 import ParticleMotif from "../../components/ParticleMotif.astro";
@@ -85,7 +86,10 @@ const description = companyDescription;
                 0{i + 1}
               </span>
               <h3>
-                {title} <span aria-hidden="true">↗</span>
+                {title}{" "}
+                <span aria-hidden="true">
+                  <LinkArrow />
+                </span>
               </h3>
               <p>{copy}</p>
             </a>
@@ -100,7 +104,10 @@ const description = companyDescription;
           <h2 id="contact-title">Hva vil du få laget?</h2>
         </div>
         <a class="button primary" href="/kontakt/">
-          Fortell om prosjektet <span aria-hidden="true">↗</span>
+          Fortell om prosjektet{" "}
+          <span aria-hidden="true">
+            <LinkArrow />
+          </span>
         </a>
       </section>
     </main>
