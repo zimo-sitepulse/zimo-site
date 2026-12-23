@@ -5,6 +5,25 @@ import ParticleStory from "../components/ParticleStory.astro";
 import ZimoLinkFeature from "../components/ZimoLinkFeature.astro";
 import { serviceGroups, serviceHref } from "../data/services";
 import { companyDescription, homeStructuredData } from "../data/search";
+const displayGroups = serviceGroups.map((group) => {
+  const items: { title: string; copy: string; icon: string; href: string }[] = group.services.map(
+    ({ title, copy, icon, slug }) => ({
+      title,
+      copy,
+      icon,
+      href: `${serviceHref(group.slug)}#${slug}`,
+    }),
+  );
+  if (group.slug === "software") {
+    items.splice(1, 0, {
+      title: "ZiMO Link",
+      copy: "Koble utstyr til skyen for overvåking og fjernstyring.",
+      icon: "M8 16l8-8 M9 7l2-2a4 4 0 0 1 6 6l-2 2 M15 17l-2 2a4 4 0 0 1-6-6l2-2",
+      href: "/zimo-link/",
+    });
+  }
+  return { title: group.title, slug: group.slug, items };
+});
 ---
 
 <!doctype html>
@@ -53,48 +72,46 @@ import { companyDescription, homeStructuredData } from "../data/search";
           </h2>
         </div>
         <div class="service-groups">
-          {serviceGroups.map((group) => (
+          {displayGroups.map((group) => (
             <section class="service-category" aria-label={group.title}>
-              <a class="group-card" href={serviceHref(group.slug)}>
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  width="28"
-                  height="28"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d={group.icon} />
-                </svg>
-                <div>
-                  <h3>{group.title}</h3>
-                  <p>{group.intro}</p>
-                  <p class="group-specialties">
-                    {group.services.map(({ title }) => title).join(" · ")}
-                  </p>
-                </div>
-                <span class="service-arrow" aria-hidden="true">
-                  <LinkArrow />
-                </span>
-              </a>
-              {group.slug === "software" && (
-                <a class="software-product-link" href="/tjenester/software/#zimo-link">
-                  ZiMO Link{" "}
-                  <span aria-hidden="true">
-                    <LinkArrow />
-                  </span>
-                </a>
-              )}
+              <h3 class="eyebrow">
+                <a href={serviceHref(group.slug)}>{group.title}</a>
+              </h3>
+              <ul class="service-list">
+                {group.items.map(({ title, copy, icon, href }) => (
+                  <li>
+                    <a class="service-card" href={href}>
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        width="25"
+                        height="25"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d={icon} />
+                      </svg>
+                      <div>
+                        <h4>{title}</h4>
+                        <p>{copy}</p>
+                      </div>
+                      <span class="service-arrow" aria-hidden="true">
+                        <LinkArrow />
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </section>
           ))}
         </div>
       </section>
       <div class="wrap next-links">
-        <a id="produkter" href="/produkter/">
-          Produkter{" "}
+        <a id="produkter" href="/zimo-link/">
+          ZiMO Link{" "}
           <span aria-hidden="true">
             <LinkArrow />
           </span>
@@ -118,49 +135,48 @@ import { companyDescription, homeStructuredData } from "../data/search";
 </html>
 
 <style>
-  .service-category {
-    padding-block: 1.1rem;
-    border-top: 1px solid var(--rule);
+  .service-category + .service-category {
+    margin-top: 1.65rem;
   }
-  .service-category:last-child {
-    border-bottom: 1px solid var(--rule);
+  .service-category > h3 {
+    margin-bottom: 0.6rem;
+    font-weight: 500;
   }
-  .group-card {
-    display: grid;
-    grid-template-columns: 28px minmax(0, 1fr) auto;
-    align-items: start;
-    gap: 0.8rem;
+  .service-category > h3 a {
     text-decoration: none;
   }
-  .group-card h3 {
-    margin-bottom: 0.35rem;
-    font-size: clamp(1.15rem, 2.1vw, 1.6rem);
-    font-weight: 550;
-    letter-spacing: -0.035em;
-  }
-  .group-card p {
-    color: var(--muted);
-  }
-  .group-card .group-specialties {
-    font-size: 0.82rem;
-    margin-top: 0.55rem;
-  }
-  .group-card:hover h3 {
+  .service-category > h3 a:hover {
     text-decoration: underline;
     text-underline-offset: 0.28em;
   }
-  .service-arrow,
-  .software-product-link span {
+  .service-category .service-list {
+    margin: 0;
+  }
+  .service-category .service-list li {
+    padding: 0;
+    display: block;
+  }
+  .service-card {
+    display: grid;
+    grid-template-columns: 25px minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0.65rem;
+    padding: 0.86rem 0.35rem 0.86rem 0;
+    height: 100%;
+    text-decoration: none;
+  }
+  .service-card h4 {
+    margin: 0 0 0.22rem;
+    font-weight: 620;
+  }
+  .service-arrow {
     color: var(--accent);
   }
-  .software-product-link {
-    display: inline-flex;
-    gap: 0.55rem;
-    margin: 0.65rem 0 0 2.55rem;
-    align-items: center;
-    min-height: 44px;
+  .service-card:hover h4 {
+    text-decoration: underline;
     text-underline-offset: 0.28em;
   }
+
   .project-value {
     display: grid;
     grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);

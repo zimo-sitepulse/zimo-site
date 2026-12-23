@@ -7,7 +7,7 @@ export const GET: APIRoute = () => {
     "/",
     "/om-oss/",
     "/kontakt/",
-    "/produkter/",
+    "/zimo-link/",
     ...serviceGroups.map(({ slug }) => serviceHref(slug)),
   ];
   const xml = [

@@ -95,9 +95,14 @@ const breadcrumbs = {
               operatørvisninger og fjernstyring fra nettleseren. Vi tilpasser integrasjonen til
               utstyret og grensesnittene som er tilgjengelige.
             </p>
-            <a class="button primary" href="/produkter/">
-              Oppdag ZiMO Link <LinkArrow />
-            </a>
+            <div class="software-link-actions">
+              <a class="button primary" href="/zimo-link/">
+                Oppdag ZiMO Link <LinkArrow />
+              </a>
+              <a class="button secondary" href="https://link.zimo.no/">
+                Logg inn
+              </a>
+            </div>
           </div>
           <LinkInterface />
         </section>
@@ -444,6 +449,11 @@ const breadcrumbs = {
   .software-product-panel p:not(.eyebrow) {
     color: var(--muted);
     max-width: 52ch;
+  }
+  .software-link-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
   }
   .software-product-panel .button {
     gap: 0.5rem;
