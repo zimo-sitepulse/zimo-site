@@ -30,7 +30,7 @@ export const serviceDetails: Record<string, ServiceDetail | undefined> = {
   "programvare-og-hmi": {
     title: "HMI og operatørpanel for industrielt utstyr",
     description:
-      "ZiMO utvikler operatørskjermer, firmware og webapper for fysisk utstyr. Små berøringspaneler utformes uten at operatøren må scrolle.",
+      "ZiMO utvikler lokal styringssoftware og operatørskjermer for fysisk utstyr. Små berøringspaneler utformes uten at operatøren må scrolle.",
     guideTitle: "En skjerm som fungerer ved utstyret",
     guide:
       "Vi starter med hva operatøren må se og gjøre, ikke med antall funksjoner. På et lite berøringspanel får status, alarmer og de viktigste handlingene faste plasser. Sekundære detaljer legges på egne visninger i stedet for i lange lister som må scrolles.",

@@ -1,6 +1,6 @@
 ---
 import LinkArrow from "./LinkArrow.astro";
-import { serviceGroups, serviceHref } from "../data/services";
+import { serviceGroups, serviceHref, serviceNavItems } from "../data/services";
 interface Props {
   home?: boolean;
   about?: boolean;
@@ -34,11 +34,13 @@ const root = home ? "" : "/";
               >
                 {group.title}
               </a>
-              {group.slug === "software" && (
-                <a class="software-product" href="/produkter/">
-                  ZiMO Link
-                </a>
-              )}
+              <ul>
+                {serviceNavItems(group).map((service) => (
+                  <li>
+                    <a href={`${serviceHref(group.slug)}#${service.slug}`}>{service.title}</a>
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>
@@ -170,9 +172,10 @@ const root = home ? "" : "/";
     font-weight: 600;
     color: var(--nav-gold);
   }
-  .software-product {
-    padding-left: 0.85rem;
+  .service-group ul a {
     color: #d4d5da;
+    padding-left: 0.75rem;
+    line-height: 1.35;
   }
   .service-group p {
     margin: 0 0 0.4rem;

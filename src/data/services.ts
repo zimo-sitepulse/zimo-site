@@ -93,32 +93,33 @@ const electrical = [
 const software = [
   {
     slug: "programvare-og-hmi",
-    title: "Programvare og HMI",
-    copy: "Firmware, operatørskjermer og webapper.",
+    title: "Lokal styring og HMI",
+    copy: "Styringssoftware og intuitive operatørskjermer på utstyret.",
     intro:
-      "Vi lager programvare som kobler fysisk utstyr til menneskene som bruker det, fra firmware på enheten til et operatørpanel eller en nettleser.",
+      "Vi utvikler lokal software for styring og overvåking av maskiner og teknisk utstyr. Operatørskjermen tilpasses oppgavene, signalene og skjermen som faktisk er på utstyret.",
     deliverables: [
-      "Firmware og kommunikasjon med utstyr",
-      "Intuitive operatørskjermer (HMI), også for små berøringspaneler",
-      "Webapper for oppsett, oversikt og betjening",
+      "Lokal styringssoftware tilpasset utstyret",
+      "Skreddersydde operatørskjermer (HMI), også for små berøringspaneler",
+      "Kommunikasjon med sensorer, I/O og godkjente grensesnitt",
     ],
     start:
-      "Fortell hvem som skal bruke løsningen, hva de skal gjøre, og hvilket utstyr den skal snakke med.",
+      "Fortell hva operatøren skal styre, hvilke signaler som finnes, og hvilken maskinvare programvaren skal kjøre på.",
     icon: "M3 5h18v12H3z M8 21h8 M12 17v4 M8 9l-2 2 2 2 M16 9l2 2-2 2",
   },
   {
-    slug: "sensorer-og-sky",
-    title: "Sensorer og sky",
-    copy: "Datainnsamling, tilkobling og dashboard.",
+    slug: "firmware",
+    title: "Firmware til mikrokontrollere",
+    copy: "Innebygd software som får elektronikken til å fungere.",
     intro:
-      "Vi hjelper deg å få målinger fra utstyr inn i en nyttig oversikt. Vi starter med hva du trenger å vite, ikke hvor mange sensorer du kan koble til.",
+      "Vi utvikler firmware til mikrokontrollere og spesialtilpassede kretskort. Fra innlesing av sensorer og behandling av signaler til styring, kommunikasjon og funksjonstest.",
     deliverables: [
-      "Integrasjon av sensorer og datainnsamling",
-      "Overføring av målinger fra utstyret",
-      "Dashbord for status, målinger og historikk",
+      "Firmware for mikrokontrollere og innebygde systemer",
+      "Integrasjon av sensorer, innganger, utganger og kommunikasjonsgrensesnitt",
+      "Feilsøking og funksjonstest på faktisk maskinvare",
     ],
-    start: "Fortell hva du vil måle, hvor ofte du trenger det, og hvor du vil se resultatet.",
-    icon: "M3 16h3l2-7 3 11 3-14 2 10h5 M3 4h18",
+    start:
+      "Send en funksjonsbeskrivelse, skjema eller informasjon om mikrokontrolleren og de grensesnittene som skal brukes.",
+    icon: "M4 4h16v16H4z M9 9h6v6H9z M12 1v3 M12 20v3 M1 12h3 M20 12h3",
   },
 ] as const;
 
@@ -151,9 +152,9 @@ export const serviceGroups = [
     slug: "software",
     title: "Software",
     intro:
-      "Fra firmware og intuitive operatørskjermer (HMI) til skytilkobling og webapper. Vi utvikler software som får fysisk utstyr til å fungere bedre.",
+      "Fra lokal styring og HMI til firmware i mikrokontrollere. Koble utstyr til ZiMO Link for fjernovervåking og fjernstyring via nettleseren.",
     description:
-      "Industriell software i Stavanger: firmware, operatørpaneler og HMI, sensorer, datainnsamling, webapper, skytilkobling og ZiMO Link.",
+      "Industriell software i Stavanger: lokal styringssoftware, skreddersydde operatørskjermer (HMI), ZiMO Link og firmware til mikrokontrollere.",
     start:
       "Fortell hvem som skal bruke løsningen, hva de må se og gjøre, og hvilket utstyr det skal kommunisere med.",
     icon: software[0].icon,
@@ -163,3 +164,12 @@ export const serviceGroups = [
 
 export type ServiceGroup = (typeof serviceGroups)[number];
 export const serviceHref = (slug: string) => `/tjenester/${slug}/`;
+
+export const serviceNavItems = (group: ServiceGroup): { title: string; slug: string }[] =>
+  group.slug === "software"
+    ? [
+        { title: software[0].title, slug: software[0].slug },
+        { title: "ZiMO Link", slug: "zimo-link" },
+        { title: software[1].title, slug: software[1].slug },
+      ]
+    : group.services.map(({ title, slug }) => ({ title, slug }));

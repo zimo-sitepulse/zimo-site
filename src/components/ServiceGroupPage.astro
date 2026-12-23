@@ -3,7 +3,7 @@ import LinkArrow from "./LinkArrow.astro";
 import "../styles/zimo.css";
 import SiteHeader from "./SiteHeader.astro";
 import LinkInterface from "./LinkInterface.astro";
-import { serviceGroups, serviceHref, type ServiceGroup } from "../data/services";
+import { serviceGroups, serviceHref, serviceNavItems, type ServiceGroup } from "../data/services";
 import { serviceDetails } from "../data/service-details";
 import { siteUrl } from "../data/search";
 
@@ -74,10 +74,9 @@ const breadcrumbs = {
         </div>
       </div>
       <nav class="group-links" aria-label="Kompetanseområder">
-        {group.services.map((service) => (
+        {serviceNavItems(group).map((service) => (
           <a href={`#${service.slug}`}>{service.title}</a>
         ))}
-        {group.slug === "software" && <a href="#zimo-link">ZiMO Link</a>}
       </nav>
       {group.slug === "software" && (
         <section
@@ -86,13 +85,15 @@ const breadcrumbs = {
           aria-labelledby="software-link-title"
         >
           <div>
+            <span id="sensorer-og-sky" aria-hidden="true"></span>
             <p class="eyebrow">
               <span></span> ZIMO LINK · INDUSTRIELL SOFTWARE
             </p>
             <h2 id="software-link-title">ZiMO Link.</h2>
             <p>
-              Overvåking, operatørvisninger og fjernstyring i en felles skyplattform. Tilpasset det
-              industrielle utstyret du allerede har.
+              Koble lokal software og industrielt utstyr til ZiMO Link for fjernovervåking,
+              operatørvisninger og fjernstyring fra nettleseren. Vi tilpasser integrasjonen til
+              utstyret og grensesnittene som er tilgjengelige.
             </p>
             <a class="button primary" href="/produkter/">
               Oppdag ZiMO Link <LinkArrow />
@@ -425,6 +426,7 @@ const breadcrumbs = {
     text-underline-offset: 0.26em;
   }
   .software-product-panel {
+    scroll-margin-top: 1.5rem;
     border-block: 1px solid var(--rule);
     padding-block: clamp(2.2rem, 6vw, 5rem);
     display: grid;

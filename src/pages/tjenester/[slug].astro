@@ -4,13 +4,18 @@ import LegacyServiceRedirect from "../../components/LegacyServiceRedirect.astro"
 import { serviceGroups } from "../../data/services";
 
 export function getStaticPaths() {
-  return serviceGroups.flatMap((group) => [
+  const paths = serviceGroups.flatMap((group) => [
     { params: { slug: group.slug }, props: { group, legacy: null } },
     ...group.services.map((service) => ({
       params: { slug: service.slug },
       props: { group, legacy: service.slug },
     })),
   ]);
+  const software = serviceGroups.find((group) => group.slug === "software")!;
+  return [
+    ...paths,
+    { params: { slug: "sensorer-og-sky" }, props: { group: software, legacy: "zimo-link" } },
+  ];
 }
 
 const { group, legacy } = Astro.props;
