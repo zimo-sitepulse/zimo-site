@@ -13,6 +13,13 @@ export const organization = {
   url: siteUrl + "/",
   logo: siteUrl + "/brand/ZiMO_full_black.svg",
   description: companyDescription,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Stavanger",
+    addressRegion: "Rogaland",
+    addressCountry: "NO",
+  },
+  areaServed: { "@type": "Country", name: "Norge" },
   email: "mads.falk@zimo.no",
   identifier: { "@type": "PropertyValue", propertyID: "Organisasjonsnummer", value: "933857379" },
   sameAs: [companyLinkedIn],

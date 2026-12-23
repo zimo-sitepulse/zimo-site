@@ -1,0 +1,133 @@
+---
+interface Props {
+  kind: "mekanikk-og-produksjon" | "elektronikk" | "software";
+}
+const { kind } = Astro.props;
+---
+
+<div class="technical-visual" aria-hidden="true">
+  <svg viewBox="0 0 440 290" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <defs>
+      <pattern id="technical-dots" width="11" height="11" patternUnits="userSpaceOnUse">
+        <circle cx="1.5" cy="1.5" r="0.75" fill="#a9acb3" opacity=".3" />
+      </pattern>
+      <radialGradient id="technical-fade">
+        <stop offset="0" stop-color="white" />
+        <stop offset="1" stop-color="black" />
+      </radialGradient>
+      <mask id="technical-mask">
+        <rect width="440" height="290" fill="url(#technical-fade)" />
+      </mask>
+    </defs>
+    <rect width="440" height="290" fill="url(#technical-dots)" mask="url(#technical-mask)" />
+    {kind === "mekanikk-og-produksjon" && (
+      <g stroke-width="1.25">
+        <g stroke="#a9abb0" opacity=".34" stroke-dasharray="4 5">
+          <path d="M73 177 219 96 367 171M73 177v39l146 51 148-91M219 96v37M219 267v-32M96 100l214 136" />
+          <path d="M97 179 215 244l128-72-128-66Z" />
+        </g>
+        <g stroke="#d6d7da">
+          <path d="M96 151 215 86 343 154 224 221Z" fill="#111113" />
+          <path d="M96 151v25l128 65 119-67v-20M224 221v20" />
+          <path d="M109 155 214 98l113 59-103 57Z" opacity=".24" />
+          <path
+            d="M131 140v-58l85-46 89 47v58M131 82l89 46 85-45M220 128v57M131 140l89 45 85-46"
+            fill="#101012"
+          />
+          <path d="M143 87 220 48l72 38-72 39Z" opacity=".4" />
+          <ellipse cx="177" cy="108" rx="13" ry="8" transform="rotate(28 177 108)" />
+          <ellipse cx="263" cy="110" rx="13" ry="8" transform="rotate(-28 263 110)" />
+          <path d="M167 104v16m20-7v13m66-17v16m20-24v16" opacity=".45" />
+          <ellipse cx="131" cy="161" rx="13" ry="7" transform="rotate(28 131 161)" />
+          <ellipse cx="310" cy="158" rx="13" ry="7" transform="rotate(-28 310 158)" />
+        </g>
+        <g stroke="#f3da74" stroke-width="1.5">
+          <path d="M113 55 219 0 326 56M113 55v14M326 56v13M71 185l148 78 148-83" opacity=".78" />
+          <path d="M224 221 343 154M220 128l85-45" />
+          <circle cx="219" cy="0" r="2.5" fill="#f3da74" />
+          <circle cx="71" cy="185" r="2.5" fill="#f3da74" />
+          <circle cx="367" cy="180" r="2.5" fill="#f3da74" />
+        </g>
+      </g>
+    )}
+    {kind === "elektronikk" && (
+      <g stroke-width="1.2">
+        <g stroke="#b5b7bc">
+          <path d="M64 148 215 64 375 143 224 229Z" fill="#131416" />
+          <path d="M64 148v9l160 83 151-86v-11M224 229v11" />
+          <path d="M89 149 214 79l132 65-123 70Z" opacity=".4" />
+          <path d="M168 126 216 99 269 125 221 153Z" fill="#0a0a0a" />
+          <path d="M168 126v13l53 28 48-28v-14M221 153v14" />
+          <path d="M180 121l-12-6m22 0-13-6m23 1-13-7m24 1-13-7M228 106l13-7m-3 12 14-8m-4 14 14-8m-3 15 14-8M179 132l-13 8m25-3-14 8m25-2-13 8m25-2-14 8M233 147l13 7m-2-13 13 7m-1-14 13 7m-2-13 13 7" />
+          <path
+            d="M109 144l26-14 18 9-26 15ZM291 146l24-13 18 9-24 14ZM195 176l18-10 16 8-18 10Z"
+            fill="#0a0a0a"
+          />
+          <path d="M103 160l12 6m-3-12 12 6M280 173l14-7m-6 11 14-7" stroke-dasharray="2 4" />
+          <ellipse cx="91" cy="149" rx="6" ry="4" />
+          <ellipse cx="215" cy="78" rx="6" ry="4" />
+          <ellipse cx="348" cy="144" rx="6" ry="4" />
+          <ellipse cx="223" cy="214" rx="6" ry="4" />
+        </g>
+        <g stroke="#f3da74" stroke-width="1.55">
+          <path d="M188 132l-23 12-37 0M217 109l-5-18M247 131l22-12 29 16M228 160l-1 18-14 8-33-2-20 14M201 104l-26-14-29 16-32 0" />
+          <circle cx="128" cy="144" r="2.8" fill="#f3da74" />
+          <circle cx="212" cy="91" r="2.8" fill="#f3da74" />
+          <circle cx="298" cy="135" r="2.8" fill="#f3da74" />
+          <circle cx="160" cy="198" r="2.8" fill="#f3da74" />
+          <circle cx="114" cy="106" r="2.8" fill="#f3da74" />
+        </g>
+        <g stroke="#b6b7ba" opacity=".48" stroke-dasharray="4 5">
+          <path d="M64 148 64 116 215 32 375 111v32M215 32v32M224 240v26M83 172v30l141 64 135-80v-20" />
+        </g>
+      </g>
+    )}
+    {kind === "software" && (
+      <g stroke-width="1.35">
+        <g stroke="#d9dadd">
+          <rect x="85" y="45" width="270" height="154" rx="7" fill="#101113" />
+          <path d="M85 70h270M101 59h2m7 0h2m7 0h2M145 70v129" />
+          <path d="M104 89h25m-25 13h18m-18 13h20m-20 13h21" opacity=".51" />
+          <rect x="158" y="84" width="88" height="43" rx="3" opacity=".6" />
+          <rect x="254" y="84" width="88" height="43" rx="3" opacity=".6" />
+          <path d="M170 96h26m-26 19h57M266 96h31m-31 19h51" opacity=".55" />
+          <rect x="158" y="137" width="184" height="49" rx="3" opacity=".6" />
+          <path d="M167 179h165M167 164h165M167 150h165" opacity=".19" />
+          <path d="M198 199v18h44v-18M185 219h70M69 225h302" opacity=".6" />
+          <rect x="24" y="216" width="45" height="30" rx="3" />
+          <path d="M34 227h25m-25 8h18M371 231h19m-4-6 6 6-6 6" />
+          <rect x="394" y="214" width="30" height="35" rx="4" />
+          <path d="M401 224h16m-16 6h16m-16 6h16" />
+        </g>
+        <g stroke="#f3da74" stroke-width="1.7">
+          <path d="M167 175 183 168 202 171 220 154 243 164 264 153 283 155 306 145 332 152" />
+          <path d="M47 216v-27l38-28M355 161l54 31v22" stroke-dasharray="4 5" />
+          <circle cx="47" cy="189" r="3" fill="#f3da74" />
+          <circle cx="409" cy="192" r="3" fill="#f3da74" />
+          <circle cx="266" cy="115" r="2.6" fill="#f3da74" />
+        </g>
+      </g>
+    )}
+  </svg>
+</div>
+<style>
+  .technical-visual {
+    width: 100%;
+    max-width: 27rem;
+    place-self: center;
+    min-width: 0;
+    color: var(--fg);
+  }
+  .technical-visual svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  @media (max-width: 650px) {
+    .technical-visual {
+      max-width: 18rem;
+      margin: 0 auto;
+    }
+  }
+</style>

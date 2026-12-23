@@ -187,7 +187,7 @@ const software = [
 export const serviceGroups = [
   {
     slug: "mekanikk-og-produksjon",
-    title: "Mekanikk og produksjon",
+    title: "Mekanikk",
     intro:
       "Produktdesign er kjernen i det vi gjør. Vi tar ansvar for mekanisk konstruksjon, beregninger, materialvalg og produksjonsgrunnlag, og leverer ferdige deler gjennom CNC-maskinering, sprøytestøping eller 3D-printing når det passer produktet.",
     description:

@@ -2,6 +2,56 @@
 import LinkArrow from "../../components/LinkArrow.astro";
 import FeaturePage from "../../components/FeaturePage.astro";
 import LinkInterface from "../../components/LinkInterface.astro";
+import { organization, siteUrl } from "../../data/search";
+const linkDescription =
+  "ZiMO Link for industriell overvåking og fjernstyring, med utstyrstilpasset HMI, alarmer, historikk og kundeavgrenset tilgang.";
+const linkSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    organization,
+    {
+      "@type": "WebPage",
+      "@id": siteUrl + "/zimo-link/#page",
+      url: siteUrl + "/zimo-link/",
+      name: "ZiMO Link – skyplattform for industrielt utstyr",
+      description: linkDescription,
+      inLanguage: "nb",
+      mainEntity: { "@id": siteUrl + "/zimo-link/#service" },
+    },
+    {
+      "@type": "Service",
+      "@id": siteUrl + "/zimo-link/#service",
+      name: "ZiMO Link",
+      serviceType: "Industriell utstyrsintegrasjon, overvåking og fjernstyring",
+      description: linkDescription,
+      url: siteUrl + "/zimo-link/",
+      provider: { "@id": organization["@id"] },
+      areaServed: { "@type": "Country", name: "Norge" },
+    },
+  ],
+};
+const questions = [
+  {
+    question: "Hva er ZiMO Link?",
+    answer:
+      "ZiMO Link er en skyplattform som samler industrielt utstyr i en nettportal. Vi tilpasser den lokale styringssoftwaren og operatørvisningen slik at utstyr kan overvåkes og, der det er avtalt og godkjent, fjernstyres fra nettleseren.",
+  },
+  {
+    question: "Hvilket utstyr kan kobles til?",
+    answer:
+      "Løsningen er ikke begrenset til containere. Vi vurderer maskiner, sensorer og andre industrielle systemer ut fra tilgjengelige kommunikasjonsgrensesnitt, lokale funksjoner og krav til drift.",
+  },
+  {
+    question: "Kan ZiMO Link integreres med eksisterende utstyr?",
+    answer:
+      "Ja, der det finnes egnede og godkjente grensesnitt. Vi går gjennom eksisterende styring og hvilke data og funksjoner som skal gjøres tilgjengelig, før omfanget avtales.",
+  },
+  {
+    question: "Hvordan avklares fjernstyring?",
+    answer:
+      "Vi avklarer hvilken betjening som er tillatt, brukerrettigheter, lokal prioritet og håndtering av kommunikasjonsbrudd. Faktisk fjernstyring må risikovurderes og funksjonstestes for hvert system før den tas i bruk.",
+  },
+];
 const capabilities = [
   {
     title: "Én utstyrsoversikt",
@@ -24,7 +74,8 @@ const capabilities = [
 
 <FeaturePage
   title="ZiMO Link – skyplattform for industrielt utstyr"
-  description="ZiMO Link for industriell overvåking og fjernstyring, med utstyrstilpasset HMI, alarmer, historikk og kundeavgrenset tilgang."
+  description={linkDescription}
+  structuredData={linkSchema}
   page="products"
   motif="horizon"
 >
@@ -111,6 +162,18 @@ const capabilities = [
         </a>
       </div>
     </div>
+    <section class="link-faq" aria-labelledby="link-faq-title">
+      <p class="eyebrow">SPØRSMÅL OG SVAR</p>
+      <h2 id="link-faq-title">Om ZiMO Link.</h2>
+      <dl>
+        {questions.map(({ question, answer }) => (
+          <div>
+            <dt>{question}</dt>
+            <dd>{answer}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   </section>
 </FeaturePage>
 
@@ -201,6 +264,27 @@ const capabilities = [
     margin-bottom: 0.25rem;
     color: var(--fg);
   }
+  .link-faq {
+    border-top: 1px solid var(--rule);
+    margin-top: clamp(2rem, 5vw, 4rem);
+    padding-top: 1.7rem;
+  }
+  .link-faq dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.35rem 2rem;
+  }
+  .link-faq dl > div {
+    border-top: 1px solid var(--rule);
+    padding-top: 0.9rem;
+  }
+  .link-faq dt {
+    font-weight: 600;
+  }
+  .link-faq dd {
+    color: var(--muted);
+    margin: 0.45rem 0 0;
+  }
   .pilot .button {
     margin-top: 0.4rem;
     gap: 0.5rem;
@@ -212,7 +296,8 @@ const capabilities = [
     }
   }
   @media (max-width: 530px) {
-    .capability-grid {
+    .capability-grid,
+    .link-faq dl {
       grid-template-columns: minmax(0, 1fr);
     }
   }

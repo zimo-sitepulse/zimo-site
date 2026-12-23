@@ -9,8 +9,9 @@ interface Props {
   page: "contact" | "products";
   motif: "knot" | "horizon";
   noindex?: boolean;
+  structuredData?: Record<string, unknown>;
 }
-const { title, description, page, motif, noindex = false } = Astro.props;
+const { title, description, page, motif, noindex = false, structuredData } = Astro.props;
 const canonical = new URL(Astro.url.pathname, "https://www.zimo.no/").toString();
 ---
 
@@ -27,6 +28,9 @@ const canonical = new URL(Astro.url.pathname, "https://www.zimo.no/").toString()
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
     <link rel="canonical" href={canonical} />
+    {structuredData && (
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
+    )}
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#090a0c" />
