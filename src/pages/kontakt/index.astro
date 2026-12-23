@@ -20,9 +20,21 @@ const mail = `mailto:${email}?subject=Prosjekt%20med%20ZiMO`;
     skal gjøre jobben.
   </p>
   <div class="feature-extra">
-    <strong>Mads Falk</strong>
-    <span>ZiMO AS · Stavanger</span>
-    <a href={`mailto:${email}`}>{email}</a>
+    <div class="contact-person">
+      <img
+        class="contact-portrait"
+        src="/brand/mads-falk.jpg"
+        alt="Mads Falk"
+        width="420"
+        height="420"
+        decoding="async"
+      />
+      <div class="contact-details">
+        <strong>Mads Falk</strong>
+        <span>ZiMO AS · Stavanger</span>
+        <a href={`mailto:${email}`}>{email}</a>
+      </div>
+    </div>
     <a class="button primary" href={mail}>
       Send en e-post{" "}
       <span aria-hidden="true">
@@ -31,3 +43,46 @@ const mail = `mailto:${email}?subject=Prosjekt%20med%20ZiMO`;
     </a>
   </div>
 </FeaturePage>
+
+<style>
+  .contact-person {
+    display: grid;
+    grid-template-columns: clamp(6.4rem, 11vw, 9rem) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(0.8rem, 2vw, 1.4rem);
+    width: 100%;
+  }
+  .contact-portrait {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 1px solid var(--rule);
+    border-radius: 0.45rem;
+  }
+  .contact-details {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+  .contact-details strong {
+    font-size: 1.19rem;
+    font-weight: 560;
+  }
+  .contact-details span {
+    color: var(--muted);
+  }
+  .contact-details a {
+    overflow-wrap: anywhere;
+    width: fit-content;
+  }
+  @media (max-width: 420px) {
+    .contact-person {
+      grid-template-columns: 6.3rem minmax(0, 1fr);
+    }
+    .contact-details a {
+      font-size: 0.9rem;
+    }
+  }
+</style>
