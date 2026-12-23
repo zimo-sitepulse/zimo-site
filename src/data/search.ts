@@ -1,8 +1,8 @@
 export const siteUrl = "https://www.zimo.no";
 export const companySummary =
-  "ZiMO utvikler fysiske produkter i Stavanger. Vi kombinerer mekanisk design og produksjon, elektronikk og software.";
+  "ZiMO utvikler fysiske produkter og industrielt utstyr i Stavanger. Vi kombinerer produktdesign og produksjon, robust elektronikk, firmware og styringssoftware.";
 export const companyDescription =
-  companySummary + " Vi utvikler også ZiMO Link for industriell overvåking og fjernstyring.";
+  "ZiMO utvikler industrielle produkter i Stavanger: produktdesign, CNC og sprøytestøping, robuste kretskort, firmware, HMI og ZiMO Link.";
 export const companyLinkedIn = "https://www.linkedin.com/company/zimoas/";
 
 export const organization = {

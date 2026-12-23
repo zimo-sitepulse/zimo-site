@@ -7,63 +7,199 @@ interface ServiceDetail {
 }
 
 export const serviceDetails: Record<string, ServiceDetail | undefined> = {
-  kretskort: {
-    title: "PCB-design og kretskortutvikling i Stavanger",
-    description:
-      "ZiMO utvikler kretskort fra krav og skjema til PCB-layout, produksjonsfiler og første kort som kan funksjonstestes.",
-    guideTitle: "Når er det verdt å lage et eget kretskort?",
+  "design-og-cad": {
+    title: "Produktdesign, CAD og mekaniske beregninger",
+    description: "Komplett mekanisk produktutvikling fra skisse til produksjonsklar konstruksjon.",
+    guideTitle: "Fra idé til produksjonsklart produkt",
     guide:
-      "Et eget kort gir mening når standardmoduler tar for stor plass, krever for mye kabling eller ikke passer med kontaktene og signalene i produktet. Vi avklarer mål, forsyning og grensesnitt først, og skiller mellom det første kortet du kan teste og et kort som er klart for serie.",
+      "Vi starter med funksjon, belastning, miljø, tilgjengelig plass og hvordan delene skal monteres. Deretter utvikler vi konseptet, dimensjonerer kritiske komponenter og avklarer materialer og toleranser. Når konstruksjonen er klar, kan vi ta den videre til den produksjonsmetoden som passer produktet best.",
     questions: [
       {
-        question: "Må jeg ha et ferdig skjema?",
+        question: "Kan ZiMO ta hele produktutviklingen?",
         answer:
-          "Nei. En beskrivelse av funksjonen, hvilke signaler som skal inn og ut, og hvor mye plass kortet har, er nok til å begynne å avklare omfanget.",
+          "Ja. Vi kan kombinere mekanisk design, elektronikk og software i én leveranse, avhengig av prosjektets avtalte omfang.",
       },
       {
-        question: "Kan ZiMO også få kortet produsert?",
+        question: "Jeg har allerede en CAD-modell. Kan dere forbedre den?",
         answer:
-          "Ja. Vi kan klargjøre produksjonsfiler og komponentliste, koordinere kortproduksjon og montering, og avtale hva som skal funksjonstestes.",
+          "Ja. Vi kan gå gjennom produksjonsvennlighet, toleranser, materialkostnad, montasje og funksjon og foreslå konkrete forbedringer.",
+      },
+      {
+        question: "Får jeg produksjonsgrunnlaget?",
+        answer:
+          "Produksjonstegninger, modeller, beregninger og øvrig dokumentasjon avtales i prosjektet slik at du vet nøyaktig hva som leveres.",
       },
     ],
   },
-  "programvare-og-hmi": {
-    title: "HMI og operatørpanel for industrielt utstyr",
-    description:
-      "ZiMO utvikler lokal styringssoftware og operatørskjermer for fysisk utstyr. Små berøringspaneler utformes uten at operatøren må scrolle.",
-    guideTitle: "En skjerm som fungerer ved utstyret",
+  "cnc-maskinering": {
+    title: "CNC-maskinering og produksjonsklare deler",
+    description: "Design, toleranser, materialvalg og levering av CNC-maskinerte deler.",
+    guideTitle: "Få mer verdi ut av maskineringsbudsjettet",
     guide:
-      "Vi starter med hva operatøren må se og gjøre, ikke med antall funksjoner. På et lite berøringspanel får status, alarmer og de viktigste handlingene faste plasser. Sekundære detaljer legges på egne visninger i stedet for i lange lister som må scrolles.",
+      "Små endringer i konstruksjonen kan påvirke maskineringstid og pris. Vi går gjennom blant annet verktøytilgang, innvendige radier, dybder, gjenger, oppspenning og hvilke flater som faktisk krever stramme toleranser. Produksjons- og kvalitetskrav avklares før bestilling.",
     questions: [
       {
-        question: "Kan vi beholde utstyret vi allerede har?",
+        question: "Kan jeg bestille deler fra mine egne tegninger?",
         answer:
-          "Ofte er det mulig å gjenbruke maskinvaren. Før vi lover en integrasjon, går vi gjennom skjerm, styring, tilgjengelige signaler og godkjente grensesnitt.",
+          "Ja. Send STEP-modell og eventuelle produksjonstegninger. Vi gjennomgår filene og tilbyr levering av de avtalte delene.",
       },
       {
-        question: "Hva trenger ZiMO for å anslå omfanget?",
+        question: "Hva slags materialer kan jeg velge?",
         answer:
-          "Send gjerne et bilde av dagens skjerm, målene på panelet og de tre oppgavene operatøren gjør oftest. Legg ved signalliste eller grensesnittbeskrivelse hvis den finnes.",
+          "Vi vurderer blant annet aluminium, rustfritt stål og tekniske plastmaterialer ut fra belastning, korrosjon, vekt, pris og hva som passer produksjonsprosessen.",
+      },
+      {
+        question: "Må alle mål ha stramme toleranser?",
+        answer:
+          "Nei. Vi velger kritiske toleranser ut fra funksjon og passform, og unngår unødvendige krav som øker prisen.",
       },
     ],
   },
   sproytestoping: {
-    title: "Utvikling av støpeform og prøvestøp",
-    description:
-      "ZiMO hjelper med plastdel, formdesign og prøvestøp før du investerer i produksjonsverktøy eller bestiller en serie.",
-    guideTitle: "Test det kritiske før du bestiller en serie",
+    title: "Støpeformdesign, prøvestøp og sprøytestøping",
+    description: "Fra plastdel til form, prøvestøp og ferdige deler.",
+    guideTitle: "Fra konstruksjon av plastdel til ferdig støpt produkt",
     guide:
-      "Vi avklarer delens funksjon, kritiske mål og forventet antall før vi velger formkonsept. Det første prøvestøpet kan vise om delen fylles, kan tas ut og passer sammen med resten av produktet. Egenskaper som tetthet eller styrke må testes separat når de er del av kravet.",
+      "Delens funksjon, materialvalg, veggtykkelser, slippvinkler og forventet antall styrer formkonseptet. Vi planlegger fylling, uttak og eventuelle innsatser, konstruerer støpeformen og gjennomfører prøvestøp. Ved behov justerer vi formen før videre produksjon. Tetthet, styrke og andre spesifikke krav må testes og godkjennes for den enkelte bruken.",
     questions: [
       {
-        question: "Bør jeg 3D-printe delen eller lage støpeform først?",
+        question: "Jeg har ferdig plastdeldesign. Kan dere levere støpte produkter?",
         answer:
-          "Bruk gjerne en printet del til å kontrollere geometri og passform. Prøvestøp gir mer verdi når du må undersøke hvordan valgt plast og selve støpeprosessen påvirker delen.",
+          "Ja. Vi gjennomgår deldesignet, utformer støpeform, avklarer materiale og prosess og kan levere ferdige deler basert på kapasitet og avtalt produksjonsvolum.",
       },
       {
-        question: "Hva påvirker prisen på støpeformen?",
+        question: "Kan ZiMO gjennomføre prøvestøp?",
         answer:
-          "Blant annet delgeometri, formmateriale, forventet antall og hvor enkelt delen kan tas ut. En STEP-fil og en kort liste over kritiske mål gjør det enklere å sammenligne alternativer.",
+          "Ja. Vi har eget sprøytestøpeutstyr og kan bruke prøvestøp til å undersøke fylling, uttak, passform og andre avtalte kriterier.",
+      },
+      {
+        question: "Hva påvirker kostnaden for en støpeform?",
+        answer:
+          "Blant annet geometri, materialer, antall hulrom, ønsket levetid, utstøting og hvilke egenskaper den ferdige plastdelen må oppfylle.",
+      },
+    ],
+  },
+  "3d-printing": {
+    title: "Design for 3D-printing og funksjonelle FDM-deler",
+    description:
+      "Produksjonsoptimalisert design, funksjonelle prototyper og ferdig printede deler.",
+    guideTitle: "Velg 3D-printing når det gir verdi",
+    guide:
+      "Vi tar hensyn til hvordan lagretning, støttebehov, veggtykkelser, form, kanaler og innfesting påvirker printbarhet og funksjon. Deretter kan vi produsere delen og teste passform eller montasje. Metoden kan også brukes til å avklare konstruksjonen før CNC-maskinering eller sprøytestøping.",
+    questions: [
+      {
+        question: "Kan dere designe en del jeg vil ha printet?",
+        answer:
+          "Ja, det er særlig her vi tilfører verdi. Vi utvikler delen med funksjon, printprosess og budsjett i tankene.",
+      },
+      {
+        question: "Kan 3D-printing brukes til funksjonelle deler?",
+        answer:
+          "Ja, når materiale, geometri, lagretning og belastning passer bruken. Vi vurderer dette mot prosjektkravene før produksjon.",
+      },
+      {
+        question: "Når bør man velge sprøytestøping i stedet?",
+        answer:
+          "Når ønsket volum, krav til overflate og materialegenskaper tilsier det, kan en støpeform gi bedre økonomi. Vi kan sammenligne alternativene med deg.",
+      },
+    ],
+  },
+  kretskort: {
+    title: "Komplett PCB-design og robust industriell elektronikk",
+    description:
+      "Kretskort fra krav, skjema og layout til montert kort, firmware og funksjonstest.",
+    guideTitle: "Fra kravspesifikasjon til funksjonstestet elektronikk",
+    guide:
+      "Vi avklarer forsyning, signaler, kommunikasjon, miljø og plass først. Deretter velger vi komponenter, utarbeider skjema og PCB-layout og klargjør produksjonsgrunnlaget. Kort og firmware testes sammen, med fokus på avtalte funksjoner og robusthet. Vi kan integrere kablet industriell kommunikasjon og relevante trådløse moduler som LTE og 5G.",
+    questions: [
+      {
+        question: "Må jeg ha et ferdig skjema eller kretskort?",
+        answer: "Nei. Vi kan starte med systemkrav, signaler, mekaniske mål og ønsket funksjon.",
+      },
+      {
+        question: "Kan ZiMO utvikle både kretskort og firmware?",
+        answer:
+          "Ja. Vi utvikler de to sammen der det er hensiktsmessig, slik at signaler, innganger, utganger, kommunikasjon og feilhåndtering samspiller.",
+      },
+      {
+        question: "Kan produktet designes for et krevende miljø?",
+        answer:
+          "Ja. Vi avklarer relevante krav til eksempelvis temperatur, vibrasjoner, elektrisk støy og kapsling. Eventuelle sertifiserings- eller formelle kvalifikasjonskrav avklares separat.",
+      },
+    ],
+  },
+  "montering-og-test": {
+    title: "Elektronikksystemer, montering, integrasjon og test",
+    description:
+      "Komplette robuste elektroniske produkter, sammenstilling, feilsøking og redesign.",
+    guideTitle: "Lever et system, ikke bare et kretskort",
+    guide:
+      "Vi ser på hvordan elektronikken skal brukes og installeres: mekanisk kapsling, strømforsyning, ledninger, kontakter, festepunkter og software. Systemet sammenstilles, funksjonstestes og dokumenteres i samsvar med avtalte krav, og vi vurderer robusthet tidlig for å unngå kostbare omarbeidinger.",
+    questions: [
+      {
+        question: "Kan ZiMO levere et ferdig produkt?",
+        answer:
+          "Ja. Vi kan kombinere kretskort, kapsling, kontakter, kabling og software til en komplett enhet.",
+      },
+      {
+        question: "Kan dere erstatte elektronikk som er utgått eller vanskelig å få tak i?",
+        answer:
+          "Ja. Vi gjennomgår funksjonen, de eksisterende grensesnittene og eventuelle mekaniske begrensninger, og vurderer redesign eller en ny løsning.",
+      },
+      {
+        question: "Hvordan dokumenteres test og kvalitet?",
+        answer:
+          "Vi avtaler testkriterier og dokumentasjon for prosjektet. Funksjonstest er ikke det samme som en formell sertifisering, som må avklares dersom den kreves.",
+      },
+    ],
+  },
+  "programvare-og-hmi": {
+    title: "Lokal styringssoftware, HMI og industriell kommunikasjon",
+    description:
+      "Tilpassede Windows- og Linux-applikasjoner, berøringsvennlige operatørskjermer og utstyrsintegrasjon.",
+    guideTitle: "Software som fungerer ved utstyret",
+    guide:
+      "Vi starter med hva operatøren faktisk trenger å se og gjøre, hvilke signaler og protokoller utstyret støtter og hvordan applikasjonen skal kjøre lokalt. Status, alarmer og viktige handlinger får faste plasser. Vi tilpasser kommunikasjon og datainnsamling til utstyret, og kan integrere mot ZiMO Link når fjernoppfølging er ønsket.",
+    questions: [
+      {
+        question: "Hvilke kommunikasjonsprotokoller kan ZiMO bruke?",
+        answer:
+          "Vi jobber blant annet med Modbus TCP og RTU, CAN, Ethernet, RS-485 og RS-232. Hvilke grensesnitt som faktisk skal brukes avklares mot utstyret.",
+      },
+      {
+        question: "Kan vi modernisere en eksisterende operatørskjerm uten å erstatte alt?",
+        answer:
+          "Ofte ja. Vi vurderer tilgjengelig styring, operatørskjerm, signaler og godkjente grensesnitt før vi avklarer omfanget.",
+      },
+      {
+        question: "Kan løsningen oppgraderes senere?",
+        answer:
+          "Ja. Vi kan tilby vedlikehold, versjonering, oppdateringer og videreutvikling etter avtale, samt integrasjon mot ZiMO Link der det passer.",
+      },
+    ],
+  },
+  firmware: {
+    title: "Industriell firmware til STM32 og andre mikrokontrollere",
+    description:
+      "Innebygd software for industriell I/O, sensorer, datainnsamling, signalbehandling og kommunikasjon.",
+    guideTitle: "Maskinvare og firmware utviklet som én løsning",
+    guide:
+      "Når vi selv utvikler kretskortet, kan vi planlegge firmware, pinnefordeling, signalgrensesnitt og testpunkter sammen med maskinvaren. Vi bygger opp funksjonene på faktisk elektronikk og tester systemets avtalte I/O, kommunikasjon og signalbehandling. STM32 brukes ofte, med andre mikrokontrollere der prosjektet tilsier det.",
+    questions: [
+      {
+        question: "Kan ZiMO lage firmware på et eksisterende kort?",
+        answer:
+          "Vi kan vurdere det dersom skjema, maskinvareinformasjon og programmeringsmulighet er tilgjengelig. Hovedfokuset vårt er firmware som del av egen kretskortutvikling.",
+      },
+      {
+        question: "Hvilke oppgaver kan firmware håndtere?",
+        answer:
+          "Blant annet industrielle digitale og analoge I/O, sensorer, datainnsamling, signalbehandling, lokal styringslogikk og kommunikasjon.",
+      },
+      {
+        question: "Kan dere også lage kretskortet og operatørskjermen?",
+        answer:
+          "Ja. Vi kan levere elektronikk og firmware sammen, og utvikle lokal styringssoftware og HMI som kommuniserer med kortet.",
       },
     ],
   },

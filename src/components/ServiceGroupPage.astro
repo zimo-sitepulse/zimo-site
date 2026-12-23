@@ -91,9 +91,10 @@ const breadcrumbs = {
             </p>
             <h2 id="software-link-title">ZiMO Link.</h2>
             <p>
-              Koble lokal software og industrielt utstyr til ZiMO Link for fjernovervåking,
+              Koble lokal styringssoftware og industrielt utstyr til ZiMO Link for fjernovervåking,
               operatørvisninger og fjernstyring fra nettleseren. Vi tilpasser integrasjonen til
-              utstyret og grensesnittene som er tilgjengelige.
+              utstyrets godkjente grensesnitt, rettigheter og funksjonene kunden ønsker å følge opp
+              fra land. Lokal betjening og sikkerhetsfunksjoner avklares for hvert system.
             </p>
             <div class="software-link-actions">
               <a class="button primary" href="/zimo-link/">
@@ -143,6 +144,27 @@ const breadcrumbs = {
                     <li>{item}</li>
                   ))}
                 </ul>
+                <h3 class="examples-title">Typiske oppgaver</h3>
+                <ul class="deliverables">
+                  {service.examples.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+                {service.slug === "kretskort" && (
+                  <a class="topic-crosslink" href="/tjenester/software/#firmware">
+                    Se også firmware til mikrokontrollere <LinkArrow />
+                  </a>
+                )}
+                {service.slug === "firmware" && (
+                  <a class="topic-crosslink" href="/tjenester/elektronikk/#kretskort">
+                    Se også kretskortutvikling <LinkArrow />
+                  </a>
+                )}
+                {service.slug === "programvare-og-hmi" && (
+                  <a class="topic-crosslink" href="#zimo-link">
+                    Koble utstyret til ZiMO Link <LinkArrow />
+                  </a>
+                )}
               </div>
             </div>
             {detail && (
@@ -395,6 +417,19 @@ const breadcrumbs = {
   .topic-secondary h3 {
     font-size: 1rem;
     font-weight: 600;
+  }
+  .topic-secondary .examples-title {
+    margin-top: 0.9rem;
+  }
+  .topic-crosslink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--accent);
+    text-underline-offset: 0.28em;
+    margin-top: 0.7rem;
+    min-height: 44px;
+    width: fit-content;
   }
   .topic-guide {
     margin-top: 1.5rem;

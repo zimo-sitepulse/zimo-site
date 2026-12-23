@@ -5,19 +5,19 @@ import LinkInterface from "../../components/LinkInterface.astro";
 const capabilities = [
   {
     title: "Én utstyrsoversikt",
-    copy: "Samle tilkoblet utstyr i en oversikt med status, kunde, installasjon og prosjekt.",
+    copy: "Samle tilkoblet utstyr i en oversikt med tilkoblingsstatus, alarmer, kunde, installasjon og prosjekt. Velg riktig enhet før du åpner operatørvisningen.",
   },
   {
     title: "Tilpasset operatørvisning",
-    copy: "Samme utstyrstilpassede grensesnitt på den lokale touchskjermen og i nettleseren.",
+    copy: "Vi tilpasser operatørgrensesnittet til den enkelte utstyrstypen, med mulighet for samme visning på lokal touchskjerm og i nettleseren.",
   },
   {
     title: "Alarmer og historikk",
-    copy: "Se aktive og tidligere alarmer på tvers av utstyr, og historiske målinger der det er relevant.",
+    copy: "Følg opp status og alarmer på tvers av utstyr. Historiske målinger og hvilke data som lagres tilpasses oppdraget.",
   },
   {
     title: "Tilgang og software",
-    copy: "Avgrens hvem som kan se og betjene utstyret, og samle installasjonsfiler og versjoner for hver enhet.",
+    copy: "Avklar hvilke brukere som skal få tilgang til utstyret, hvem som skal kunne betjene det, og hvilke versjoner og installasjonspakker som skal distribueres.",
   },
 ];
 ---
@@ -53,9 +53,10 @@ const capabilities = [
         <p class="eyebrow">BAK LØSNINGEN</p>
         <h2 id="solution-title">Ulikt utstyr. Samme plattform.</h2>
         <p>
-          Utstyr trenger ikke å se likt ut eller ha de samme funksjonene. Vi utvikler en felles
-          portal med skreddersydde operatørvisninger for den enkelte utstyrstype, for eksempel
-          kontrollcontainere, maskiner og andre industrielle systemer.
+          Utstyr trenger ikke å se likt ut eller ha de samme funksjonene. Vi utvikler lokal
+          styringssoftware og kobler systemet til ZiMO Link. Operatørvisningen tilpasses hver
+          utstyrstype, for eksempel kontrollcontainere, maskiner og andre industrielle systemer.
+          Eksisterende utstyr vurderes ut fra tilgjengelige og godkjente kommunikasjonsgrensesnitt.
         </p>
         <p>
           Gi operatører og teknisk personell på land bedre oversikt over utstyr, uavhengig av hvor
@@ -84,10 +85,27 @@ const capabilities = [
       <div>
         <p>
           Har du industrielt utstyr du vil følge opp fra land? Vi avklarer grensesnitt, tilgang og
-          hvilke funksjoner som skal være mulig å overvåke eller styre. Faktisk fjernstyring må
-          avklares, risikovurderes og testes for det enkelte system før den tas i bruk.
+          funksjonene du trenger å overvåke eller styre. Fjernstyring avklares, risikovurderes og
+          testes for det enkelte system før den tas i bruk.
         </p>
 
+        <ul class="integration-steps">
+          <li>
+            <strong>1. Utstyr og lokal software</strong>
+            Vi avklarer den lokale maskinvaren, signalene og operatørgrensesnittet. Lokal
+            applikasjon kan utvikles for Windows eller Linux etter utstyrets krav.
+          </li>
+          <li>
+            <strong>2. Tilkobling og tilgang</strong>
+            Vi utformer integrasjonen med en utgående, kryptert forbindelse til skyen, avtalte data
+            og kundeavgrensede tilgangsroller.
+          </li>
+          <li>
+            <strong>3. Overvåking og godkjent fjernstyring</strong>
+            Oppsett av operatørvisning, alarmer og eventuelt historikk. Ved fjernstyring avklares
+            lokal prioritet, kommunikasjonsbrudd og godkjente funksjoner.
+          </li>
+        </ul>
         <a class="button primary" href="/kontakt/">
           Snakk med ZiMO <LinkArrow />
         </a>
@@ -167,6 +185,21 @@ const capabilities = [
     gap: clamp(1.3rem, 5vw, 4rem);
     border-top: 1px solid var(--rule);
     padding-top: 2.6rem;
+  }
+  .integration-steps {
+    list-style: none;
+    padding: 0;
+    margin: 1.3rem 0 0.8rem;
+    color: var(--muted);
+  }
+  .integration-steps li {
+    padding-block: 0.85rem;
+    border-top: 1px solid var(--rule);
+  }
+  .integration-steps strong {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--fg);
   }
   .pilot .button {
     margin-top: 0.4rem;
