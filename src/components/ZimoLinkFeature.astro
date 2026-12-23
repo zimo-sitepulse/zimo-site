@@ -1,0 +1,80 @@
+---
+import LinkArrow from "./LinkArrow.astro";
+import LinkInterface from "./LinkInterface.astro";
+---
+
+<section class="wrap link-feature" aria-labelledby="link-title" id="zimo-link">
+  <div class="link-copy">
+    <p class="eyebrow">
+      <span></span> EGET PRODUKT · UNDER UTVIKLING
+    </p>
+    <h2 id="link-title">
+      ZiMO <span>Link.</span>
+    </h2>
+    <p class="link-headline">Industrielt utstyr. Én inngang.</p>
+    <p class="link-summary">
+      Vi utvikler en skyplattform for overvåking og fjernstyring av industrielt utstyr. Fra
+      eksisterende maskiner og kontrollsystemer til nye, tilpassede løsninger.
+    </p>
+    <div class="link-actions">
+      <a class="button primary" href="/produkter/">
+        Oppdag ZiMO Link <LinkArrow />
+      </a>
+      <a class="button secondary" href="/kontakt/">
+        Diskuter et pilotprosjekt
+      </a>
+    </div>
+  </div>
+  <LinkInterface />
+</section>
+<style>
+  .link-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(1.5rem, 5vw, 5rem);
+    align-items: center;
+    padding-block: clamp(3.5rem, 8vw, 7.5rem);
+  }
+  .link-copy {
+    min-width: 0;
+  }
+  .link-copy h2 {
+    font-size: clamp(3.1rem, 7.4vw, 6.9rem);
+    letter-spacing: -0.083em;
+    font-weight: 470;
+    line-height: 0.95;
+    margin: 0.85rem 0 1rem;
+  }
+  .link-copy h2 span {
+    color: #f3da74;
+  }
+  .link-headline {
+    font-size: clamp(1.35rem, 2.8vw, 2.1rem);
+    letter-spacing: -0.035em;
+    font-weight: 500;
+    margin-bottom: 0.7rem;
+    line-height: 1.15;
+  }
+  .link-summary {
+    max-width: 45ch;
+    color: var(--muted);
+    font-size: clamp(1rem, 1.4vw, 1.15rem);
+  }
+  .link-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 1.45rem;
+  }
+  .link-actions a {
+    gap: 0.55rem;
+  }
+  @media (max-width: 860px) {
+    .link-feature {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .link-summary {
+      max-width: 63ch;
+    }
+  }
+</style>

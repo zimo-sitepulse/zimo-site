@@ -17,12 +17,20 @@ import { companySummary } from "../data/search";
       </span>
     </h1>
     <p class="scene-lead">{companySummary}</p>
-    <a class="project-cta" href="/kontakt/">
-      Snakk med oss om prosjektet{" "}
-      <span aria-hidden="true">
-        <LinkArrow />
-      </span>
-    </a>
+    <div class="hero-actions">
+      <a class="project-cta" href="/kontakt/">
+        Snakk med oss om prosjektet{" "}
+        <span aria-hidden="true">
+          <LinkArrow />
+        </span>
+      </a>
+      <a class="project-cta product-cta" href="/produkter/">
+        Oppdag ZiMO Link{" "}
+        <span aria-hidden="true">
+          <LinkArrow />
+        </span>
+      </a>
+    </div>
   </div>
 </section>
 <style>
@@ -96,11 +104,17 @@ import { companySummary } from "../data/search";
     line-height: 1.43;
     text-wrap: balance;
   }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.58rem;
+    margin-top: 1.1rem;
+  }
   .project-cta {
     display: inline-flex;
     gap: 0.65rem;
     align-items: center;
-    margin-top: 1.1rem;
     min-height: 44px;
     padding: 0.45rem 0.9rem;
     border: 1px solid #63616a;
@@ -109,6 +123,13 @@ import { companySummary } from "../data/search";
     color: #f1f2f4;
     font-weight: 600;
     text-decoration: none;
+  }
+  .product-cta {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .product-cta span {
+    color: inherit;
   }
   .project-cta span {
     color: var(--gold);

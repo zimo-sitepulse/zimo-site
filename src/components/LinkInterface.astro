@@ -1,0 +1,334 @@
+---
+const equipment = [
+  { name: "Control unit 01", kind: "Control system", state: "Online", alarms: "0", tone: "online" },
+  {
+    name: "Logging unit 02",
+    kind: "Logging container",
+    state: "Online",
+    alarms: "1",
+    tone: "warning",
+  },
+  {
+    name: "Power unit 03",
+    kind: "Power monitoring",
+    state: "Offline",
+    alarms: "—",
+    tone: "offline",
+  },
+];
+---
+
+<figure class="link-interface">
+  <div class="preview" aria-hidden="true">
+    <div class="preview-sidebar">
+      <div class="preview-logo">
+        <img src="/brand/ZiMO_symbol_white.svg" alt="" width="22" height="21" />
+        <strong>ZiMO Link</strong>
+      </div>
+      <div class="preview-workspace">
+        <span>W</span>
+        <div>
+          Workspace<small>Demo organization</small>
+        </div>
+      </div>
+      <div class="preview-nav active">Equipment</div>
+      <div class="preview-nav">Alarms</div>
+      <div class="preview-nav">Access</div>
+      <div class="preview-account">
+        <span>DM</span>
+        <div>
+          Demo user<small>Administrator</small>
+        </div>
+      </div>
+    </div>
+    <div class="preview-main">
+      <div class="preview-top">
+        Workspace <span> / Equipment</span>
+        <small>DEMO DATA</small>
+      </div>
+      <div class="preview-content">
+        <p class="preview-kicker">OPERATIONS</p>
+        <h3>Equipment</h3>
+        <div class="preview-metrics">
+          <div>
+            <small>Total equipment</small>
+            <strong>3</strong>
+          </div>
+          <div>
+            <small>Online</small>
+            <strong class="online">2</strong>
+          </div>
+          <div>
+            <small>Alarms</small>
+            <strong class="warning">1</strong>
+          </div>
+        </div>
+        <div class="preview-table">
+          <div class="preview-table-title">
+            All equipment<span>Filter by project</span>
+          </div>
+          <div class="preview-table-header">
+            <span>Equipment</span>
+            <span>Status</span>
+            <span>Alarms</span>
+          </div>
+          {equipment.map(({ name, kind, state, alarms, tone }) => (
+            <div class="preview-row">
+              <span class="preview-equipment">
+                <strong>{name}</strong>
+                <small>{kind}</small>
+              </span>
+              <span class:list={["preview-status", tone === "offline" ? "offline" : "online"]}>
+                <i></i>
+                {state}
+              </span>
+              <span class:list={["preview-alarms", tone]}>{alarms}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+  <figcaption>Grensesnittkonsept med simulerte data.</figcaption>
+</figure>
+<style>
+  .link-interface {
+    min-width: 0;
+    margin: 0;
+  }
+  .preview {
+    display: grid;
+    grid-template-columns: 25% minmax(0, 1fr);
+    min-height: 18rem;
+    overflow: hidden;
+    color: #eeeef0;
+    border: 1px solid #34363a;
+    border-radius: 0.65rem;
+    background: #111215;
+    box-shadow: 0 1rem 3rem #0004;
+    font-size: clamp(0.52rem, 0.9vw, 0.72rem);
+    text-align: left;
+    line-height: 1.35;
+  }
+  .preview-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 0.85rem 0.55rem;
+    border-right: 1px solid #303136;
+    background: #141518;
+  }
+  .preview-logo,
+  .preview-workspace,
+  .preview-account {
+    display: flex;
+    gap: 0.36rem;
+    align-items: center;
+    min-width: 0;
+  }
+  .preview-logo img {
+    width: 1.2rem;
+    height: auto;
+  }
+  .preview-logo strong {
+    font-size: 0.86rem;
+    white-space: nowrap;
+  }
+  .preview-workspace,
+  .preview-account {
+    padding: 0.55rem 0.25rem;
+  }
+  .preview-workspace > span,
+  .preview-account > span {
+    flex: none;
+    display: grid;
+    place-items: center;
+    border: 1px solid #393b40;
+    border-radius: 0.24rem;
+    width: 1.35rem;
+    height: 1.35rem;
+    font-size: 0.57rem;
+    font-weight: 600;
+  }
+  .preview-sidebar small,
+  .preview-equipment small {
+    display: block;
+    color: #979aa3;
+    font-size: 0.86em;
+    margin-top: 0.18em;
+  }
+  .preview-nav {
+    border-left: 2px solid transparent;
+    border-radius: 0.22rem;
+    padding: 0.52rem 0.36rem;
+    color: #b5b8c1;
+  }
+  .preview-nav.active {
+    background: #26272b;
+    border-left-color: #f3da74;
+    color: #f6f6f8;
+  }
+  .preview-account {
+    margin-top: auto;
+    border-top: 1px solid #303136;
+  }
+  .preview-main {
+    min-width: 0;
+  }
+  .preview-top {
+    display: flex;
+    gap: 0.2rem;
+    align-items: center;
+    padding: 0.88rem 0.7rem;
+    border-bottom: 1px solid #303136;
+    white-space: nowrap;
+  }
+  .preview-top span {
+    color: #a4a5ad;
+  }
+  .preview-top small {
+    margin-left: auto;
+    color: #f3da74;
+    font: 0.8em/1.2 var(--mono);
+  }
+  .preview-content {
+    padding: 0.8rem 0.7rem 1rem;
+  }
+  .preview-kicker {
+    font: 0.62rem/1.2 var(--mono);
+    letter-spacing: 0.11em;
+    color: #f3da74;
+    margin-bottom: 0.28rem;
+  }
+  .preview-content h3 {
+    font-size: clamp(1rem, 2.1vw, 1.6rem);
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    font-weight: 550;
+    margin: 0 0 0.8rem;
+  }
+  .preview-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.32rem;
+  }
+  .preview-metrics > div {
+    min-width: 0;
+    border: 1px solid #303136;
+    border-radius: 0.25rem;
+    background: #1a1b1f;
+    padding: 0.55rem 0.4rem 0.48rem;
+  }
+  .preview-metrics small {
+    display: block;
+    color: #b0b1ba;
+    font-size: 0.88em;
+  }
+  .preview-metrics strong {
+    display: block;
+    font-size: 1.45rem;
+    font-weight: 500;
+    margin-top: 0.2rem;
+  }
+  .online {
+    color: #7ad4ad;
+  }
+  .warning {
+    color: #f3da74;
+  }
+  .offline {
+    color: #9296a1;
+  }
+  .preview-table {
+    border: 1px solid #303136;
+    border-radius: 0.28rem;
+    overflow: hidden;
+    margin-top: 0.8rem;
+    background: #17181c;
+  }
+  .preview-table-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.52rem 0.45rem;
+    font-weight: 600;
+  }
+  .preview-table-title > span {
+    color: #9b9da6;
+    font-size: 0.85em;
+    font-weight: 400;
+  }
+  .preview-table-header,
+  .preview-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(3rem, 0.7fr) 2rem;
+    gap: 0.3rem;
+    align-items: center;
+    border-top: 1px solid #2d2e33;
+    padding: 0.5rem 0.45rem;
+  }
+  .preview-table-header {
+    color: #a6a8b0;
+    font-size: 0.88em;
+  }
+  .preview-equipment strong {
+    display: block;
+    font-weight: 500;
+  }
+  .preview-status {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    white-space: nowrap;
+  }
+  .preview-status i {
+    height: 0.28rem;
+    width: 0.28rem;
+    border-radius: 50%;
+    flex: none;
+    background: currentColor;
+  }
+  .link-interface figcaption {
+    color: var(--muted);
+    font-size: 0.76rem;
+    margin-top: 0.6rem;
+  }
+  @media (max-width: 430px) {
+    .preview {
+      grid-template-columns: 1fr;
+      min-height: 0;
+      font-size: 0.68rem;
+    }
+    .preview-sidebar {
+      flex-direction: row;
+      align-items: center;
+      gap: 0.32rem;
+      padding: 0.35rem 0.65rem;
+      border-right: 0;
+      border-bottom: 1px solid #303136;
+    }
+    .preview-workspace,
+    .preview-account {
+      display: none;
+    }
+    .preview-logo {
+      margin-right: auto;
+    }
+    .preview-logo strong {
+      font-size: 0.73rem;
+    }
+    .preview-nav {
+      padding: 0.55rem 0.22rem;
+      font-size: 0.61rem;
+      border-left: 0;
+      border-bottom: 2px solid transparent;
+    }
+    .preview-nav.active {
+      border-bottom-color: #f3da74;
+    }
+    .preview-top {
+      display: none;
+    }
+  }
+</style>

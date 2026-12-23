@@ -36,13 +36,16 @@ const canonical = new URL(Astro.url.pathname, "https://www.zimo.no/").toString()
       Hopp til innhold
     </a>
     <SiteHeader activePage={page} />
-    <main class="wrap feature" id="innhold">
-      <div class:list={["feature-copy", { "with-dot": page === "products" }]}>
-        <slot />
+    <main id="innhold">
+      <div class="wrap feature">
+        <div class:list={["feature-copy", { "with-dot": page === "products" }]}>
+          <slot />
+        </div>
+        <div class="feature-art">
+          <ParticleMotif motif={motif} />
+        </div>
       </div>
-      <div class="feature-art">
-        <ParticleMotif motif={motif} />
-      </div>
+      <slot name="after" />
     </main>
     <footer class="wrap footer">
       <a class="brand" href="/" aria-label="ZiMO forside">
