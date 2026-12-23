@@ -55,35 +55,39 @@ import { companyDescription, homeStructuredData } from "../data/search";
         <div class="service-groups">
           {serviceGroups.map((group) => (
             <section class="service-category" aria-label={group.title}>
-              <h3 class="eyebrow">{group.title}</h3>
-              <ul class="service-list">
-                {group.services.map(({ title, copy, icon, slug }) => (
-                  <li>
-                    <a class="service-card" href={serviceHref(slug)}>
-                      <svg
-                        aria-hidden="true"
-                        viewBox="0 0 24 24"
-                        width="25"
-                        height="25"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.5"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      >
-                        <path d={icon} />
-                      </svg>
-                      <div>
-                        <h4>{title}</h4>
-                        <p>{copy}</p>
-                      </div>
-                      <span class="service-arrow" aria-hidden="true">
-                        <LinkArrow />
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              <a class="group-card" href={serviceHref(group.slug)}>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  width="28"
+                  height="28"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d={group.icon} />
+                </svg>
+                <div>
+                  <h3>{group.title}</h3>
+                  <p>{group.intro}</p>
+                  <p class="group-specialties">
+                    {group.services.map(({ title }) => title).join(" · ")}
+                  </p>
+                </div>
+                <span class="service-arrow" aria-hidden="true">
+                  <LinkArrow />
+                </span>
+              </a>
+              {group.slug === "software" && (
+                <a class="software-product-link" href="/produkter/">
+                  ZiMO Link{" "}
+                  <span aria-hidden="true">
+                    <LinkArrow />
+                  </span>
+                </a>
+              )}
             </section>
           ))}
         </div>
@@ -114,41 +118,49 @@ import { companyDescription, homeStructuredData } from "../data/search";
 </html>
 
 <style>
-  .service-category + .service-category {
-    margin-top: 1.65rem;
+  .service-category {
+    padding-block: 1.1rem;
+    border-top: 1px solid var(--rule);
   }
-  .service-category > h3 {
-    margin-bottom: 0.6rem;
-    font-weight: 500;
+  .service-category:last-child {
+    border-bottom: 1px solid var(--rule);
   }
-  .service-category .service-list {
-    margin: 0;
-  }
-  .service-category .service-list li {
-    padding: 0;
-    display: block;
-  }
-  .service-card {
+  .group-card {
     display: grid;
-    grid-template-columns: 25px minmax(0, 1fr) auto;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
     align-items: start;
-    gap: 0.65rem;
-    padding: 0.86rem 0.35rem 0.86rem 0;
-    height: 100%;
+    gap: 0.8rem;
     text-decoration: none;
   }
-  .service-card h4 {
-    margin: 0 0 0.22rem;
-    font-weight: 620;
+  .group-card h3 {
+    margin-bottom: 0.35rem;
+    font-size: clamp(1.15rem, 2.1vw, 1.6rem);
+    font-weight: 550;
+    letter-spacing: -0.035em;
   }
-  .service-arrow {
-    color: var(--accent);
+  .group-card p {
+    color: var(--muted);
   }
-  .service-card:hover h4 {
+  .group-card .group-specialties {
+    font-size: 0.82rem;
+    margin-top: 0.55rem;
+  }
+  .group-card:hover h3 {
     text-decoration: underline;
     text-underline-offset: 0.28em;
   }
-
+  .service-arrow,
+  .software-product-link span {
+    color: var(--accent);
+  }
+  .software-product-link {
+    display: inline-flex;
+    gap: 0.55rem;
+    margin: 0.65rem 0 0 2.55rem;
+    align-items: center;
+    min-height: 44px;
+    text-underline-offset: 0.28em;
+  }
   .project-value {
     display: grid;
     grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);

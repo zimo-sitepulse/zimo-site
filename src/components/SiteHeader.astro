@@ -27,19 +27,18 @@ const root = home ? "" : "/";
         <div class="service-columns">
           {serviceGroups.map((group) => (
             <div class="service-group">
-              <p>{group.title}</p>
-              <ul>
-                {group.services.map(({ title, slug }) => (
-                  <li>
-                    <a
-                      href={serviceHref(slug)}
-                      aria-current={current === slug ? "page" : undefined}
-                    >
-                      {title}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              <a
+                class="service-group-link"
+                href={serviceHref(group.slug)}
+                aria-current={current === group.slug ? "page" : undefined}
+              >
+                {group.title}
+              </a>
+              {group.slug === "software" && (
+                <a class="software-product" href="/produkter/">
+                  ZiMO Link
+                </a>
+              )}
             </div>
           ))}
         </div>
@@ -51,12 +50,8 @@ const root = home ? "" : "/";
         </a>
       </div>
     </details>
-    <a
-      class="link-product-nav"
-      href="/produkter/"
-      aria-current={activePage === "products" ? "page" : undefined}
-    >
-      ZiMO Link
+    <a href="/produkter/" aria-current={activePage === "products" ? "page" : undefined}>
+      Produkter
     </a>
     <a href="/om-oss/" aria-current={about ? "page" : undefined}>
       Om oss
@@ -171,6 +166,14 @@ const root = home ? "" : "/";
     grid-template-columns: 1.15fr 1fr 1fr;
     gap: clamp(0.75rem, 3vw, 2rem);
   }
+  .service-group-link {
+    font-weight: 600;
+    color: var(--nav-gold);
+  }
+  .software-product {
+    padding-left: 0.85rem;
+    color: #d4d5da;
+  }
   .service-group p {
     margin: 0 0 0.4rem;
     color: var(--nav-gold);
@@ -205,9 +208,6 @@ const root = home ? "" : "/";
     margin-top: 0.5rem;
     border-top: 1px solid #34363e;
     color: #bfc2cb;
-  }
-  .site-links > a.link-product-nav {
-    color: var(--nav-gold);
   }
   .site-links > a[aria-current="page"] {
     color: var(--nav-gold);

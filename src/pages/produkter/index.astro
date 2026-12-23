@@ -24,21 +24,21 @@ const capabilities = [
 
 <FeaturePage
   title="ZiMO Link – skyplattform for industrielt utstyr"
-  description="ZiMO utvikler ZiMO Link for industriell overvåking og fjernstyring, med utstyrstilpasset HMI, alarmer, historikk og kundeavgrenset tilgang."
+  description="ZiMO Link for industriell overvåking og fjernstyring, med utstyrstilpasset HMI, alarmer, historikk og kundeavgrenset tilgang."
   page="products"
   motif="horizon"
 >
   <p class="eyebrow">
-    <span></span> EGET PRODUKT · UNDER UTVIKLING
+    <span></span> ZIMO LINK · INDUSTRIELL SOFTWARE
   </p>
   <h1>ZiMO Link</h1>
   <p class="feature-desc">
-    Industrielt utstyr. Én inngang. ZiMO Link utvikles for å bringe overvåking, operatørvisninger og
-    fjernstyring sammen i én skyplattform, tilpasset utstyret du allerede har.
+    Industrielt utstyr. Én inngang. Overvåking, operatørvisninger og fjernstyring samlet i én
+    skyplattform, tilpasset utstyret du allerede har.
   </p>
   <div class="feature-extra">
     <a class="button primary" href="/kontakt/">
-      Diskuter et pilotprosjekt <LinkArrow />
+      Diskuter ditt prosjekt <LinkArrow />
     </a>
     <a href="https://link.zimo.no/" class="login-link">
       Logg inn i ZiMO Link{" "}
@@ -59,14 +59,14 @@ const capabilities = [
           kontrollcontainere, maskiner og andre industrielle systemer.
         </p>
         <p>
-          Målet er at operatører og teknisk personell på land skal kunne følge utstyr uten å være
-          fysisk til stede, uansett hvor det befinner seg.
+          Gi operatører og teknisk personell på land bedre oversikt over utstyr, uavhengig av hvor
+          det befinner seg.
         </p>
       </div>
       <LinkInterface />
     </div>
     <div class="capabilities">
-      <p class="eyebrow">PLANLAGTE FUNKSJONER</p>
+      <p class="eyebrow">FUNKSJONALITET</p>
       <div class="capability-grid">
         {capabilities.map(({ title, copy }, i) => (
           <article>
@@ -79,7 +79,7 @@ const capabilities = [
     </div>
     <div class="pilot">
       <div>
-        <p class="eyebrow">FØRSTE PILOTPROSJEKTER</p>
+        <p class="eyebrow">FRA UTSTYR TIL SKY</p>
         <h2>Start med én enhet.</h2>
       </div>
       <div>
@@ -88,10 +88,7 @@ const capabilities = [
           hvilke funksjoner som skal være mulig å overvåke eller styre. Faktisk fjernstyring må
           avklares, risikovurderes og testes for det enkelte system før den tas i bruk.
         </p>
-        <p class="status-note">
-          ZiMO Link er under utvikling. Produksjonsklar funksjonalitet og leveranseomfang avklares i
-          hvert pilotprosjekt.
-        </p>
+
         <a class="button primary" href="/kontakt/">
           Snakk med ZiMO <LinkArrow />
         </a>
@@ -165,9 +162,6 @@ const capabilities = [
     gap: clamp(1.3rem, 5vw, 4rem);
     border-top: 1px solid var(--rule);
     padding-top: 2.6rem;
-  }
-  .pilot .status-note {
-    font-size: 0.86rem;
   }
   .pilot .button {
     margin-top: 0.4rem;

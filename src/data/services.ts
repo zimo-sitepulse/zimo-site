@@ -123,9 +123,43 @@ const software = [
 ] as const;
 
 export const serviceGroups = [
-  { title: "Mekanikk og produksjon", services: engineering },
-  { title: "Elektronikk", services: electrical },
-  { title: "Software", services: software },
+  {
+    slug: "mekanikk-og-produksjon",
+    title: "Mekanikk og produksjon",
+    intro:
+      "Fra idé og 3D-modell til deler som fungerer sammen. Vi utvikler med produksjon, montering og kostnad i tankene.",
+    description:
+      "Mekanisk produktutvikling i Stavanger: design og CAD, CNC-maskinering, sprøytestøping, støpeformer, prototyper og 3D-printing.",
+    start:
+      "Send en skisse, en STEP-fil eller et bilde. Fortell hva delen skal gjøre, forventet antall og hva som er kritisk.",
+    icon: engineering[0].icon,
+    services: engineering,
+  },
+  {
+    slug: "elektronikk",
+    title: "Elektronikk",
+    intro:
+      "Elektronikk utviklet for det fysiske produktet. Vi jobber fra krav og signalliste til kretskort, sammenstilling og funksjonstest.",
+    description:
+      "PCB-design, skjema, kretskortproduksjon, komponentvalg, montering og funksjonstest i Stavanger.",
+    start:
+      "Fortell hva elektronikken skal gjøre, hvilke signaler som skal inn og ut, og hvilke krav som gjelder for plass, miljø og grensesnitt.",
+    icon: electrical[0].icon,
+    services: electrical,
+  },
+  {
+    slug: "software",
+    title: "Software",
+    intro:
+      "Fra firmware og intuitive operatørskjermer (HMI) til skytilkobling og webapper. Vi utvikler software som får fysisk utstyr til å fungere bedre.",
+    description:
+      "Industriell software i Stavanger: firmware, operatørpaneler og HMI, sensorer, datainnsamling, webapper, skytilkobling og ZiMO Link.",
+    start:
+      "Fortell hvem som skal bruke løsningen, hva de må se og gjøre, og hvilket utstyr det skal kommunisere med.",
+    icon: software[0].icon,
+    services: software,
+  },
 ] as const;
 
+export type ServiceGroup = (typeof serviceGroups)[number];
 export const serviceHref = (slug: string) => `/tjenester/${slug}/`;

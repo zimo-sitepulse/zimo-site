@@ -1,0 +1,456 @@
+---
+import LinkArrow from "./LinkArrow.astro";
+import "../styles/zimo.css";
+import SiteHeader from "./SiteHeader.astro";
+import LinkInterface from "./LinkInterface.astro";
+import { serviceGroups, serviceHref, type ServiceGroup } from "../data/services";
+import { serviceDetails } from "../data/service-details";
+import { siteUrl } from "../data/search";
+
+interface Props {
+  group: ServiceGroup;
+}
+const { group } = Astro.props;
+const canonical = new URL(serviceHref(group.slug), siteUrl);
+const seoTitle = group.title + " i Stavanger";
+const description = group.description;
+const related = serviceGroups.filter(({ slug }) => slug !== group.slug);
+const mail = "mailto:mads.falk@zimo.no?subject=" + encodeURIComponent(group.title + " med ZiMO");
+const breadcrumbs = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Forside", item: siteUrl + "/" },
+    { "@type": "ListItem", position: 2, name: group.title, item: canonical.toString() },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="nb">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{seoTitle} | ZiMO</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={seoTitle + " | ZiMO"} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.toString()} />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href={canonical.toString()} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} is:inline />
+    <meta name="theme-color" content="#090a0c" />
+  </head>
+  <body>
+    <a class="skip" href="#innhold">
+      Hopp til innhold
+    </a>
+    <SiteHeader current={group.slug} />
+    <main class="wrap detail" id="innhold">
+      <a class="back" href="/#kompetanse">
+        ← Alle tjenester
+      </a>
+      <div class="detail-hero">
+        <div>
+          <p class="eyebrow">
+            <span></span> TJENESTER · ZIMO
+          </p>
+          <h1>{group.title}</h1>
+          <p class="detail-intro">{group.intro}</p>
+        </div>
+        <div class="mark" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width=".6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d={group.icon} />
+          </svg>
+        </div>
+      </div>
+      <nav class="group-links" aria-label="Kompetanseområder">
+        {group.services.map((service) => (
+          <a href={`#${service.slug}`}>{service.title}</a>
+        ))}
+        {group.slug === "software" && <a href="#zimo-link">ZiMO Link</a>}
+      </nav>
+      {group.slug === "software" && (
+        <section
+          id="zimo-link"
+          class="software-product-panel"
+          aria-labelledby="software-link-title"
+        >
+          <div>
+            <p class="eyebrow">
+              <span></span> ZIMO LINK · INDUSTRIELL SOFTWARE
+            </p>
+            <h2 id="software-link-title">ZiMO Link.</h2>
+            <p>
+              Overvåking, operatørvisninger og fjernstyring i en felles skyplattform. Tilpasset det
+              industrielle utstyret du allerede har.
+            </p>
+            <a class="button primary" href="/produkter/">
+              Oppdag ZiMO Link <LinkArrow />
+            </a>
+          </div>
+          <LinkInterface />
+        </section>
+      )}
+      {group.services.map((service) => {
+        const detail = serviceDetails[service.slug];
+        return (
+          <section
+            class="service-topic"
+            id={service.slug}
+            aria-labelledby={`heading-${service.slug}`}
+          >
+            <div class="topic-layout">
+              <div>
+                <div class="topic-label">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    width="27"
+                    height="27"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d={service.icon} />
+                  </svg>
+                  <h2 id={`heading-${service.slug}`}>{service.title}</h2>
+                </div>
+                <p>{service.intro}</p>
+                <p class="topic-start">{service.start}</p>
+              </div>
+              <div class="topic-secondary">
+                <h3>Dette hjelper vi med</h3>
+                <ul class="deliverables">
+                  {service.deliverables.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            {detail && (
+              <details class="topic-guide">
+                <summary>{detail.guideTitle}</summary>
+                <p>{detail.guide}</p>
+                <dl>
+                  {detail.questions.map(({ question, answer }) => (
+                    <div>
+                      <dt>{question}</dt>
+                      <dd>{answer}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </details>
+            )}
+          </section>
+        );
+      })}
+      <div class="detail-info">
+        <section aria-labelledby="i-gang">
+          <h2 id="i-gang">Slik kommer vi i gang</h2>
+          <p>{group.start}</p>
+          <a class="button primary" href={mail}>
+            Ta kontakt{" "}
+            <span aria-hidden="true">
+              <LinkArrow />
+            </span>
+          </a>
+        </section>
+        <section aria-labelledby="arbeidsmate">
+          <h2 id="arbeidsmate">Kostnadseffektiv utvikling</h2>
+          <p>
+            Vi avklarer kravene tidlig, bruker standarddeler der de passer og tester det usikre før
+            produksjon. Du får en løsning med riktig omfang for oppgaven.
+          </p>
+        </section>
+      </div>
+      <nav class="related" aria-label="Andre tjenester">
+        <p class="eyebrow">Andre tjenester</p>
+        <ul>
+          {related.map(({ title, slug }) => (
+            <li>
+              <a href={serviceHref(slug)}>
+                {title}{" "}
+                <span aria-hidden="true">
+                  <LinkArrow />
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </main>
+    <footer class="wrap footer">
+      <a class="brand" href="/" aria-label="ZiMO forside">
+        <img src="/brand/ZiMO_full_white.svg" alt="ZiMO" width="74" height="26" />
+      </a>
+      <span>ZiMO AS · Org.nr. 933 857 379</span>
+      <a href="https://www.linkedin.com/company/zimoas/">LinkedIn</a>
+    </footer>
+  </body>
+</html>
+<style>
+  .detail {
+    padding-block: clamp(1.6rem, 4vw, 3.3rem) clamp(3rem, 8vw, 7rem);
+  }
+  .back {
+    color: var(--muted);
+    font-size: 0.88rem;
+    text-underline-offset: 0.26em;
+  }
+  .detail-hero {
+    padding-block: clamp(2.4rem, 7vw, 7rem) clamp(2rem, 5vw, 4rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(160px, 32%);
+    align-items: center;
+    gap: 1.4rem;
+  }
+  h1 {
+    margin: 0.65rem 0 1.15rem;
+    font-size: clamp(2.7rem, 6.6vw, 6.4rem);
+    line-height: 0.99;
+    font-weight: 500;
+    letter-spacing: -0.07em;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  h1::after {
+    content: ".";
+    color: var(--accent);
+  }
+  .detail-intro {
+    max-width: 52ch;
+    color: var(--muted);
+    font-size: clamp(1rem, 1.65vw, 1.27rem);
+    line-height: 1.55;
+  }
+  .mark {
+    width: min(100%, 15rem);
+    aspect-ratio: 1;
+    place-self: center;
+    display: grid;
+    place-items: center;
+    border: 1px solid #2d3036;
+    color: var(--accent);
+    background-image: radial-gradient(circle, #a8abb54f 1px, transparent 1px);
+    background-size: 13px 13px;
+    mask-image: radial-gradient(ellipse at center, black 56%, transparent 96%);
+  }
+  .mark svg {
+    width: 58%;
+    background: radial-gradient(ellipse, #0a0a0a 20%, transparent 73%);
+  }
+  .detail-info {
+    padding-block: clamp(1.5rem, 4vw, 3rem);
+    border-block: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 5vw, 5rem);
+  }
+  .detail-info h2 {
+    font-weight: 550;
+    letter-spacing: -0.025em;
+    font-size: clamp(1.15rem, 2vw, 1.55rem);
+    margin: 0 0 0.65rem;
+  }
+  .detail-info p,
+  .deliverables {
+    color: var(--muted);
+  }
+  .deliverables {
+    margin: 0;
+    padding: 0 0 0 1.1rem;
+  }
+  .deliverables li + li {
+    margin-top: 0.48rem;
+  }
+  .deliverables li::marker {
+    color: var(--accent);
+  }
+  .detail-info a {
+    margin-top: 1.15rem;
+    gap: 0.45rem;
+  }
+  .service-guide {
+    border-bottom: 1px solid var(--rule);
+    padding-block: clamp(1.55rem, 4vw, 3.3rem);
+  }
+  .service-guide h2 {
+    font-weight: 550;
+    letter-spacing: -0.04em;
+    line-height: 1.13;
+    font-size: clamp(1.4rem, 3vw, 2.15rem);
+  }
+  .service-guide > p {
+    color: var(--muted);
+    max-width: 67ch;
+    margin-top: 0.65rem;
+  }
+  .service-guide dl {
+    display: grid;
+    gap: 1.2rem clamp(1.2rem, 4vw, 2.7rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 1.35rem 0 0;
+  }
+  .service-guide dt {
+    font-weight: 600;
+  }
+  .service-guide dd {
+    margin: 0.32rem 0 0;
+    color: var(--muted);
+    max-width: 45ch;
+  }
+  @media (max-width: 650px) {
+    .service-guide dl {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .related {
+    margin-top: clamp(1.6rem, 5vw, 3rem);
+  }
+  .related ul {
+    display: flex;
+    gap: 0.3rem 1.6rem;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+    margin: 0.35rem 0 0;
+  }
+  .related a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    text-underline-offset: 0.25em;
+  }
+  .related a span {
+    color: var(--accent);
+  }
+  @media (max-width: 650px) {
+    .detail-hero,
+    .detail-info {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .mark {
+      display: none;
+    }
+  }
+  .service-topic {
+    scroll-margin-top: 1.5rem;
+    padding-block: clamp(2rem, 5vw, 4rem);
+    border-top: 1px solid var(--rule);
+  }
+  .topic-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: clamp(1rem, 5vw, 4rem);
+    align-items: start;
+  }
+  .topic-label {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.8rem;
+  }
+  .topic-label svg {
+    flex: none;
+    color: var(--accent);
+  }
+  .topic-label h2 {
+    font-size: clamp(1.65rem, 3.1vw, 2.8rem);
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+    font-weight: 500;
+  }
+  .topic-layout p {
+    max-width: 62ch;
+    color: var(--muted);
+  }
+  .topic-start {
+    margin-top: 0.7rem;
+    font-size: 0.9rem;
+  }
+  .topic-secondary {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .topic-secondary h3 {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .topic-guide {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+  }
+  .topic-guide summary {
+    cursor: pointer;
+    padding-block: 0.6rem;
+    font-weight: 550;
+  }
+  .topic-guide p,
+  .topic-guide dd {
+    color: var(--muted);
+    max-width: 74ch;
+  }
+  .topic-guide dt {
+    font-weight: 600;
+  }
+  .topic-guide dd {
+    margin: 0.4rem 0 1rem;
+  }
+  .group-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.2rem;
+    margin-block: 0 1.7rem;
+  }
+  .group-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--muted);
+    text-underline-offset: 0.26em;
+  }
+  .software-product-panel {
+    border-block: 1px solid var(--rule);
+    padding-block: clamp(2.2rem, 6vw, 5rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: clamp(1.5rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .software-product-panel h2 {
+    font-size: clamp(2.5rem, 5.6vw, 5rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.07em;
+    margin: 0.7rem 0 1rem;
+  }
+  .software-product-panel p:not(.eyebrow) {
+    color: var(--muted);
+    max-width: 52ch;
+  }
+  .software-product-panel .button {
+    gap: 0.5rem;
+    margin-top: 1.2rem;
+  }
+  @media (max-width: 760px) {
+    .software-product-panel,
+    .topic-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

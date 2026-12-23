@@ -1,0 +1,28 @@
+---
+import { siteUrl } from "../data/search";
+import { serviceHref, type ServiceGroup } from "../data/services";
+interface Props {
+  group: ServiceGroup;
+  legacy: string;
+}
+const { group, legacy } = Astro.props;
+const target = serviceHref(group.slug);
+const destination = target + "#" + legacy;
+---
+
+<!doctype html>
+<html lang="nb">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{group.title} | ZiMO</title>
+    <link rel="canonical" href={siteUrl + target} />
+    <meta http-equiv="refresh" content={"0; url=" + destination} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+  </head>
+  <body>
+    <p>
+      Tjenesten finner du nå under <a href={destination}>{group.title}</a>.
+    </p>
+  </body>
+</html>

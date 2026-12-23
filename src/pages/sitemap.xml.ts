@@ -8,7 +8,7 @@ export const GET: APIRoute = () => {
     "/om-oss/",
     "/kontakt/",
     "/produkter/",
-    ...serviceGroups.flatMap(({ services }) => [...services].map(({ slug }) => serviceHref(slug))),
+    ...serviceGroups.map(({ slug }) => serviceHref(slug)),
   ];
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
